@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [퇴직금 평균임금, 어떤 급여가 들어가고 어떤 항목이 빠지나요?](https://www.hantax47.com/column/severance-wage-items.html)
 - [벤처기업 투자 소득공제, 3,000만 원 투자하면 세금이 얼마나 줄어드나요?](https://www.hantax47.com/column/venture-investment-deduction.html)
 - [법인이 가진 주식이 손실 중이면, 팔았다가 다시 사서 법인세를 줄일 수 있나요?](https://www.hantax47.com/column/corporate-stock-loss.html)
 - [미성년 자녀에게 상장주식을 증여하면, 증여세는 어떻게 계산하나요?](https://www.hantax47.com/column/child-listed-stock-gift.html)
