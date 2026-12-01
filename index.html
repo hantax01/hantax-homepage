@@ -97,9 +97,9 @@
 <!-- 글꼴은 화면을 먼저 그린 뒤 받습니다(처음 잠깐 기본 글꼴로 보일 수 있음)
      제목 글꼴: 이 페이지 제목에 쓰인 글자만 담은 작은 파일(text= 뒤 글자 목록). 제목 문구에 새 글자를 쓰면 목록 끝에 덧붙이세요(%·+·& 는 %25·%2B·%26)
      본문 글꼴 Pretendard: 넓은 화면(881px 이상)에서만 받고, 휴대전화·태블릿은 기기 기본 고딕으로 보입니다 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap&text=!%22%25%2B,-.0123456789?O~·가간개게겠겨결계고곳과궁그금급기김까나내낼넣년는니님다단담당대도되드득들떼라람램려로록를리립마맡먼명모몰무물박받번범법보봉부비빈빠사산서세소손숫스습시식신실아앞야어억얼업없에여연영올와요용우원월윤으은을읍의이인일임있자장저적전정제종주증지직진짐차찾챙철출키택템토퇴판표프하한할합해현확회" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap&text=!%22%25%2B,-.0123456789?O~·가간개게겠겨결계고곳과궁그금급기김까나내낼넣년는니님다단담당대도되드득들떼라람램려로록를리립마맡먼면명모몰무물박받번범법보봅봉부비빈빠사산서세소손숫스습시식신실아앞야어억얼업없에여연영올와요용우원월윤으은을읍의이인일임있자장저적전정제종주증지직진짐차찾챙철출키택터템토통퇴판표프하한할합해현화확회" media="print" onload="this.media='all'">
 <script>if(matchMedia('(min-width:881px)').matches){var l=document.createElement('link');l.rel='stylesheet';l.crossOrigin='anonymous';l.href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';document.head.appendChild(l);}</script>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap&text=!%22%25%2B,-.0123456789?O~·가간개게겠겨결계고곳과궁그금급기김까나내낼넣년는니님다단담당대도되드득들떼라람램려로록를리립마맡먼명모몰무물박받번범법보봉부비빈빠사산서세소손숫스습시식신실아앞야어억얼업없에여연영올와요용우원월윤으은을읍의이인일임있자장저적전정제종주증지직진짐차찾챙철출키택템토퇴판표프하한할합해현확회"><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="(min-width:881px)"></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap&text=!%22%25%2B,-.0123456789?O~·가간개게겠겨결계고곳과궁그금급기김까나내낼넣년는니님다단담당대도되드득들떼라람램려로록를리립마맡먼면명모몰무물박받번범법보봅봉부비빈빠사산서세소손숫스습시식신실아앞야어억얼업없에여연영올와요용우원월윤으은을읍의이인일임있자장저적전정제종주증지직진짐차찾챙철출키택터템토통퇴판표프하한할합해현화확회"><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="(min-width:881px)"></noscript>
 <link rel="stylesheet" href="style.css?v=34">
 <style>
 /* 첫 화면은 투명도 1%에서 바로 올라오게 합니다(완전히 숨겼다가 나타나면 첫 화면 측정이 효과가 끝날 때까지 늦어짐) */
@@ -107,10 +107,72 @@
 .rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
 .rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d4{animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
+/* 01 한택스북: 앱 아래 탭처럼 고르면 설명과 휴대폰 화면이 함께 바뀝니다 */
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"head stage" "tabs stage" "panel stage" "btns stage";column-gap:72px;align-items:start}
+.tour-head{grid-area:head}
+.tour-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:520px;margin-top:30px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px -22px rgba(11,30,63,.35)}
+.tour-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 9px;border:0;border-radius:13px;background:none;font:inherit;font-size:13px;font-weight:600;line-height:1.3;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.tour-tabs svg{width:22px;height:22px}
+.tour-tabs button:hover{color:var(--blue)}
+.tour-tabs button[aria-selected="true"]{background:var(--blue-soft);color:var(--blue);font-weight:800}
+/* 설명은 모두 같은 칸에 겹쳐 두어, 탭을 바꿔도 아래 단추가 움직이지 않게 합니다 */
+.tour-panels{grid-area:panel;display:grid;max-width:560px;margin-top:22px}
+.tour-panel{grid-area:1/1}
+.tour-panel[hidden]{display:block;visibility:hidden}
+.tour-menu{border-top:1px solid var(--line)}
+.tour-menu li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.tour-menu b{color:var(--ink);font-weight:800}
+.tour-menu i{display:block;width:max-content;margin-top:3px;padding:1px 8px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-style:normal;font-weight:800}
+.tour-panel .qa{margin-top:16px;padding:14px 18px}
+.tour-btns{grid-area:btns;margin-top:28px}
+.tour-note{margin-top:12px;font-size:13px;color:var(--mute)}
+.tour-stage{grid-area:stage;display:grid;align-self:center;cursor:pointer}
+.tour-ph{grid-area:1/1;transition:opacity .35s ease,visibility .35s}
+.tour-ph[hidden]{display:block;visibility:hidden;opacity:0}
+.tour-ph>img,.tour-kt{width:100%;height:auto;border:7px solid var(--navy);border-radius:32px;background:#fff;box-shadow:0 30px 56px -20px rgba(11,30,63,.4)}
+.tour-ph figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--mute);line-height:1.5}
+.tour-ph figcaption b{display:block;font-size:15px;color:var(--ink)}
+/* 알림톡: 소개 페이지의 카카오톡 대화방을 휴대폰 화면 크기로 */
+.tour-kt{box-sizing:content-box;width:auto;aspect-ratio:600/1298;background:#B2C7DA;overflow:hidden}
+.kt-from{display:flex;align-items:center;gap:7px;margin:22px 10px 6px}
+.kt-from img{width:32px;height:32px;border-radius:12px;background:#fff;object-fit:contain}
+.kt-from b{font-size:12px;font-weight:600;color:#3A4250}
+.kt-msg{margin:0 10px 0 49px;background:#fff;border-radius:4px 12px 12px 12px;overflow:hidden}
+.kt-head{background:#FEE500;color:#191919;font-size:12px;font-weight:700;padding:9px 11px}
+.kt-body{padding:11px;font-size:11.5px;line-height:1.55;color:#191919}
+.kt-body p{margin-bottom:8px}
+.kt-btn{display:block;background:#F2F3F5;border-radius:6px;padding:8px 0;text-align:center}
+@media(max-width:880px){
+  .tour{grid-template-columns:1fr;grid-template-areas:"head" "tabs" "panel" "stage" "btns"}
+  .tour-stage{width:250px;justify-self:center;margin-top:36px}
+  .tour-btns{margin-top:36px}
+}
+@media(max-width:480px){
+  .tour-tabs{padding:4px;gap:2px}
+  .tour-tabs button{font-size:12px;padding:9px 0 8px}
+  .tour-menu li{grid-template-columns:1fr;gap:2px}
+  .tour-stage{width:230px}
+  .tour-ph>img,.tour-kt{border-width:5px;border-radius:26px}
+  .kt-from{margin:16px 8px 5px}
+  .kt-from img{width:28px;height:28px}
+  .kt-msg{margin:0 8px 0 40px}
+  .kt-body{padding:9px;font-size:10.5px}
+  .kt-body p{margin-bottom:6px}
+  .kt-more{display:none}
+}
+@media(prefers-reduced-motion:reduce){.tour-ph{transition:none}}
 </style>
 <script src="assets/ga.js?v=1" async></script>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+  <symbol id="i-biz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-alim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+</svg>
 
 <header class="nav">
   <div class="wrap">
@@ -192,33 +254,94 @@
 
 <!-- 3. 한택스북 -->
 <section class="sec" id="report">
-  <div class="wrap row">
-    <div>
+  <div class="wrap tour">
+    <div class="tour-head">
       <span class="eyebrow rv">01 한택스북</span>
-      <h2 class="rv d1">지나간 기록이 아니라,<br><em>앞으로 낼 세금을</em></h2>
-      <p class="lead rv d2">장부 정리는 과거를 향하지만, 한택스북은 앞을 봅니다. 낼 세금과 월별 손익, 통장 흐름을 고객 전용 화면에서 언제든 확인하실 수 있습니다. 매달 결산까지 맡기신 회사는 전날 자금 흐름을 매일 아침 알림톡으로도 받아 보실 수 있습니다. 확인이 필요한 거래는 담당 직원이 한택스북으로 여쭙니다.</p>
-      <div class="qa rv d3">
-        <p>"그 예상이 정확한가요?"</p>
-        <p>부가세는 <b>자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액</b>, 법인세·소득세는 <b>장부 기준과 작년 소득률 기준</b>, 두 가지로 나눠 보여 드립니다. 확정 금액이 아니라 준비할 범위를 아는 것이 목적입니다.</p>
-      </div>
-      <div class="btns rv d3" style="margin-top:26px"><a href="hantaxbook/" class="btn btn-ghost">한택스북 전체 기능 보기 →</a></div>
+      <h2 class="rv d1">세금부터 통장·급여까지,<br><em>한 화면에서 먼저 봅니다</em></h2>
+      <p class="lead rv d2">한택스와 함께하는 회사가 쓰는 전용 화면입니다. 낼 세금을 신고 전에 미리 계산해 두고, 매출과 통장, 직원 급여를 정리해 보여 드립니다. 담당자가 묻는 거래에 답하고 서류를 주고받는 일도 여기서 합니다.</p>
     </div>
-    <div class="shot-wrap rv d2">
-      <div class="stack stack-rep" title="누르면 다음 화면이 보입니다">
-        <div class="shot">
-          <div class="shot-bar"><i></i><i></i><i></i><span>월별손익</span></div>
-          <img src="assets/report/hb_monthly-600.webp" srcset="assets/report/hb_monthly-600.webp 600w, assets/report/hb_monthly-900.webp 900w" sizes="(max-width:660px) 80vw, 440px" alt="한택스북 대시보드의 월별손익 표 · 달마다 매출·지출·이익·이익률과 합계 (가상 업체)" width="1440" height="1072" loading="lazy">
-        </div>
-        <div class="shot">
-          <div class="shot-bar"><i></i><i></i><i></i><span>법인세 계산 근거</span></div>
-          <img src="assets/report/hb_corp-600.webp" srcset="assets/report/hb_corp-600.webp 600w, assets/report/hb_corp-900.webp 900w" sizes="(max-width:660px) 80vw, 440px" alt="한택스북 예상 법인세 화면 · 장부 기준과 작년 소득률 기준 두 가지 금액과 3년 매출 비교 (가상 업체)" width="1440" height="1072" loading="lazy">
-        </div>
-        <div class="shot">
-          <div class="shot-bar"><i></i><i></i><i></i><span>부가세 계산 근거</span></div>
-          <img src="assets/report/hb_vat-600.webp" srcset="assets/report/hb_vat-600.webp 600w, assets/report/hb_vat-900.webp 900w" sizes="(max-width:660px) 80vw, 440px" alt="한택스북 예상 부가세 화면 · 집계 완료 기준과 환산 기준 두 가지 금액과 지난 3기 매출 비교 (가상 업체)" width="1440" height="1072" loading="lazy">
+
+    <div class="tour-tabs rv d2" role="tablist" aria-label="한택스북 메뉴">
+      <button type="button" role="tab" id="tt-tax" aria-controls="tp-tax" aria-selected="true" data-fig="tf-tax"><svg aria-hidden="true"><use href="#i-tax"/></svg>세금</button>
+      <button type="button" role="tab" id="tt-biz" aria-controls="tp-biz" aria-selected="false" tabindex="-1" data-fig="tf-biz"><svg aria-hidden="true"><use href="#i-biz"/></svg>경영</button>
+      <button type="button" role="tab" id="tt-pay" aria-controls="tp-pay" aria-selected="false" tabindex="-1" data-fig="tf-pay"><svg aria-hidden="true"><use href="#i-pay"/></svg>급여</button>
+      <button type="button" role="tab" id="tt-box" aria-controls="tp-box" aria-selected="false" tabindex="-1" data-fig="tf-box"><svg aria-hidden="true"><use href="#i-box"/></svg>자료</button>
+      <button type="button" role="tab" id="tt-alim" aria-controls="tp-alim" aria-selected="false" tabindex="-1" data-fig="tf-alim"><svg aria-hidden="true"><use href="#i-alim"/></svg>알림톡</button>
+    </div>
+
+    <div class="tour-panels rv d3">
+      <div class="tour-panel" role="tabpanel" id="tp-tax" aria-labelledby="tt-tax">
+        <ul class="tour-menu">
+          <li><b>세금납부</b><span>석 달 안에 낼 세금과 올해 낸 세금, 밀린 세금이 없는지 한 화면에서 봅니다.</span></li>
+          <li><b>계산 근거</b><span>부가세는 자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액, 법인세·소득세는 장부 기준과 작년 소득률 기준, 두 가지로 나눠 보여 드립니다.</span></li>
+        </ul>
+        <div class="qa">
+          <p>"그 예상이 정확한가요?"</p>
+          <p>확정 금액이 아니라 <b>준비할 범위</b>를 아는 것이 목적이라, 두 가지 기준으로 나눠 보여 드립니다.</p>
         </div>
       </div>
-      <p class="shot-note">한택스북 샘플 화면입니다 (가상 업체) · 누르면 다음 화면이 보입니다</p>
+      <div class="tour-panel" role="tabpanel" id="tp-biz" aria-labelledby="tt-biz" hidden>
+        <ul class="tour-menu">
+          <li><b>대시보드</b><span>매출·지출·이익을 작년 같은 달과 견주고, 월별손익 표와 큰 거래처까지 봅니다.</span></li>
+          <li><b>자금현황<i>매달 결산</i></b><span>지금 쓸 수 있는 돈으로 매달 나가는 고정비를 몇 달 낼 수 있는지 계산합니다.</span></li>
+          <li><b>재무제표<i>매달 결산</i></b><span>손익계산서와 재무상태표를 전월·작년과 비교하고, 아직 받지 못한 외상도 거래처별로 봅니다.</span></li>
+        </ul>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="tp-pay" aria-labelledby="tt-pay" hidden>
+        <ul class="tour-menu">
+          <li><b>이달급여</b><span>담당자가 만든 이달 급여를 확인하고, 바뀐 금액만 고친 뒤 마감합니다.</span></li>
+          <li><b>직원명부</b><span>연차와 퇴직금 추정액을 보고, 입사·퇴사를 여기서 신청합니다.</span></li>
+          <li><b>수당계산</b><span>연장·야간·휴일수당과 연차수당, 퇴직금을 미리 계산해 봅니다.</span></li>
+        </ul>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="tp-box" aria-labelledby="tt-box" hidden>
+        <ul class="tour-menu">
+          <li><b>세무서류</b><span>신고서, 접수증, 급여명세서를 언제든 내려받습니다.</span></li>
+          <li><b>자료제출</b><span>한택스가 요청한 자료를 파일이나 휴대폰 사진으로 바로 올립니다.</span></li>
+          <li><b>증명발급</b><span>사업자등록증명, 납세증명서를 신청하면 한택스가 발급해 드립니다.</span></li>
+        </ul>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="tp-alim" aria-labelledby="tt-alim" hidden>
+        <ul class="tour-menu">
+          <li><b>자금일보<i>매달 결산</i></b><span>전날 통장 입출금과 계산서, 카드 사용을 건수와 금액으로 정리해 매일 아침 카카오톡으로 보내 드립니다.</span></li>
+          <li><b>자세히 보기</b><span>알림톡 단추를 누르면 한택스북의 그날 자금일보로 이어져 거래처별 내역까지 봅니다.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tour-stage rv d2" title="누르면 다음 메뉴가 보입니다">
+      <figure class="tour-ph" id="tf-tax"><img src="assets/htb/tax-paid.webp" width="600" height="1298" loading="lazy" alt="한택스북 세금납부 화면: 석 달 안에 낼 세금 857만 원, 올해 낸 세금, 밀린 세금 없음, 원천세·부가세·법인세 납부 기한과 금액 (가상 업체)"><figcaption><b>세금납부</b>낼 세금과 낸 세금</figcaption></figure>
+      <figure class="tour-ph" id="tf-biz" hidden><img src="assets/htb/biz.webp" width="600" height="1298" loading="lazy" alt="한택스북 대시보드 화면: 올해와 작년 월별 매출을 겹쳐 그린 선 그래프와 기간 영업이익·이익률 (가상 업체)"><figcaption><b>대시보드</b>작년 같은 달과 비교</figcaption></figure>
+      <figure class="tour-ph" id="tf-pay" hidden><img src="assets/htb/pay.webp" width="600" height="1298" loading="lazy" alt="한택스북 이달급여 화면: 인원·지급 합계·공제 합계·실지급 합계와 직원별 기본급·식대 입력 칸, 아래에 마감 단추 (가상 업체)"><figcaption><b>이달급여</b>확인하고 마감</figcaption></figure>
+      <figure class="tour-ph" id="tf-box" hidden><img src="assets/htb/box-send.webp" width="600" height="1298" loading="lazy" alt="한택스북 자료제출 화면: 한택스가 요청한 자료 안내와 파일을 끌어 놓거나 사진으로 올리는 칸, 보낸 자료 목록 (가상 업체)"><figcaption><b>자료제출</b>요청 자료를 사진으로 바로</figcaption></figure>
+      <figure class="tour-ph" id="tf-alim" hidden>
+        <div class="tour-kt">
+          <div class="kt-from"><img src="assets/favicon.png?v=4" width="32" height="32" alt=""><b>한택스</b></div>
+          <div class="kt-msg">
+            <div class="kt-head">알림톡 도착</div>
+            <div class="kt-body">
+              <p>[자금일보 안내]</p>
+              <p>(주)한택스샘플 대표님 안녕하세요 한택스입니다.</p>
+              <p>11월 11일(수) 자금 현황을 알려드립니다.</p>
+              <p>■ 계좌 입출금<br>· 입금 1건 / 1,980,000원<br>· 출금 2건 / 7,613,100원<br>· 계좌 잔액 217,885,359원</p>
+              <p>■ 세금계산서·계산서<br>· 발급(매출) 1건 / 2,200,000원<br>· 수취(매입) 2건 / 7,960,700원</p>
+              <p>■ 카드 사용<br>· 2건 / 104,200원</p>
+              <p class="kt-more">거래별 상세 내역은 아래 '자금일보 보기'에서 확인하실 수 있습니다.</p>
+              <p class="kt-more">문의사항은 담당자에게 편하게 연락 주세요.</p>
+              <span class="kt-btn">자금일보 보기</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>자금일보 알림톡</b>매일 아침 카카오톡으로</figcaption>
+      </figure>
+    </div>
+
+    <div class="tour-btns rv d3">
+      <div class="btns">
+        <a href="https://book.hantax47.com/demo" target="_blank" rel="noopener" class="btn btn-primary">샘플 화면 둘러보기</a>
+        <a href="hantaxbook/" class="btn btn-ghost">전체 기능 보기 →</a>
+      </div>
+      <p class="tour-note">샘플 화면은 가상 업체로 만들어 로그인 없이 볼 수 있습니다.</p>
     </div>
   </div>
 </section>
@@ -439,6 +562,13 @@
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+(function(){
+  const tabs=[...document.querySelectorAll('.tour-tabs [role=tab]')]; if(!tabs.length) return;
+  let cur=0;
+  const sel=(i,focus)=>{cur=(i+tabs.length)%tabs.length;tabs.forEach((b,k)=>{const on=k===cur;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;document.getElementById(b.dataset.fig).hidden=!on;});if(focus)tabs[cur].focus();};
+  tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel(cur+k,true);}});});
+  document.querySelector('.tour-stage').addEventListener('click',()=>sel(cur+1));
+})();
 document.querySelectorAll('.stack').forEach(s=>s.addEventListener('click',()=>{s.insertBefore(s.lastElementChild,s.firstElementChild);}));
 const hs=document.querySelector('.stack-hero');
 if(hs&&matchMedia('(max-width:660px)').matches){const dots=[...document.querySelectorAll('.hdot')];
