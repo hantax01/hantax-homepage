@@ -259,8 +259,8 @@
 
       <div class="res" id="res">
         <div class="modetab" id="modetab">
-          <button type="button" class="on" data-ins="0">세금만 보기</button>
-          <button type="button" data-ins="1">4대보험까지 보기</button>
+          <button type="button" data-ins="0">세금만 보기</button>
+          <button type="button" class="on" data-ins="1">4대보험까지 보기</button>
         </div>
         <div class="reshead">
           <div><h2 id="res-title">세금 비교 결과</h2><p class="sub" id="res-sub"></p></div>
@@ -396,7 +396,7 @@ const LOCAL=1.1; // 지방소득세 10% 포함
 /* 2026년 4대보험 요율 (대표이사·개인사업자는 고용·산재 제외) */
 const NP_RATE=0.095, NP_MAX_M=6370000, NP_MIN_M=400000;
 const HI_RATE=0.0719, LTC_RATE=0.009448, HI_MAX_M=120080000;
-let INS_MODE=false;
+let INS_MODE=true;
 /* 개인사업자: 지역가입자, 소득분 전액 본인부담 */
 function soloInsurance(income){
   if(income<=0) return {np:0,hi:0,ltc:0,total:0,company:0,self:0,npBase:0,hiBase:0};

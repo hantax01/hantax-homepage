@@ -15,7 +15,7 @@ const SEP_RATE=0.14;      // 배당 원천징수(지방세 제외)
 /* 2026년 4대보험 요율 (대표이사: 국민연금·건강보험·장기요양만, 고용·산재 제외) */
 const NP_RATE=0.095, NP_MAX_M=6370000, NP_MIN_M=400000;  // 국민연금 9.5%, 기준소득월액 상한 637만·하한 40만
 const HI_RATE=0.0719, LTC_RATE=0.009448, HI_MAX_M=120080000; // 건강보험 7.19%, 장기요양 0.9448%
-let INS_MODE=false;       // 4대보험 반영 여부
+let INS_MODE=true;        // 4대보험 반영 여부 (기본: 4대보험까지 보기)
 
 function salaryInsurance(salary){
   if(salary<=0) return {np:0,hi:0,ltc:0,total:0,company:0,self:0};

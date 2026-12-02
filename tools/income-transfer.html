@@ -291,8 +291,8 @@
           <div class="sl"><label for="s-salary">바꿔 볼 연봉</label><input type="range" id="s-salary"><b id="s-salary-v"></b></div>
           <p class="slnote" id="sltotal"></p>
           <div class="modetab" id="modetab">
-            <button type="button" class="on" data-ins="0">세금만 보기</button>
-            <button type="button" data-ins="1">4대보험까지 보기</button>
+            <button type="button" data-ins="0">세금만 보기</button>
+            <button type="button" class="on" data-ins="1">4대보험까지 보기</button>
           </div>
         </div>
         <div class="saverow"><button type="button" class="savebtn" id="save-img">이미지 저장</button></div>
@@ -411,7 +411,7 @@
   <div class="copy">© 2026 HanTax</div>
 </footer>
 
-<script src="../assets/tax-core.js?v=1"></script>
+<script src="../assets/tax-core.js?v=2"></script>
 <script>
 const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-links");
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
