@@ -110,7 +110,10 @@
 /* 01 한택스북: 앱 아래 탭처럼 고르면 설명과 휴대폰 화면이 함께 바뀝니다 */
 .tour{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"head stage" "tabs stage" "panel stage" "btns stage";column-gap:72px;align-items:start}
 .tour-head{grid-area:head}
-.tour-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:520px;margin-top:30px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px -22px rgba(11,30,63,.35)}
+.tour-hint{display:flex;align-items:center;gap:7px;margin-top:26px;font-size:14px;font-weight:700;color:var(--blue)}
+.tour-hint svg{width:18px;height:18px;flex:none}
+.tour-hint .m{display:none}
+.tour-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:520px;margin-top:12px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px -22px rgba(11,30,63,.35)}
 .tour-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 9px;border:0;border-radius:13px;background:none;font:inherit;font-size:13px;font-weight:600;line-height:1.3;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
 .tour-tabs svg{width:22px;height:22px}
 .tour-tabs button:hover{color:var(--blue)}
@@ -144,6 +147,8 @@
 .kt-btn{display:block;background:#F2F3F5;border-radius:6px;padding:8px 0;text-align:center}
 @media(max-width:880px){
   .tour{grid-template-columns:1fr;grid-template-areas:"head" "tabs" "panel" "stage" "btns"}
+  .tour-hint .d{display:none}
+  .tour-hint .m{display:inline}
   .tour-stage{width:250px;justify-self:center;margin-top:36px}
   .tour-btns{margin-top:36px}
 }
@@ -172,6 +177,7 @@
   <symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
   <symbol id="i-alim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"/></symbol>
 </svg>
 
 <header class="nav">
@@ -259,6 +265,7 @@
       <span class="eyebrow rv">01 한택스북</span>
       <h2 class="rv d1">세금부터 통장·급여까지,<br><em>한 화면에서 먼저 봅니다</em></h2>
       <p class="lead rv d2">한택스와 함께하는 회사가 쓰는 전용 화면입니다. 낼 세금을 신고 전에 미리 계산해 두고, 매출과 통장, 직원 급여를 정리해 보여 드립니다. 담당자가 묻는 거래에 답하고 서류를 주고받는 일도 여기서 합니다.</p>
+      <p class="tour-hint rv d2"><svg aria-hidden="true"><use href="#i-tap"/></svg><span class="d">메뉴를 눌러 보세요. 오른쪽 화면이 함께 바뀝니다.</span><span class="m">메뉴를 눌러 보세요. 아래 화면이 함께 바뀝니다.</span></p>
     </div>
 
     <div class="tour-tabs rv d2" role="tablist" aria-label="한택스북 메뉴">
