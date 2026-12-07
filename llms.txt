@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [일용직·상용직을 프리랜서(3.3%)로 신고하면 어떤 문제가 생기나요?](https://www.hantax47.com/column/freelancer-misclassification.html)
 - [연말정산 간소화자료 일괄제공, 직원은 어떻게 동의하나요?](https://www.hantax47.com/column/year-end-bulk-consent.html)
 - [중소기업 특별세액감면, 누가 몇 % 받고 창업감면과는 무엇이 다른가요?](https://www.hantax47.com/column/sme-special-tax-reduction.html)
 - [2026년 12월 세무일정, 사장님이 이달 챙길 일은?](https://www.hantax47.com/column/tax-schedule-2026-12.html)
