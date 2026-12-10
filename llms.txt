@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [연말정산 일괄제공, 회사가 직원 간소화 PDF를 모으지 않아도 되나요?](https://www.hantax47.com/column/year-end-bulk-company.html)
 - [프리랜서 원천징수 3.3%에서 2.2%로, 2027년 1월 지급분부터 무엇이 달라지나요?](https://www.hantax47.com/column/freelancer-withholding-2027.html)
 - [일용직·상용직을 프리랜서(3.3%)로 신고하면 어떤 문제가 생기나요?](https://www.hantax47.com/column/freelancer-misclassification.html)
 - [연말정산 간소화자료 일괄제공, 직원은 어떻게 동의하나요?](https://www.hantax47.com/column/year-end-bulk-consent.html)
