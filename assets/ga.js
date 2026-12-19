@@ -9,14 +9,15 @@
   window.gtag=function(){dataLayer.push(arguments);};
   gtag('js',new Date());
   gtag('config',ID);
-  // 상담으로 이어지는 클릭만 따로 셉니다 (상담 신청 완료는 consult 페이지에서 generate_lead로 보냅니다)
+  // 상담으로 이어지는 클릭과 한택스북 샘플 클릭만 따로 셉니다 (상담 신청 완료는 consult 페이지에서 generate_lead로, 들어온 곳(from)과 함께 보냅니다)
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a,button');
     if(!a) return;
-    var h=a.getAttribute('href')||'';
+    var h=a.getAttribute('href')||'', p=h.split(/[?#]/)[0];   // ?from= 같은 꼬리표가 붙어도 같은 링크로 봅니다
     if(h.indexOf('pf.kakao.com')>=0) gtag('event','kakao_click');
     else if(h.indexOf('tel:')===0) gtag('event','phone_click');
-    else if(/(^|\/)consult\/?$/.test(h)) gtag('event','consult_click');
+    else if(p.indexOf('book.hantax47.com/demo')>=0) gtag('event','sample_click',{loc:a.getAttribute('data-loc')||((a.closest('section[id]')||{}).id)||'page'});
+    else if(/(^|\/)consult\/?$/.test(p)) gtag('event','consult_click');
     else if(a.id==='calc') gtag('event','calc_run');
   },true);
 })();

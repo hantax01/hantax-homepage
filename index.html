@@ -85,7 +85,7 @@
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"한택스북의 예상 세금은 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"부가세는 자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액, 법인세·소득세는 장부 기준과 작년 소득률 기준, 두 가지로 나눠 보여 드립니다. 확정 금액이 아니라 준비할 범위를 아는 것이 목적입니다."}},
+    {"@type":"Question","name":"한택스북의 예상 세금은 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"부가세는 자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액, 법인세·소득세는 올해 들어온 자료로 계산한 금액을 보여 드리고, 회사에 따라 작년 소득률로 추정한 금액도 함께 비교합니다. 확정 금액이 아니라 준비할 범위를 아는 것이 목적입니다."}},
     {"@type":"Question","name":"사전 알림은 우리 회사에 해당되는 것만 오나요?","acceptedAnswer":{"@type":"Answer","text":"50여 가지 체크리스트를 모두 보내지 않고, 회사 자료에 해당되는 항목만 골라 안내드립니다. 통합고용세액공제 추징 위험, 퇴직금 추정금액, 가지급금 인정이자 입금, 노란우산공제 가입, 창업감면 기간 경과 등을 점검합니다."}},
     {"@type":"Question","name":"담당자가 바뀌거나 자리를 비우면 문제없나요?","acceptedAnswer":{"@type":"Answer","text":"고객 관리, 업무 일지, 업무 관리 프로그램에 회사의 기록이 남습니다. 담당자가 바뀌어도, 부재중이어도 업무가 그대로 이어집니다."}}
   ]
@@ -106,6 +106,12 @@
 @keyframes rise{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
 .rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d4{animation-delay:.4s}
+.hero .eyebrow{margin-bottom:0}
+.hero .hero-sub{margin-top:18px}
+.hero .hero-sub span{display:inline-block}
+.hero .cta-sub{color:rgba(255,255,255,.62)}
+.hero .cta-call{margin-top:10px}
+.hero .cta-call a{display:inline-block}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
 /* 01 한택스북: 앱 아래 탭처럼 고르면 설명과 휴대폰 화면이 함께 바뀝니다 */
 .tour{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"head stage" "tabs stage" "panel stage" "btns stage";column-gap:72px;align-items:start}
@@ -203,8 +209,9 @@
 <!-- 1. HERO -->
 <section class="hero">
   <div class="wrap">
-    <p class="lead rise d1">회사에는 저마다의 이야기가 있고 그 이야기는 숫자 뒤에 가려져 있습니다.<br>한택스는 그 이야기를 먼저 읽습니다.</p>
+    <span class="eyebrow rise d1">여의도 한택스 · 법인·개인사업자 세무기장</span>
     <h1 class="rise d2">사장님의 <em>스토리</em>를 기억하는 세무사</h1>
+    <p class="lead hero-sub rise d2"><span>지난번에 나눈 이야기부터</span> <span>이어서 상담합니다.</span><br><span>직접 만든 한택스북으로</span> <span>낼 세금을 신고 전에 미리 살펴봅니다.</span></p>
     <div class="rise d4">
       <div class="stack-hero" title="누르면 다음 화면이 보입니다">
         <div class="shot" data-i="3">
@@ -227,9 +234,10 @@
       <div class="hdots"><button class="hdot" data-d="0" aria-label="홈 화면 보기"></button><button class="hdot" data-d="1" aria-label="세금납부 화면 보기"></button><button class="hdot" data-d="2" aria-label="대시보드 화면 보기"></button><button class="hdot" data-d="3" aria-label="자금현황 화면 보기"></button></div>
       <div class="btns">
         <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡으로 문의하기</a>
-        <a href="tel:0507-1361-6622" class="btn btn-ghost">0507-1361-6622</a>
+        <a href="https://book.hantax47.com/demo" target="_blank" rel="noopener" class="btn btn-ghost" data-loc="hero">한택스북 샘플 둘러보기</a>
       </div>
-      <p class="cta-sub"><a href="consult/">통화가 어려우시면 상담 신청서를 남겨주세요 →</a></p>
+      <p class="cta-sub">로그인 없이 가상 회사의 예상 세금과 이익을 볼 수 있습니다.</p>
+      <p class="cta-sub cta-call"><a href="tel:0507-1361-6622">전화 0507-1361-6622</a><span aria-hidden="true"> · </span><a href="consult/">원하는 시간에 전화 상담 신청하기 →</a></p>
     </div>
   </div>
 </section>
@@ -280,11 +288,11 @@
       <div class="tour-panel" role="tabpanel" id="tp-tax" aria-labelledby="tt-tax">
         <ul class="tour-menu">
           <li><b>세금납부</b><span>석 달 안에 낼 세금과 올해 낸 세금, 밀린 세금이 없는지 한 화면에서 봅니다.</span></li>
-          <li><b>계산 근거</b><span>부가세는 자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액, 법인세·소득세는 장부 기준과 작년 소득률 기준, 두 가지로 나눠 보여 드립니다.</span></li>
+          <li><b>계산 근거</b><span>부가세는 자료가 다 모인 달까지로 본 금액과 기간 끝까지 늘려 잡은 금액, 법인세·소득세는 올해 들어온 자료로 계산한 금액을 보여 드리고, 회사에 따라 작년 소득률로 추정한 금액도 함께 비교합니다.</span></li>
         </ul>
         <div class="qa">
           <p>"그 예상이 정확한가요?"</p>
-          <p>확정 금액이 아니라 <b>준비할 범위</b>를 아는 것이 목적이라, 두 가지 기준으로 나눠 보여 드립니다.</p>
+          <p>확정 금액이 아니라 <b>준비할 범위</b>를 아는 것이 목적이라, 기준별 금액과 계산 근거를 함께 보여 드립니다.</p>
         </div>
       </div>
       <div class="tour-panel" role="tabpanel" id="tp-biz" aria-labelledby="tt-biz" hidden>
@@ -539,7 +547,7 @@
       <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-primary">카카오톡으로 문의하기</a>
       <a href="tel:0507-1361-6622" class="btn btn-ghost">0507-1361-6622</a>
     </div>
-    <p class="cta-sub"><a href="consult/">통화가 어려우시면 상담 신청서를 남겨주세요 →</a></p>
+    <p class="cta-sub"><a href="consult/">원하는 시간에 전화 상담 신청하기 →</a></p>
   </div>
 </section>
 

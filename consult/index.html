@@ -67,7 +67,7 @@
   <div class="wrap">
     <span class="eyebrow">상담 신청</span>
     <h1>세무상담 신청서</h1>
-    <p class="lead">남겨주시면 담당자가 통화 가능한 시간에 맞춰 연락드립니다.</p>
+    <p class="lead">원하는 통화 시간을 남겨주시면 담당자가 영업일 기준 1일 안에 그 시간에 맞춰 연락드립니다.</p>
   </div>
 </section>
 
@@ -160,7 +160,7 @@ form.addEventListener('submit',async e=>{
   try{
     const res=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({name,phone,time,topics,detail:form.detail.value.trim(),website:form.website.value})});
     const out=await res.json();
-    if(out.ok){form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead');window.scrollTo({top:0,behavior:'smooth'});}
+    if(out.ok){form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead',{from:new URLSearchParams(location.search).get('from')||'direct'});window.scrollTo({top:0,behavior:'smooth'});}
     else throw new Error('fail');
   }catch(ex){err.style.display='block';btn.disabled=false;btn.textContent='상담 신청하기';}
 });
