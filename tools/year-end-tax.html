@@ -237,15 +237,19 @@
           <div class="unit"><input type="text" id="i-nontax" inputmode="numeric" value="0"><span>원</span></div>
         </div>
         <div>
-          <label class="chkline"><input type="checkbox" id="i-home"> 무주택 세대주입니다 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="월세 세액공제와 주택청약 소득공제는 무주택 세대주(일정 요건의 세대원 포함)만 받을 수 있습니다.">?</button></label>
-        </div>
-        <div>
           <label for="i-fam">기본공제 받는 가족 <small>본인 포함</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="본인과, 소득이 거의 없는 배우자·20세 이하 자녀·60세 이상 부모님처럼 1명당 150만 원씩 소득공제를 받는 가족 수입니다.">?</button></label>
           <select id="i-fam"></select>
         </div>
         <div>
-          <label for="i-child">자녀 <small>8세 이상 20세 이하</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="자녀세액공제(첫째 25만 원, 둘째 30만 원, 셋째부터 40만 원)와, 2026년부터 자녀 수에 따라 늘어나는 카드 소득공제 한도 계산에 씁니다.">?</button></label>
+          <label for="i-child">자녀 <small>20세 이하, 아기 포함</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="기본공제를 받는 20세 이하 자녀와 손자녀 수입니다. 2026년부터 자녀 수에 따라 늘어나는 카드 소득공제 한도 계산에 씁니다. 장애인 자녀는 20세를 넘어도 넣어 주세요.">?</button></label>
           <select id="i-child"></select>
+        </div>
+        <div>
+          <label for="i-child9">그중 2016년 이전 출생 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="자녀세액공제(첫째 25만 원, 둘째 30만 원, 셋째부터 40만 원)를 받는 자녀 수입니다. 2026년분은 9세 이상이 대상이고 2017년에 태어난 자녀는 제외됩니다. 2017년 이후에 태어난 자녀는 빼 주세요.">?</button></label>
+          <select id="i-child9"></select>
+        </div>
+        <div>
+          <label class="chkline"><input type="checkbox" id="i-home"> 무주택 세대주입니다 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="월세 세액공제와 주택청약 소득공제는 무주택 세대주(일정 요건의 세대원 포함)만 받을 수 있습니다.">?</button></label>
         </div>
 
         <details class="assum" id="fam-more">
@@ -325,7 +329,7 @@
         · 카드 최저사용금액(총급여 25%)은 공제율 낮은 사용분(신용카드 → 체크·현금·문화비 → 전통시장·대중교통)부터 뺍니다. 소비증가분 추가공제는 넣지 않았습니다.<br>
         · 기부금은 1천만 원 초과분 30%까지 반영했고, 3천만 원 초과분 한시 상향과 이월 기부금은 넣지 않았습니다.<br>
         · 주택자금 공제는 무주택·1주택, 주택 가격, 국민주택규모 등 요건을 갖춘 것으로 봅니다.<br>
-        · 이미 낸 세금을 비워 두면 매달 간이세액표(100%)대로 뗀 것으로 추정합니다. 중소기업 취업자 감면을 매달 받았다면 감면율만큼(연 200만 원까지) 덜 뗀 것으로 봅니다. 상여금이 있었거나 80%·120%를 고르셨다면 원천징수영수증의 기납부세액을 넣어 주세요.<br>
+        · 이미 낸 세금을 비워 두면 매달 간이세액표(100%)대로 뗀 것으로 추정합니다. 중소기업 취업자 감면을 매달 받았다면 감면율만큼(연 200만 원까지) 덜 뗀 것으로 봅니다. 상여금이 있었거나 80%·120%를 고르셨거나 2017·2018년에 태어난 자녀가 있다면 실제로 뗀 세금과 다를 수 있으니 이미 낸 세금을 넣어 주세요.<br>
         · 연금저축·IRP는 합계 900만 원까지 계산했습니다. 연금저축만 넣으셨다면 600만 원이 한도입니다.<br>
         · 가족 세부 항목은 기본공제 요건(나이·소득)을 갖춘 것으로 보고 계산합니다. 이직하셨다면 전 근무지 급여를 연봉에 더하고, 4대보험과 이미 낸 세금도 합계로 넣어 주세요.<br>
         · 입력한 금액과 올린 원천징수영수증은 이 화면에서만 읽고 계산하며, 어디에도 저장하거나 보내지 않습니다.
@@ -405,7 +409,7 @@ function wageCreditLimit(g){
   return Math.max(200000,500000-(g-120e6)*0.5);
 }
 function wageCredit(tax,g){ return Math.min(tax<=1.3e6?tax*.55:715000+(tax-1.3e6)*.3, wageCreditLimit(g)); }
-// 자녀세액공제: 첫째 25만, 둘째 30만, 셋째부터 40만
+// 자녀세액공제: 첫째 25만, 둘째 30만, 셋째부터 40만. 2026년분은 2016년 이전 출생만 (소득세법 부칙 21548호 제2조)
 const childCredit=n=>n<=0?0:n===1?250000:550000+(n-2)*400000;
 
 /* 4대보험 (월 보수 = 총급여 ÷ 12) */
@@ -471,7 +475,7 @@ function calc(p,g){
   const yt=Math.min(p.ytfund,6e6)*.4;
   const other=Math.min(sub+card+noran+esop+vent+yt,2.5e7)+p.etcDed;
   // 세액공제
-  const childCr=childCredit(p.kids);
+  const childCr=childCredit(p.kids9);
   const birthCr=[0,3e5,5e5,7e5][p.birth]||0, marryCr=p.marry?5e5:0;
   const penRate=g<=55e6?.15:.12, penCr=(Math.min(p.pension,9e6)+Math.min(p.isa*.1,3e6))*penRate;
   const don=donCredit(earned,p);
@@ -506,7 +510,8 @@ function ganiseYear(p){
   if(k>=770&&k<10000){ let lo=0,hi=G.rows.length-1; while(lo<hi){ const md=(lo+hi+1)>>1; if(G.rows[md][0]<=k) lo=md; else hi=md-1; } base=G.rows[lo][fam]; }
   else if(k>=10000){ const T=G.top[fam];
     base= m<=14e6?T+(m-1e7)*.98*.35+25000 : m<=28e6?T+1397000+(m-14e6)*.98*.38 : m<=30e6?T+6610600+(m-28e6)*.98*.4 : m<=45e6?T+7394600+(m-3e7)*.4 : m<=87e6?T+13394600+(m-45e6)*.42 : T+31034600+(m-87e6)*.45; }
-  const c=p.kids<=0?0:p.kids===1?20830:p.kids===2?45830:45830+33330*(p.kids-2);
+  // 간이세액표는 8세 이상이 기준이라 2017·2018년생이 있으면 실제로는 덜 뗍니다 (화면 안내문에 적어 둠)
+  const c=p.kids9<=0?0:p.kids9===1?20830:p.kids9===2?45830:45830+33330*(p.kids9-2);
   const mon=Math.floor(Math.max(0,base-c)/10)*10;
   const sme=p.smeRate&&p.smeMonthly?Math.min(Math.floor(mon*p.smeRate/10)*10*12,2e6):0;   // 매달 감면받은 금액 (연 200만 원 한도)
   return mon*12-sme;
@@ -607,7 +612,7 @@ $('d-stuKids').addEventListener('change',()=>{ stuTouched=true; render(); });   
 $('details').addEventListener('input',e=>{ if(e.target.tagName==='INPUT'){ const n=num(e.target.value); e.target.value=n?fmt(n):e.target.placeholder&&/\d/.test(e.target.value)?'0':''; } render(); });   // '자동' 칸은 0을 넣으면 0원으로 계산합니다
 $('details').addEventListener('change',e=>{ if(e.target.tagName==='SELECT') render(); });
 $('i-fam').innerHTML=[1,2,3,4,5,6,7].map(n=>'<option value="'+n+'">'+n+'명'+(n===1?' (본인만)':'')+'</option>').join('');
-$('i-child').innerHTML=[0,1,2,3,4,5].map(n=>'<option value="'+n+'">'+(n?n+'명':'없음')+'</option>').join('');
+$('i-child').innerHTML=$('i-child9').innerHTML=[0,1,2,3,4,5].map(n=>'<option value="'+n+'">'+(n?n+'명':'없음')+'</option>').join('');
 $('v-sal').value='0'; $('r-sal').value=0;
 
 // 게이지와 금액 칸을 서로 맞춥니다
@@ -617,16 +622,19 @@ $('v-sal').value='0'; $('r-sal').value=0;
   v.addEventListener('input',()=>{ const n=num(v.value); v.value=n?fmt(n):''; r.value=n; render(); });
 });
 $('i-old').innerHTML=$('i-dis').innerHTML=[0,1,2,3,4].map(n=>'<option value="'+n+'">'+(n?n+'명':'없음')+'</option>').join('');
-['i-nontax','i-fam','i-child','i-home','i-old','i-dis','i-birth','i-woman','i-single','i-marry'].forEach(id=>$(id).addEventListener(id==='i-nontax'?'input':'change',()=>{
+let kid9Touched=false;
+['i-nontax','i-fam','i-child','i-child9','i-home','i-old','i-dis','i-birth','i-woman','i-single','i-marry'].forEach(id=>$(id).addEventListener(id==='i-nontax'?'input':'change',()=>{
   if(id==='i-nontax'){ const n=num($(id).value); $(id).value=n?fmt(n):''; }
-  if(id==='i-child'&&+$('i-fam').value<1+ +$('i-child').value) $('i-fam').value=Math.min(7,1+ +$('i-child').value);  // 자녀는 기본공제 가족에도 들어갑니다
-  if(id==='i-child'&&!stuTouched) $('d-stuKids').value=Math.min(5,+$('i-child').value);                                // 학생 자녀 수는 따로 고치기 전까지 자녀 수를 따릅니다
+  if(id==='i-child9'){ kid9Touched=true; if(+$('i-child').value<+$('i-child9').value) $('i-child').value=$('i-child9').value; }
+  if(id==='i-child'&&(!kid9Touched||+$('i-child9').value>+$('i-child').value)) $('i-child9').value=$('i-child').value;   // 따로 고치기 전까지 자녀 수를 따르고, 자녀 수를 넘지 않습니다
+  if((id==='i-child'||id==='i-child9')&&+$('i-fam').value<1+ +$('i-child').value) $('i-fam').value=Math.min(7,1+ +$('i-child').value);  // 자녀는 기본공제 가족에도 들어갑니다
+  if((id==='i-child'||id==='i-child9')&&!stuTouched) $('d-stuKids').value=Math.min(5,+$('i-child').value);                                // 학생 자녀 수는 따로 고치기 전까지 자녀 수를 따릅니다
   if((id==='i-old'||id==='i-dis')&&+$('i-fam').value<+$(id).value) $('i-fam').value=$(id).value;                  // 경로·장애인도 기본공제 가족 안에서 셉니다
   render();
 }));
 
 function read(){
-  const p={nontax:Math.min(num($('i-nontax').value),num($('v-sal').value)/12),fam:+$('i-fam').value,kids:+$('i-child').value,home:$('i-home').checked,
+  const p={nontax:Math.min(num($('i-nontax').value),num($('v-sal').value)/12),fam:+$('i-fam').value,kids:+$('i-child').value,kids9:+$('i-child9').value,home:$('i-home').checked,
     old:+$('i-old').value,dis:+$('i-dis').value,birth:+$('i-birth').value,woman:$('i-woman').checked,single:$('i-single').checked,marry:$('i-marry').checked};
   GAUGES.forEach(([k])=>p[k]=num($('v-'+k).value));
   DKEYS.forEach(([k,,,type])=>{ const el=$('d-'+k); p[k]= type&&type.startsWith('s:') ? Number(el.value) : num(el.value); });
@@ -650,7 +658,7 @@ function setD(k,v){ const el=$('d-'+k); if(el.tagName==='SELECT') el.value=Strin
 function fillReceipt(v){
   const has3=v.c_credit!=null||v.m_gen!=null||v.m_spec!=null;
   const ntM=Math.round(v.nontaxYear/12); setG('sal',v.gross+ntM*12); $('i-nontax').value=fmt(ntM);   // 비과세는 월 단위라 끝전이 생기므로 총급여가 영수증과 같도록 연봉을 맞춥니다
-  $('i-fam').value=Math.min(7,1+v.spouse+v.dep); $('i-child').value=Math.min(5,v.kids);
+  $('i-fam').value=Math.min(7,1+v.spouse+v.dep); $('i-child').value=$('i-child9').value=Math.min(5,v.kids); kid9Touched=true;
   $('i-old').value=Math.min(4,v.old); $('i-dis').value=Math.min(4,v.dis);
   $('i-woman').checked=!!v.woman; $('i-single').checked=!!v.single; $('i-marry').checked=v.marry>0;
   $('i-birth').value= v.birthCr>=7e5?3:v.birthCr>=5e5?2:v.birthCr>0?1:0;
@@ -689,6 +697,7 @@ $('up-file').addEventListener('change',async e=>{
   m.innerHTML='영수증을 읽어 칸을 채웠습니다. 영수증의 결정세액(소득세)은 <b>'+won(res.v.finTax)+'원</b>, 이 계산기(2026년 귀속 기준)는 <b>'+won(r.fin)+'원</b>'
     +(Math.abs(gap)<1000?'으로 같습니다.':'으로 '+won(Math.abs(gap))+'원 차이가 납니다. 2026년에 바뀐 규정이나, 이 계산기가 단순하게 본 항목(6세 이하 가족 의료비 구분 등) 때문일 수 있습니다.')
     +(res.note.length?'<br>'+res.note.join('<br>'):'')
+    +(res.v.dep?'<br><b>자녀가 있다면 자녀 칸을 확인해 주세요.</b> 영수증에는 자녀세액공제를 받은 자녀 수만 나옵니다. 나머지 어린 자녀는 자녀 수에 더하고, 2017년에 태어난 자녀는 「그중 2016년 이전 출생」에서 빼 주세요.':'')
     +'<br><span style="font-size:12.5px;color:var(--mute)">이제 연봉 게이지를 움직여 보세요. 다른 항목은 영수증 그대로 두고 연봉만 바꿨을 때 세금이 어떻게 달라지는지 볼 수 있습니다.</span>';
 });
 
@@ -854,7 +863,7 @@ function render(){
     +'<tr class="grp"><td colspan="3">세액공제</td></tr>'
     +(r.sme?row('중소기업 취업자 감면',(p.smeRate*100)+'%, 200만 원 한도','− '+won(r.sme)+'원'):'')
     +row('근로소득세액공제','한도 '+won(wageCreditLimit(g))+'원 (총급여 기준)'+(r.sme?', 감면 비율만큼 줄임':''),'− '+won(r.wc)+'원')
-    +row('자녀세액공제',p.kids?'자녀 '+p.kids+'명':'해당 없음',r.childCr?'− '+won(r.childCr)+'원':'0원',r.childCr?'':'off')
+    +row('자녀세액공제',p.kids9?'2016년 이전 출생 '+p.kids9+'명':'해당 없음',r.childCr?'− '+won(r.childCr)+'원':'0원',r.childCr?'':'off')
     +(r.birthCr?row('출산·입양 세액공제',['','첫째','둘째','셋째 이상'][p.birth],'− '+won(r.birthCr)+'원'):'')
     +(r.marryCr?row('결혼세액공제','2024~2026년 혼인신고','− '+won(r.marryCr)+'원'):'')
     +row('연금저축·IRP',(r.penRate*100)+'% (총급여 5,500만 원 기준)'+(p.isa?', ISA 전환분 포함':''),r.penCr?'− '+won(r.penCr)+'원':'0원',r.penCr?'':'off')
