@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [2027년 달라지는 세금·4대보험·근로기준법, 사장님이 챙길 것은 무엇인가요?](https://www.hantax47.com/column/2027-business-changes.html)
 - [부가세 신고 준비서류, 홈택스에 없어서 따로 보낼 자료는 무엇인가요?](https://www.hantax47.com/column/vat-filing-documents.html)
 - [가지급금 인정이자, 왜 12월 31일까지 입금해야 하나요?](https://www.hantax47.com/column/gajigeupgeum-interest.html)
 - [연말정산 일괄제공, 회사가 직원 간소화 PDF를 모으지 않아도 되나요?](https://www.hantax47.com/column/year-end-bulk-company.html)
