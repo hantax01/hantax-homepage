@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [고용·산재보험, 2027년부터 소득 기준으로 바뀌면 무엇이 달라지나요?](https://www.hantax47.com/column/employment-insurance-income-2027.html)
 - [부양가족 공제 요건, 누구를 올릴 수 있고 소득은 얼마까지인가요?](https://www.hantax47.com/column/dependent-deduction.html)
 - [2026년 귀속 연말정산(2027년 1월), 무엇이 달라지나요?](https://www.hantax47.com/column/year-end-tax-2026-changes.html)
 - [2027년 달라지는 세금·4대보험·근로기준법, 사장님이 챙길 것은 무엇인가요?](https://www.hantax47.com/column/2027-business-changes.html)
