@@ -27,6 +27,7 @@ jobs:
           git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' | while read -r f; do
             case "$(basename "$f")" in _*) continue;; esac          # _template.html 같은 초안 제외
             grep -q 'http-equiv="refresh"' "$f" && continue          # 옛 주소 이동 페이지 제외
+            grep -q 'name="robots" content="noindex' "$f" && continue # 숨김 페이지 제외
             p="${f%index.html}"                                       # column/index.html → column/
             echo "$SITE/$p" >> urls.txt
           done
