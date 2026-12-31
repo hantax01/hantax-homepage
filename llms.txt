@@ -22,6 +22,7 @@
 - [세금 계산기 목록](https://www.hantax47.com/tools/)
 
 ## 세무 칼럼
+- [2027년 소득세 구간과 식대 비과세가 바뀌면 연봉별로 세금이 얼마나 줄어드나요?](https://www.hantax47.com/column/income-tax-bracket-2027.html)
 - [고용·산재보험, 2027년부터 소득 기준으로 바뀌면 무엇이 달라지나요?](https://www.hantax47.com/column/employment-insurance-income-2027.html)
 - [부양가족 공제 요건, 누구를 올릴 수 있고 소득은 얼마까지인가요?](https://www.hantax47.com/column/dependent-deduction.html)
 - [2026년 귀속 연말정산(2027년 1월), 무엇이 달라지나요?](https://www.hantax47.com/column/year-end-tax-2026-changes.html)
