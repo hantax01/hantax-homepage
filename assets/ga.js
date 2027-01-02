@@ -14,7 +14,7 @@
     var a=e.target.closest&&e.target.closest('a,button');
     if(!a) return;
     var h=a.getAttribute('href')||'', p=h.split(/[?#]/)[0];   // ?from= 같은 꼬리표가 붙어도 같은 링크로 봅니다
-    if(h.indexOf('pf.kakao.com')>=0) gtag('event','kakao_click');
+    if(h.indexOf('pf.kakao.com')>=0) gtag('event','kakao_click',{loc:a.getAttribute('data-loc')||'page'});
     else if(h.indexOf('tel:')===0) gtag('event','phone_click');
     else if(p.indexOf('book.hantax47.com/demo')>=0) gtag('event','sample_click',{loc:a.getAttribute('data-loc')||((a.closest('section[id]')||{}).id)||'page'});
     else if(/(^|\/)consult\/?$/.test(p)) gtag('event','consult_click');
