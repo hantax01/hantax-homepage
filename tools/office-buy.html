@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사무실 매입 계산기 2026, 월세로 쓸까요 살까요? | 한택스</title>
+<title>사무실 매입 계산기 2027, 월세로 쓸까요 살까요? | 한택스</title>
 <meta name="description" content="사무실과 상가를 월세로 쓸 때와 회사가 살 때, 대표님이 사서 회사에 임대할 때를 한 해 기준으로 비교합니다. 대출이자와 재산세·종부세·교통유발부담금, 취득세까지 넣어 법인과 개인사업자의 절세 효과를 계산합니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/office-buy.html">
 <meta property="og:title" content="사무실, 월세로 쓸까요 살까요?">
@@ -306,7 +306,11 @@
             <option value="0.1">중소기업특별세액감면 10%</option>
             <option value="0.2">중소기업특별세액감면 20%</option>
             <option value="0.3">중소기업특별세액감면 30%</option>
+            <option value="0.25">창업중소기업 세액감면 25%</option>
             <option value="0.5">창업중소기업 세액감면 50%</option>
+            <option value="0.6">창업중소기업 세액감면 60%</option>
+            <option value="0.7">창업중소기업 세액감면 70%</option>
+            <option value="0.75">창업중소기업 세액감면 75%</option>
             <option value="0.8">창업중소기업 세액감면 80%</option>
             <option value="1">창업중소기업 세액감면 100%</option>
           </select>
@@ -444,7 +448,7 @@ mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
 /* ── 사무실 월세와 매입 ────────────────────── */
-// 법인세와 종합소득세 (2026년 기준)
+// 법인세와 종합소득세 (2027년 1월 시행 중인 세율)
 const CIT=[[200000000,.10,0],[Infinity,.20,20000000]];
 const PIT=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
            [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
@@ -453,7 +457,7 @@ const f10=x=>(x<0?-1:1)*Math.floor(Math.abs(x)/10+1e-9)*10;
 const ACQ=0.046, ACQ_HEAVY=0.094;       // 취득세 (지방교육세·농특세 포함), 과밀억제권역 설립 5년 이내 법인 중과
 const PUB_RATIO=0.7;                    // 공시가격을 모르면 매입가의 70%
 const FMV=0.7;                          // 재산세 공정시장가액비율
-const HEALTH_FREE=20000000, HEALTH=0.0719, CARE=0.1314;   // 보수 외 소득 2천만 원 초과분 건강보험료
+const HEALTH_FREE=20000000, HEALTH=0.0719, CARE=0.9994/7.19;   // 보수 외 소득 2천만 원 초과분 건강보험료
 
 // 재산세·지방교육세·도시지역분·종합부동산세 (한 해)
 function holdTaxes(c){

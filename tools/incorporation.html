@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>법인전환 세금 계산기, 개인사업자와 법인 비교 | 한택스</title>
-<meta name="description" content="개인사업자로 계속할 때와 법인으로 전환해 대표 연봉을 정할 때의 종합소득세, 법인세, 4대보험을 나란히 비교합니다. 2026년 세율과 중소기업 세액감면을 반영했습니다.">
+<meta name="description" content="개인사업자로 계속할 때와 법인으로 전환해 대표 연봉을 정할 때의 종합소득세, 법인세, 4대보험을 나란히 비교합니다. 2027년 세율과 중소기업 세액감면을 반영했습니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/incorporation.html">
 <meta property="og:title" content="법인전환, 세금이 얼마나 달라질까요?">
 <meta property="og:description" content="개인사업자 유지와 법인전환을 세금과 4대보험까지 비교하는 계산기">
@@ -154,7 +154,7 @@
    "name": "세율은 어떻게 적용되나요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "법인세는 2026년 기준 과세표준 2억 원 이하 10%, 초과 20%에 지방소득세를 포함했고, 개인 종합소득세는 6~45% 누진세율에 지방소득세(세액의 10%)를 포함했습니다."
+    "text": "법인세는 2027년 기준 과세표준 2억 원 이하 10%, 초과 20%에 지방소득세를 포함했고, 개인 종합소득세는 6~45% 누진세율에 지방소득세(세액의 10%)를 포함했습니다."
    }
   },
   {
@@ -185,7 +185,7 @@
 }
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"법인전환, 세금이 얼마나 달라질까요?","url":"https://www.hantax47.com/tools/incorporation.html","description":"개인사업자로 계속할 때와 법인으로 전환해 대표 연봉을 정할 때의 종합소득세, 법인세, 4대보험을 나란히 비교합니다. 2026년 세율과 중소기업 세액감면을 반영했습니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://www.hantax47.com/about/#hanjinsik","name":"한진식"},"provider":{"@type":"AccountingService","@id":"https://www.hantax47.com/#org","name":"한택스"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"법인전환, 세금이 얼마나 달라질까요?","url":"https://www.hantax47.com/tools/incorporation.html","description":"개인사업자로 계속할 때와 법인으로 전환해 대표 연봉을 정할 때의 종합소득세, 법인세, 4대보험을 나란히 비교합니다. 2027년 세율과 중소기업 세액감면을 반영했습니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://www.hantax47.com/about/#hanjinsik","name":"한진식"},"provider":{"@type":"AccountingService","@id":"https://www.hantax47.com/#org","name":"한택스"}}
 </script>
 </head>
 <body>
@@ -229,7 +229,11 @@
             <option value="10">중소기업특별세액감면 10%</option>
             <option value="20">중소기업특별세액감면 20%</option>
             <option value="30">중소기업특별세액감면 30%</option>
+            <option value="25">창업중소기업 세액감면 25%</option>
             <option value="50">창업중소기업 세액감면 50%</option>
+            <option value="60">창업중소기업 세액감면 60%</option>
+            <option value="70">창업중소기업 세액감면 70%</option>
+            <option value="75">창업중소기업 세액감면 75%</option>
             <option value="100">창업중소기업 세액감면 100%</option>
           </select>
         </div>
@@ -238,7 +242,7 @@
           <div class="unit"><input type="text" id="i-salary" inputmode="numeric"><span>원</span></div>
         </div>
         <div class="fw">
-          <label class="chkline"><input type="checkbox" id="i-hascard"> 카드·현금영수증 매출이 있어요 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="소매업, 음식점, 숙박업, 미용실처럼 주로 소비자에게 파는 개인사업자는 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 부가세에서 빼 줍니다. 2027년부터는 1%, 연 500만 원 한도입니다. 법인과 작년 매출(부가세 제외)이 10억 원을 넘는 개인사업자는 받을 수 없어, 법인으로 바꾸면 없어지는 혜택입니다.">?</button></label>
+          <label class="chkline"><input type="checkbox" id="i-hascard"> 카드·현금영수증 매출이 있어요 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="소매업, 음식점, 숙박업, 미용실처럼 주로 소비자에게 파는 개인사업자는 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 부가세에서 빼 줍니다. 2027년 말까지이고, 2028년부터는 1%, 연 500만 원 한도입니다. 법인과 작년 매출(부가세 제외)이 10억 원을 넘는 개인사업자는 받을 수 없어, 법인으로 바꾸면 없어지는 혜택입니다.">?</button></label>
         </div>
         <div id="w-card" hidden>
           <label for="i-card">1년 카드·현금영수증 매출 <small>부가세 포함</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="1년 동안 카드, 현금영수증, 간편결제로 받은 매출 합계입니다. 부가세 신고서의 신용카드매출전표 등 발행금액을 두 기 합쳐 넣으시면 됩니다.">?</button></label>
@@ -303,7 +307,7 @@
         </details>
         <details>
           <summary>세율은 어떻게 적용되나요?</summary>
-          <div class="a">법인세는 2026년 기준 과세표준 2억 원 이하 10%, 초과 20%에 지방소득세를 포함했고, 개인 종합소득세는 6~45% 누진세율에 지방소득세(세액의 10%)를 포함했습니다.</div>
+          <div class="a">법인세는 2027년 기준 과세표준 2억 원 이하 10%, 초과 20%에 지방소득세를 포함했고, 개인 종합소득세는 6~45% 누진세율에 지방소득세(세액의 10%)를 포함했습니다.</div>
         </details>
         <details>
           <summary>건강보험료는 어떻게 달라지나요?</summary>
@@ -321,9 +325,9 @@
 
       <p class="disc">
         · 계산 결과는 참고용입니다. 실제 세금은 업종과 공제, 배당과 퇴직금 계획에 따라 달라집니다.<br>
-        · 세율과 보험료율은 2026년 기준입니다.<br>
+        · 세율과 보험료율은 2027년 1월 기준입니다.<br>
         · 인적공제 같은 소득공제는 금액이 크지 않아 편의상 계산에서 뺐습니다.<br>
-        · 카드·현금영수증 매출 세액공제는 개인사업자만 받는 부가세 공제로, 2026년 기준(1.3%, 연 1,000만 원 한도)으로 계산했습니다. 공제액이 그 기간 낼 부가세보다 크면 넘는 부분은 없어집니다.
+        · 카드·현금영수증 매출 세액공제는 개인사업자만 받는 부가세 공제로, 2027년 기준(1.3%, 연 1,000만 원 한도)으로 계산했습니다. 공제액이 그 기간 낼 부가세보다 크면 넘는 부분은 없어집니다.
       </p>
 
       <div class="more">
@@ -379,7 +383,7 @@ mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
 /* ── 세금 계산 ─────────────────────────────── */
-// 종합소득세·근로소득세 공통 누진세율 (2026년 기준, 지방소득세 제외)
+// 종합소득세·근로소득세 공통 누진세율 (2027년 1월 현재 소득세법 제55조, 지방소득세 제외)
 const PIT=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
            [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
 function pit(base){ if(base<=0)return 0; for(const[lim,r,d]of PIT) if(base<=lim) return Math.max(0,(base*r-d))*1.1; return 0; }
@@ -391,11 +395,11 @@ function earnedDeduct(sal){
   if(sal<=100000000) return 12000000+(sal-45000000)*.05;
   return Math.min(20000000,14750000+(sal-100000000)*.02);
 }
-// 법인세 (2026년: 2억 이하 10%, 초과 20%)
+// 법인세 (2026년부터: 2억 이하 10%, 초과 20%)
 const LOCAL=1.1; // 지방소득세 10% 포함
-/* 2026년 4대보험 요율 (대표이사·개인사업자는 고용·산재 제외) */
-const NP_RATE=0.095, NP_MAX_M=6370000, NP_MIN_M=400000;
-const HI_RATE=0.0719, LTC_RATE=0.009448, HI_MAX_M=120080000;
+/* 2027년 4대보험 요율 (대표이사·개인사업자는 고용·산재 제외) */
+const NP_RATE=0.10, NP_MAX_M=6590000, NP_MIN_M=410000;
+const HI_RATE=0.0719, LTC_RATE=0.009994, HI_MAX_M=9431580/HI_RATE;
 let INS_MODE=true;
 /* 개인사업자: 지역가입자, 소득분 전액 본인부담 */
 function soloInsurance(income){
@@ -424,7 +428,7 @@ const r4=v=>Math.round(v/1e4)*1e4;
 const manwon=v=>{ if(Math.abs(v)<1e6) return won(v)+'원'; const a=Math.abs(r4(v)), e=Math.floor(a/1e8), m=a%1e8/1e4;
   return (v<0?'-':'')+(e?e.toLocaleString('ko-KR')+'억'+(m?' ':''):'')+(m?m.toLocaleString('ko-KR')+'만':'')+' 원'; };
 const num=s=>Number(String(s).replace(/[^0-9]/g,''))||0;
-/* 카드·현금영수증 매출 세액공제(부가가치세법 제46조): 개인사업자만, 작년 공급가액 10억 원 이하, 2026년까지 1.3%·연 1,000만 원 한도 */
+/* 카드·현금영수증 매출 세액공제(부가가치세법 제46조): 개인사업자만, 작년 공급가액 10억 원 이하, 2027년까지 1.3%·연 1,000만 원 한도 */
 const CARD_RATE=0.013, CARD_CAP=10000000;
 function cardSales(){ return document.getElementById('i-hascard').checked?num(document.getElementById('i-card').value):0; }
 function cardK(){ return document.getElementById('i-over').value==='1'?0:Math.min(cardSales()*CARD_RATE,CARD_CAP); }

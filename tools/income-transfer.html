@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>대표 연봉 계산기 2026, 대표 연봉 얼마가 적당할까요? | 한택스</title>
+<title>대표 연봉 계산기 2027, 대표 연봉 얼마가 적당할까요? | 한택스</title>
 <meta name="description" content="법인 대표가 연봉이나 배당으로 돈을 가져갈 때 법인세 절감, 소득세, 4대보험을 합쳐 세금이 얼마나 늘어나는지 계산합니다. 연봉과 배당 중 어느 쪽이 유리한지 그래프로 비교합니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/income-transfer.html">
 <meta property="og:title" content="대표 연봉, 얼마가 적당할까요?">
@@ -190,7 +190,7 @@
    "name": "4대보험은 어떻게 반영되나요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "대표이사는 고용보험과 산재보험 가입 대상이 아니므로 국민연금(9.5%, 기준소득월액 상한 월 637만 원), 건강보험(7.19%), 장기요양보험(0.9448%)만 반영했습니다. 회사부담 보험료는 법인 비용으로 보아 법인세를 줄이고, 본인부담 보험료는 대표님 소득공제에 반영했습니다."
+    "text": "대표이사는 고용보험과 산재보험 가입 대상이 아니므로 국민연금(10%, 기준소득월액 상한 월 659만 원), 건강보험(7.19%), 장기요양보험(0.9994%)만 반영했습니다. 회사부담 보험료는 법인 비용으로 보아 법인세를 줄이고, 본인부담 보험료는 대표님 소득공제에 반영했습니다."
    }
   },
   {
@@ -207,6 +207,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "법인세를 최저한세율 7%로 계산합니다. 지방소득세는 공제와 감면을 적용하지 않으므로 감면 전 세액을 기준으로 10%를 더했습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 소득세 과세표준 변경도 반영되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "지금 시행 중인 구간(1,400만 원까지 6%, 5,000만 원까지 15%)을 기본으로 계산합니다. 1,500만 원까지 6%, 5,300만 원까지 15%로 넓히는 정부 발표안은 아직 국회를 통과하지 않았습니다. 소득세 과세표준 칸에서 정부 발표안을 고르시면 통과됐을 때의 세금을 미리 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "식대는 어떻게 계산하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "연봉에 들어 있는 식대를 월 금액으로 넣으시면 20만 원까지는 소득세와 4대보험을 매기지 않습니다. 법인의 비용으로는 그대로 인정됩니다. 20만 원을 넘는 금액은 급여로 보고 계산합니다."
    }
   }
  ]
@@ -279,6 +295,17 @@
           <label for="i-credit">세액공제 합계 <small>연금계좌·기부금 등</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="계산이 끝난 세금에서 직접 빼 주는 금액입니다. 연금저축, 보장성 보험료, 의료비, 교육비, 기부금 등이 해당합니다. 소득공제가 소득을 줄이는 것이라면 세액공제는 세금 자체를 줄여 줍니다. 원천징수영수증의 세액공제 합계를 넣어 주세요.">?</button></label>
           <div class="unit"><input type="text" id="i-credit" inputmode="numeric"><span>원</span></div>
         </div>
+        <div>
+          <label for="i-meal">연봉에 들어 있는 식대 <small>한 달 금액, 없으면 비워 두세요</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="현금으로 받는 식대는 월 20만 원까지 소득세와 4대보험이 붙지 않습니다. 회사가 식사를 따로 주지 않을 때만 비과세입니다. 넣으신 금액 가운데 20만 원까지만 비과세로 보고, 넘는 금액은 급여로 계산합니다. 연봉을 바꿔 볼 때도 같은 식대를 받는다고 봅니다.">?</button></label>
+          <div class="unit"><input type="text" id="i-meal" inputmode="numeric" placeholder="예: 200,000"><span>원</span></div>
+        </div>
+        <div>
+          <label for="i-pit">소득세 과세표준 <small>세율을 매기는 구간</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="2027년 1월 현재 시행 중인 기준은 1,400만 원까지 6%, 5,000만 원까지 15%입니다. 정부가 2026년 12월 29일에 1,500만 원까지 6%, 5,300만 원까지 15%로 넓히는 안을 발표했지만 아직 국회를 통과하지 않았습니다. 발표안을 고르면 통과됐을 때의 세금을 미리 볼 수 있습니다.">?</button></label>
+          <select id="i-pit">
+            <option value="now">지금 시행 중인 기준 (6% 구간 1,400만 원까지)</option>
+            <option value="plan">정부 발표안 (국회 통과 전, 6% 구간 1,500만 원까지)</option>
+          </select>
+        </div>
       </div>
       <button class="btn btn-primary simbtn" id="calc">세금 비교하기</button>
       <div class="warn" id="warn"></div>
@@ -348,7 +375,7 @@
         </details>
         <details>
           <summary>4대보험은 어떻게 반영되나요?</summary>
-          <div class="a">대표이사는 고용보험과 산재보험 가입 대상이 아니므로 국민연금(9.5%, 기준소득월액 상한 월 637만 원), 건강보험(7.19%), 장기요양보험(0.9448%)만 반영했습니다. 회사부담 보험료는 법인 비용으로 보아 법인세를 줄이고, 본인부담 보험료는 대표님 소득공제에 반영했습니다.</div>
+          <div class="a">대표이사는 고용보험과 산재보험 가입 대상이 아니므로 국민연금(10%, 기준소득월액 상한 월 659만 원), 건강보험(7.19%), 장기요양보험(0.9994%)만 반영했습니다. 회사부담 보험료는 법인 비용으로 보아 법인세를 줄이고, 본인부담 보험료는 대표님 소득공제에 반영했습니다.</div>
         </details>
         <details>
           <summary>배당에도 건강보험료가 붙나요?</summary>
@@ -358,11 +385,19 @@
           <summary>공제와 감면이 많은 회사를 고르면 무엇이 달라지나요?</summary>
           <div class="a">법인세를 최저한세율 7%로 계산합니다. 지방소득세는 공제와 감면을 적용하지 않으므로 감면 전 세액을 기준으로 10%를 더했습니다.</div>
         </details>
+        <details>
+          <summary>2027년 소득세 과세표준 변경도 반영되나요?</summary>
+          <div class="a">지금 시행 중인 구간(1,400만 원까지 6%, 5,000만 원까지 15%)을 기본으로 계산합니다. 1,500만 원까지 6%, 5,300만 원까지 15%로 넓히는 정부 발표안은 아직 국회를 통과하지 않았습니다. 소득세 과세표준 칸에서 정부 발표안을 고르시면 통과됐을 때의 세금을 미리 볼 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>식대는 어떻게 계산하나요?</summary>
+          <div class="a">연봉에 들어 있는 식대를 월 금액으로 넣으시면 20만 원까지는 소득세와 4대보험을 매기지 않습니다. 법인의 비용으로는 그대로 인정됩니다. 20만 원을 넘는 금액은 급여로 보고 계산합니다.</div>
+        </details>
       </div>
 
       <p class="disc">
         · 계산 결과는 참고용입니다. 주주는 대표님 한 분으로 보았고 다른 소득은 넣으신 금액만 반영합니다.<br>
-        · 세율과 보험료율은 2026년 기준이며 해마다 바뀌므로 신고 시점에 다시 확인하셔야 합니다.
+        · 4대보험 요율은 2027년, 소득세 구간은 2027년 1월 시행 중인 법 기준이며 해마다 바뀌므로 신고 시점에 다시 확인하셔야 합니다.
       </p>
 
       <div class="more">
@@ -411,7 +446,7 @@
   <div class="copy">© 2026 HanTax</div>
 </footer>
 
-<script src="../assets/tax-core.js?v=2"></script>
+<script src="../assets/tax-core.js?v=3"></script>
 <script>
 const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-links");
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
@@ -427,7 +462,7 @@ let NP=0;             // 입력한 당기순이익(대표님 연봉을 뺀 재�
 let ALT_SAL=0, ALT_DIV=0;   // 슬라이더로 바꿔 보는 조합
 // 연봉을 바꿔 보려면 현재 연봉을 빼기 전 이익에서 출발해야 합니다.
 // 4대보험을 함께 볼 때는 회사부담 보험료도 법인 비용이라 함께 빼기 전으로 돌립니다.
-function GP(){ return NP>0 ? NP + CUR_SAL + (INS_MODE ? salaryInsurance(CUR_SAL).company : 0) : 0; }
+function GP(){ return NP>0 ? NP + CUR_SAL + (INS_MODE ? salaryInsurance(CUR_SAL-mealFree(CUR_SAL)).company : 0) : 0; }
 function compute(profit,total,salary){
   const sal=Math.min(salary,profit);
   return [ scenario(profit,CUR_SAL,CUR_DIV),   // 현재
@@ -485,7 +520,7 @@ function render(profit,total,salary){
 
   document.getElementById('res-sub').textContent=
     '당기순이익 '+won(NP)+'원 · 현재 연봉 '+won(CUR_SAL)+'원 · 소득공제 '+won(DEDUCT)+'원'
-    +(OTHER>0?' · 다른 소득 '+won(OTHER)+'원':'')+(CREDIT>0?' · 세액공제 '+won(CREDIT)+'원':'')
+    +(OTHER>0?' · 다른 소득 '+won(OTHER)+'원':'')+(CREDIT>0?' · 세액공제 '+won(CREDIT)+'원':'')+(MEAL>0?' · 비과세 식대 월 '+won(Math.min(MEAL,MEAL_MAX))+'원':'')+(PIT===PIT_TABLE.plan?' · 과세표준 정부 발표안':'')
     +({'1':' · 최저한세 7%','2':' · 이월결손금','3':' · 연구비 세액공제'}[CIT_MODE]||'')+(INS_MODE?' · 4대보험 포함':' · 세금만');
 
   // 배당 재원 부족 안내
@@ -528,7 +563,7 @@ function render(profit,total,salary){
   if(newRow.left>0) msg+='<br><br>법인에 남은 '+manwon(newRow.left)+'은 법인세를 이미 낸 돈이지만, 대표님이 꺼내 쓰시려면 배당소득세를 한 번 더 내야 합니다. 퇴직금처럼 세금이 적은 방법도 있으니 미리 준비하면 세금을 줄일 수 있습니다.';
   msg+='<br><br><span style="font-size:14px;color:var(--mute)">연봉과 배당을 어떻게 나눌지는 <a href="pay-mix.html">연봉과 배당, 어떻게 나눌까요?</a> 계산기에서 비교해 보세요.</span>';
   msg+= INS_MODE
-    ? '<br><br><span style="font-size:14px;color:var(--mute)">국민연금은 기준소득월액 상한(월 637만 원)이 있어 연봉 7,600만 원쯤부터는 더 늘지 않지만, 건강보험료는 상한 없이 계속 붙습니다. 배당은 연 2,000만 원까지 건강보험료가 붙지 않습니다.</span>'
+    ? '<br><br><span style="font-size:14px;color:var(--mute)">국민연금은 기준소득월액 상한(월 659만 원)이 있어 연봉 7,900만 원쯤부터는 더 늘지 않지만, 건강보험료는 상한 없이 계속 붙습니다. 배당은 연 2,000만 원까지 건강보험료가 붙지 않습니다.</span>'
     : '<br><br><span style="font-size:14px;color:var(--mute)">여기에 국민연금과 건강보험료가 더 빠집니다. 위 탭에서 <b>4대보험까지 보기</b>를 누르면 보험료까지 함께 계산합니다.</span>';
   document.getElementById('verdict').innerHTML=msg;
 
@@ -651,7 +686,7 @@ function renderSteps(profit,total,rows){
 
     html+=sec('법인')
       +row('연봉을 빼기 전 이익', INS_MODE
-            ? '당기순이익 '+won(NP)+' + 현재 연봉 '+won(CUR_SAL)+' + 현재 연봉의 회사부담 보험료 '+won(salaryInsurance(CUR_SAL).company)
+            ? '당기순이익 '+won(NP)+' + 현재 연봉 '+won(CUR_SAL)+' + 현재 연봉의 회사부담 보험료 '+won(salaryInsurance(CUR_SAL-mealFree(CUR_SAL)).company)
             : '당기순이익 '+won(NP)+' + 현재 연봉 '+won(CUR_SAL), won(profit)+'원')
       +row('법인 과세표준', INS_MODE
             ? '연봉을 빼기 전 이익 '+won(profit)+' − 급여 '+won(r.salary)+' − 회사부담 보험료 '+won(r.ins.company)
@@ -670,12 +705,13 @@ function renderSteps(profit,total,rows){
 
     if(r.salary>0 || OTHER>0){
       html+=sec(OTHER>0?'대표님 근로소득과 다른 소득':'대표님 근로소득')
-        +(r.salary>0?row('근로소득공제','연봉 '+won(r.salary)+' 구간별 공제',won(pt.edu)+'원'):'')
+        +(r.salary>r.taxSal?row('비과세 식대','월 '+won(Math.min(MEAL,MEAL_MAX))+' × 12개월 (월 20만 원까지)','−'+won(r.salary-r.taxSal)+'원'):'')
+        +(r.salary>0?row('근로소득공제',(r.salary>r.taxSal?'비과세를 뺀 연봉 ':'연봉 ')+won(r.taxSal)+' 구간별 공제',won(pt.edu)+'원'):'')
         +(INS_MODE&&r.salary>0?row('본인부담 보험료 공제','국민연금·건강보험 본인부담분',won(pt.selfIns)+'원'):'')
         +(OTHER>0?row('다른 소득','임대·사업 등 직접 입력한 금액',won(OTHER)+'원'):'')
         +(DEDUCT>0?row('소득공제','인적공제·연금 등 직접 입력한 금액',won(DEDUCT)+'원'):'')
         +row(OTHER>0?'종합소득 과세표준 (배당 전)':'근로소득 과세표준',
-             (r.salary>0?'연봉 − 근로소득공제':'')+(INS_MODE&&r.salary>0?' − 본인부담 보험료':'')
+             (r.salary>0?'연봉 '+(r.salary>r.taxSal?'− 비과세 식대 ':'')+'− 근로소득공제':'')+(INS_MODE&&r.salary>0?' − 본인부담 보험료':'')
              +(OTHER>0?(r.salary>0?' + 다른 소득':'다른 소득'):'')+(DEDUCT>0?' − 소득공제':''),won(pt.earned)+'원');
     }
 
@@ -719,16 +755,16 @@ function renderSteps(profit,total,rows){
     html+=row('개인 세금 합계','',won(r.pTax)+'원',true);
     if(INS_MODE){
       const ins=r.ins;
-      html+=sec('4대보험 (2026년 요율)');
+      html+=sec('4대보험 (2027년 요율)');
       if(r.salary>0){
-        html+=row('국민연금','기준소득월액 '+won(ins.npBase)+' × 9.5% × 12개월',won(ins.np)+'원')
+        html+=row('국민연금','기준소득월액 '+won(ins.npBase)+' × 10% × 12개월',won(ins.np)+'원')
              +row('건강보험','보수월액 '+won(ins.hiBase)+' × 7.19% × 12개월',won(ins.hi)+'원')
-             +row('장기요양','보수월액 × 0.9448% × 12개월',won(ins.ltc)+'원')
+             +row('장기요양','보수월액 × 0.9994% × 12개월',won(ins.ltc)+'원')
              +row('급여 보험료 합계','회사 '+won(ins.company)+' + 본인 '+won(ins.self),won(ins.total)+'원');
       }
       if(r.dIns.total>0){
         html+=row('배당 건강보험료','2,000만 원 초과분 '+won(r.dIns.ex)+' × 7.19% (본인 전액)',won(r.dIns.hi)+'원')
-             +row('배당 장기요양','초과분 × 0.9448%',won(r.dIns.ltc)+'원');
+             +row('배당 장기요양','초과분 × 0.9994%',won(r.dIns.ltc)+'원');
       } else if(r.dividend>0){
         html+=row('배당 건강보험료','배당이 2,000만 원 이하라 부과되지 않음','0원');
       }
@@ -759,6 +795,10 @@ document.getElementById('i-cit').addEventListener('change',()=>{
   OTHER = num(document.getElementById('i-other').value);
   if(GP()>0 && ALT_SAL+ALT_DIV>0) render(GP(),ALT_SAL+ALT_DIV,ALT_SAL);
 });
+$('i-pit').addEventListener('change',()=>{
+  PIT=PIT_TABLE[$('i-pit').value];
+  if(GP()>0 && ALT_SAL+ALT_DIV>0) render(GP(),ALT_SAL+ALT_DIV,ALT_SAL);
+});
 document.querySelectorAll('#charttab button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#charttab button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
@@ -771,7 +811,7 @@ document.querySelectorAll('#modetab button').forEach(b=>b.addEventListener('clic
   INS_MODE = b.dataset.ins==='1';
   if(GP()>0 && ALT_SAL+ALT_DIV>0) render(GP(),ALT_SAL+ALT_DIV,ALT_SAL);
 }));
-['i-profit','i-salary','i-div','i-other','i-deduct','i-credit'].forEach(id=>{
+['i-profit','i-salary','i-div','i-other','i-deduct','i-credit','i-meal'].forEach(id=>{
   const el=$(id);
   el.addEventListener('input',()=>{
     const raw=el.value.replace(/[^0-9]/g,'');
@@ -786,6 +826,7 @@ $('calc').addEventListener('click',()=>{
   const dividend=num($('i-div').value);
   CUR_SAL=salary; CUR_DIV=dividend;   // 현재 받고 있는 방식으로 기억
   DEDUCT=num($('i-deduct').value); CREDIT=num($('i-credit').value); OTHER=num($('i-other').value);
+  MEAL=num($('i-meal').value); PIT=PIT_TABLE[$('i-pit').value];
   const total=salary+dividend;
   if(profit<=0){alert('당기순이익을 입력해 주세요.');return;}
   if(total<=0){alert('현재 연봉을 넣어 주세요. 아직 받지 않으신다면 0을 넣고 아래 슬라이더로 올려 보세요.');return;}

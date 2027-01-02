@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>자동차 계산기 2026, 업무용 차량 리스·렌트·할부 실제 비용 비교 | 한택스</title>
+<title>자동차 계산기 2027, 업무용 차량 리스·렌트·할부 실제 비용 비교 | 한택스</title>
 <meta name="description" content="법인과 개인사업자가 업무용 자동차를 일시불, 할부, 리스, 장기렌트로 살 때 실제 지출액과 절세액을 나란히 비교하는 자동차 계산기입니다. 업무용승용차 비용 한도와 부가가치세 공제 여부를 반영합니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/business-car.html">
 <meta property="og:title" content="업무용 자동차, 실제 지출하는 비용이 얼마일까요?">
@@ -166,10 +166,10 @@
   },
   {
    "@type": "Question",
-   "name": "감가상각비는 왜 연 800만 원까지만 인정되나요?",
+   "name": "감가상각비는 한 해에 얼마까지 인정되나요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "업무용승용차는 세법에서 감가상각비를 한 해 800만 원까지만 비용으로 봅니다. 5년 정액법으로 계산하고 한도를 넘은 금액은 다음 해로 넘어가 해마다 800만 원 한도 안에서 인정됩니다. 표의 금액은 이월분까지 모두 인정받는 것으로 계산했으며, 처리 기간이 길수록 절세 효과는 늦게 나타납니다."
+    "text": "업무용승용차는 세법에서 감가상각비를 한 해 정해진 금액까지만 비용으로 봅니다. 2027년부터 사거나 빌린 차는 전기차·수소차가 1,000만 원, 그 밖의 차가 700만 원이고, 2026년까지 사거나 빌린 차는 800만 원입니다. 5년 정액법으로 계산하고 한도를 넘은 금액은 다음 해로 넘어가 해마다 한도 안에서 인정됩니다. 표의 금액은 이월분까지 모두 인정받는 것으로 계산했으며, 처리 기간이 길수록 절세 효과는 늦게 나타납니다."
    }
   },
   {
@@ -177,7 +177,7 @@
    "name": "경차나 승합차는 무엇이 다른가요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "경차와 9인승 이상 승합차, 화물차는 업무용승용차가 아니라서 1,500만 원과 800만 원 한도를 받지 않고 부가가치세 매입세액도 돌려받습니다. 일반 승용차는 부가가치세를 돌려받지 못합니다."
+    "text": "경차와 9인승 이상 승합차, 화물차는 업무용승용차가 아니라서 한 해 1,500만 원 한도와 감가상각비 한도를 받지 않고 부가가치세 매입세액도 돌려받습니다. 일반 승용차는 부가가치세를 돌려받지 못합니다."
    }
   },
   {
@@ -305,6 +305,14 @@
           </select>
         </div>
         <div>
+          <label for="i-era">사거나 빌리는 시기 <small>감가상각비 한도</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="2027년 1월 1일부터 사거나 빌리는 승용차는 감가상각비 한도가 바뀝니다. 전기차와 수소차는 한 해 1,000만 원, 하이브리드를 포함한 그 밖의 차는 700만 원입니다. 2026년까지 사거나 빌린 차는 계속 800만 원입니다. 경차와 9인승 이상 승합차, 화물차는 한도가 없어 무엇을 골라도 결과가 같습니다.">?</button></label>
+          <select id="i-era">
+            <option value="7000000">2027년부터 · 휘발유, 경유, 하이브리드 등 (연 700만 원)</option>
+            <option value="10000000">2027년부터 · 전기차, 수소차 (연 1,000만 원)</option>
+            <option value="8000000">2026년까지 사거나 빌린 차 (연 800만 원)</option>
+          </select>
+        </div>
+        <div>
           <label for="i-price">차량 가격 <small>부가가치세를 포함한 값</small></label>
           <div class="unit"><input type="text" id="i-price" inputmode="numeric"><span>원</span></div>
         </div>
@@ -408,12 +416,12 @@
           <div class="a">쓰지 않으면 차량 관련 비용이 한 해 1,500만 원까지만 인정됩니다. 이 계산기는 운행기록부를 써서 업무사용비율 100%인 경우로 계산했습니다.</div>
         </details>
         <details>
-          <summary>감가상각비는 왜 연 800만 원까지만 인정되나요?</summary>
-          <div class="a">업무용승용차는 세법에서 감가상각비를 한 해 800만 원까지만 비용으로 봅니다. 5년 정액법으로 계산하고 한도를 넘은 금액은 다음 해로 넘어가 해마다 800만 원 한도 안에서 인정됩니다. 표의 금액은 이월분까지 모두 인정받는 것으로 계산했으며, 처리 기간이 길수록 절세 효과는 늦게 나타납니다.</div>
+          <summary>감가상각비는 한 해에 얼마까지 인정되나요?</summary>
+          <div class="a">업무용승용차는 세법에서 감가상각비를 한 해 정해진 금액까지만 비용으로 봅니다. 2027년부터 사거나 빌린 차는 전기차·수소차가 1,000만 원, 그 밖의 차가 700만 원이고, 2026년까지 사거나 빌린 차는 800만 원입니다. 5년 정액법으로 계산하고 한도를 넘은 금액은 다음 해로 넘어가 해마다 한도 안에서 인정됩니다. 표의 금액은 이월분까지 모두 인정받는 것으로 계산했으며, 처리 기간이 길수록 절세 효과는 늦게 나타납니다.</div>
         </details>
         <details>
           <summary>경차나 승합차는 무엇이 다른가요?</summary>
-          <div class="a">경차와 9인승 이상 승합차, 화물차는 업무용승용차가 아니라서 1,500만 원과 800만 원 한도를 받지 않고 부가가치세 매입세액도 돌려받습니다. 일반 승용차는 부가가치세를 돌려받지 못합니다.</div>
+          <div class="a">경차와 9인승 이상 승합차, 화물차는 업무용승용차가 아니라서 한 해 1,500만 원 한도와 감가상각비 한도를 받지 않고 부가가치세 매입세액도 돌려받습니다. 일반 승용차는 부가가치세를 돌려받지 못합니다.</div>
         </details>
         <details>
           <summary>임직원 전용 자동차보험은 꼭 들어야 하나요?</summary>
@@ -441,7 +449,7 @@
         · 계산 결과는 참고용입니다. 실제 견적과 세금은 차종과 계약 조건, 사업 내용에 따라 달라집니다.<br>
         · 취득세는 승용차 7%, 승합차와 화물차 5%, 경차 4%로 계산하고 경차는 50만 원을 감면했습니다. 공채 매입 비용은 넣지 않았습니다.<br>
         · 보험료와 자동차세는 일시취득과 할부취득, 운용리스에 더했고 장기렌트는 렌트료에 이미 들어 있는 것으로 보았습니다. 유류비와 통행료처럼 어느 방법이든 비슷하게 드는 돈은 비교에서 뺐습니다.<br>
-        · 세금은 지방소득세를 포함해 계산했고 법인세율과 종합소득세율은 2026년 기준입니다.
+        · 세금은 지방소득세를 포함해 계산했고 법인세율과 종합소득세율은 2027년 기준입니다.
       </p>
 
       <div class="more">
@@ -494,7 +502,7 @@ const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-lin
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
-/* ── 세율 (2026년 기준, 지방소득세 별도) ──────── */
+/* ── 세율 (2027년 기준, 지방소득세 별도) ──────── */
 const PIT=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
            [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
 const CIT=[[200000000,.10,0],[Infinity,.20,20000000]];   // 2026년 개정: 2억 이하 10%, 초과 20%
@@ -502,7 +510,8 @@ const LOCAL=1.1;   // 지방소득세 10%
 function bracket(tbl,b){ if(b<=0) return 0; for(const[lim,r,d]of tbl) if(b<=lim) return Math.max(0,b*r-d); return 0; }
 const taxOf=(owner,base)=>bracket(owner==='corp'?CIT:PIT,base)*LOCAL;
 
-const CAP=8000000;          // 업무용승용차 감가상각비 연 한도
+// 업무용승용차 감가상각비 연 한도는 화면에서 고릅니다: 2027년 이후 취득·임차분 전기·수소차 1,000만, 그 밖 700만, 2026년까지 800만 (법인세법 제27조의2)
+const capW=v=>won(v/1e4)+'만 원';
 const LIFE=5;               // 5년 정액법 강제
 const LEASE_DEP=0.93;       // 리스료 중 감가상각비 상당액 (수선유지비 7% 제외)
 const RENT_DEP=0.70;        // 렌트료 중 감가상각비 상당액
@@ -568,7 +577,7 @@ function interest(principal,rate,years){
 /* ── 방법별 계산 ──────────────────────────── */
 function scenario(method,owner,c){
   const vatOk=c.vat==='normal'&&c.kind!=='sedan';        // 매입세액 공제가 되는지
-  const cap=capped(owner,c)?CAP:Infinity;
+  const cap=capped(owner,c)?c.cap:Infinity;
   const yrs=c.years, supply=c.price/1.1, vat=c.price-supply;
   const upkeep=(c.insurance+c.carTax)*yrs;               // 보험료와 자동차세 (렌트는 렌트료에 포함)
   const sale=c.price*c.resid/100;                        // 보유기간이 끝난 뒤 남는 차값
@@ -588,7 +597,7 @@ function scenario(method,owner,c){
     detail=[['취득원가',(vatOk?'공급가액 '+won(supply):'차값 '+won(c.price))+' + 취득세 '+won(acq),won(book)+'원'],
             ['보험료·자동차세','연 '+won(c.insurance+c.carTax)+' × '+yrs+'년 · 한도와 무관하게 전액 비용',won(upkeep)+'원'],
             ['매각 대금','보유 '+yrs+'년 후 시세 '+c.resid+'%로 매각','− '+won(sale)+'원'],
-            ['비용 처리 기간',cap<Infinity?'취득원가 '+won(book)+'원 · 연 800만 원 한도':'한도 없음 · 5년 정액법',payback+'년']];
+            ['비용 처리 기간',cap<Infinity?'취득원가 '+won(book)+'원 · 연 '+capW(cap)+' 한도':'한도 없음 · 5년 정액법',payback+'년']];
     if(method==='loan'){
       const int=interest(c.price,c.loanRate,Math.min(c.loanYears,yrs));
       cashOut+=int; cost+=int;                           // 할부이자는 한도 밖에서 전액 비용
@@ -614,13 +623,13 @@ function scenario(method,owner,c){
     cashOut=total+add-gain;
     deposit=c.price*c.deposit/100;
     detail=[[isLease?'총 리스료':'총 렌트료','월 '+won(c.price*rate/100)+' × '+(yrs*12)+'개월',won(total)+'원'],
-            ['감가상각비 상당액',(isLease?'리스료의 93%':'렌트료의 70%')+(cap<Infinity?' · 연 800만 원 한도':' · 한도 없음'),won(part)+'원'],
+            ['감가상각비 상당액',(isLease?'리스료의 93%':'렌트료의 70%')+(cap<Infinity?' · 연 '+capW(cap)+' 한도':' · 한도 없음'),won(part)+'원'],
             ['보험료·자동차세',isLease?'연 '+won(c.insurance+c.carTax)+' × '+yrs+'년 · 별도 부담':'렌트료에 포함',isLease?won(add)+'원':'포함'],
             ['보증금','계약 시 '+won(deposit)+' 예치 · 만기 반환','0원'],
             ['금융비용(이자)','연 '+(isLease?c.leaseIr:c.rentIr)+'% 기준 · '+(isLease?'리스료':'렌트료')+'에 포함',won(Math.max(0,total-(c.price+finAcq-buyout)))+'원'],
             ['만기 인수금','계약서상 잔가 '+c.buyout+'% + 취득세 '+won(buyTax),'+ '+won(buyout+buyTax)+'원'],
             ['매각 대금','인수 후 시세 '+c.resid+'%로 매각','− '+won(sale)+'원'],
-            ['비용 처리 기간',cap<Infinity?'감가상각비 상당액 '+won(part)+'원 · 연 800만 원 한도':'한도 없음 · 지급 연도에 비용 처리',payback+'년']];
+            ['비용 처리 기간',cap<Infinity?'감가상각비 상당액 '+won(part)+'원 · 연 '+capW(cap)+' 한도':'한도 없음 · 지급 연도에 비용 처리',payback+'년']];
   }
 
   const income=owner==='corp'?c.corpIncome:c.personIncome;
@@ -657,7 +666,7 @@ function render(){
   document.getElementById('res-body').innerHTML=html;
   document.getElementById('res-sub').textContent=
     KIND[c.kind]+' '+won(c.price)+'원 · '+c.years+'년 보유 후 시세 '+c.resid+'%에 매각 · '+(c.vat==='normal'?'일반과세':c.vat==='free'?'면세':'간이과세')
-    +(capped(best.owner,c)?' · 감가상각 800만 원 한도 적용':' · 감가상각 한도 없음');
+    +(capped(best.owner,c)?' · 감가상각 연 '+capW(c.cap)+' 한도 적용':' · 감가상각 한도 없음');
 
   const second=rows.filter(r=>r!==best).sort((a,b)=>a.net-b.net)[0];
   let v='<b>'+METHOD[best.method]+'</b>의 실제 부담액이 '+manwon(best.d.net)+'으로 가장 적습니다. '
@@ -737,7 +746,7 @@ function row(label,mid,val,key){ return '<tr'+(key?' class="key"':'')+'><td>'+la
 function renderSteps(c,rows,best){
   let h='<div class="case"><b class="ttl">기본 조건</b><table class="stable">'
    +row('업무용승용차 해당 여부',c.kind==='sedan'?'일반 승용차':KIND[c.kind]+' 제외',c.kind==='sedan'?'예':'아니오')
-   +row('감가상각 한도',capped(best.owner,c)?'연 800만 원 · 5년 정액법':'업무용승용차가 아니므로 한도 없음',capped(best.owner,c)?'800만 원':'없음',true)
+   +row('감가상각 한도',capped(best.owner,c)?'연 '+capW(c.cap)+' · 5년 정액법':'업무용승용차가 아니므로 한도 없음',capped(best.owner,c)?capW(c.cap):'없음',true)
    +row('부가세 공제',c.kind==='sedan'?'일반 승용차는 매입세액 불공제':(c.vat==='normal'?'경차·승합차는 공제 대상':'일반과세자가 아니므로 불공제'),
         (c.kind!=='sedan'&&c.vat==='normal')?'가능':'불가')
    +row('적용 한계세율','소득 '+won(best.owner==='corp'?c.corpIncome:c.personIncome)+'원 구간 · 지방소득세 포함',
@@ -755,8 +764,8 @@ function renderSteps(c,rows,best){
       +'</table></div>';
   });
 
-  h+='<p class="snote">감가상각비 한도초과액은 다음 연도로 이월되어 매년 800만 원 한도 안에서 비용으로 인정됩니다. '
-   +'취득원가 4천만 원까지는 5년 안에 모두 처리되고, 그보다 비싸면 처리 기간이 길어집니다. '
+  h+='<p class="snote">감가상각비 한도초과액은 다음 연도로 이월되어 매년 한도 안에서 비용으로 인정됩니다. '
+   +(c.kind==='sedan'?'이 차는 한도가 연 '+capW(c.cap)+'이라 ':'')+'취득원가 '+capW(c.cap*5)+'까지는 5년 안에 모두 처리되고, 그보다 비싸면 처리 기간이 길어집니다. '
    +'보험료와 자동차세는 한도와 무관하게 전액 비용이며, 장기렌트는 렌트료에 포함되어 별도로 더하지 않았습니다. '
    +'유류비와 통행료는 어느 방법이든 비슷하게 들어 비교에서 제외했습니다.</p>';
   document.getElementById('steps-body').innerHTML=h;
@@ -807,6 +816,7 @@ function readInputs(){
     personIncome:num(document.getElementById('i-person').value),
     years,
     kind:document.getElementById('i-kind').value,
+    cap:Number(document.getElementById('i-era').value),
     price:num(document.getElementById('i-price').value),
     leaseRate:dec(document.getElementById('a-lease').value),
     rentRate:dec(document.getElementById('a-rent').value),
@@ -827,7 +837,7 @@ document.getElementById('calc').addEventListener('click',()=>{
   if(c.form!=='corp'&&c.personIncome<=0){alert('개인 연간 소득금액을 입력해 주세요. 절세액은 소득에 따라 달라집니다.');return;}
   render(); initSlider(c.price);
 });
-['i-form','i-vat','i-years','i-kind'].forEach(id=>
+['i-form','i-vat','i-years','i-kind','i-era'].forEach(id=>
   document.getElementById(id).addEventListener('change',()=>{
     if(id==='i-form') syncForm();
     if(id==='i-kind'){ syncCarTax(); syncIns(); }

@@ -6,15 +6,23 @@
 let DEDUCT=0, CREDIT=0, OTHER=0;
 
 /* ── 세금 계산 ─────────────────────────────── */
-const PIT=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
-           [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
+/* 종합소득세 세율. now = 2027년 1월 현재 시행 중인 소득세법 제55조, plan = 2026. 12. 29. 정부 발표안(국회 통과 전).
+   발표안이 법으로 확정되면 PIT_TABLE.now 를 plan 값으로 바꾸고 화면의 선택 칸을 없애면 됩니다. */
+const PIT_TABLE={now:[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
+           [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]],
+  plan:[[15000000,.06,0],[53000000,.15,1350000],[88000000,.24,6120000],[150000000,.35,15800000],
+           [300000000,.38,20300000],[500000000,.40,26300000],[1000000000,.42,36300000],[Infinity,.45,66300000]]};
+let PIT=PIT_TABLE.now;    // 화면에서 고른 과세표준 구간
+const MEAL_MAX=200000;    // 비과세 식대 한도 월 20만 원 (소득세법 시행령)
+let MEAL=0;               // 연봉에 들어 있는 식대 (월, 넣은 금액)
+const mealFree=s=>Math.min(Math.max(0,s),Math.min(MEAL,MEAL_MAX)*12);   // 연봉 가운데 비과세인 식대 (1년)
 const LOCAL=1.1;          // 지방소득세 10%
 const DIV_LIMIT=20000000; // 금융소득종합과세 기준
 const GROSS_UP=0.10;      // 배당가산율
 const SEP_RATE=0.14;      // 배당 원천징수(지방세 제외)
-/* 2026년 4대보험 요율 (대표이사: 국민연금·건강보험·장기요양만, 고용·산재 제외) */
-const NP_RATE=0.095, NP_MAX_M=6370000, NP_MIN_M=400000;  // 국민연금 9.5%, 기준소득월액 상한 637만·하한 40만
-const HI_RATE=0.0719, LTC_RATE=0.009448, HI_MAX_M=120080000; // 건강보험 7.19%, 장기요양 0.9448%
+/* 2027년 4대보험 요율 (대표이사: 국민연금·건강보험·장기요양만, 고용·산재 제외) */
+const NP_RATE=0.10, NP_MAX_M=6590000, NP_MIN_M=410000;  // 국민연금 10%, 기준소득월액 상한 659만·하한 41만 (2027년 6월까지)
+const HI_RATE=0.0719, LTC_RATE=0.009994, HI_MAX_M=9431580/HI_RATE; // 건강보험 7.19%(월 보험료 상한 9,431,580원), 장기요양 0.9994%
 let INS_MODE=true;        // 4대보험 반영 여부 (기본: 4대보험까지 보기)
 
 function salaryInsurance(salary){
@@ -88,7 +96,8 @@ function personTax(salary,dividend,selfIns){
 
 /* 한 가지 배분안 계산 */
 function scenario(profit,salary,dividendWant){
-  const ins = INS_MODE ? salaryInsurance(salary) : {np:0,hi:0,ltc:0,total:0,company:0,self:0};
+  const taxSal=salary-mealFree(salary);   // 비과세 식대는 법인 비용이지만 소득세와 보험료를 매기지 않습니다
+  const ins = INS_MODE ? salaryInsurance(taxSal) : {np:0,hi:0,ltc:0,total:0,company:0,self:0};
   const cBase=Math.max(0,profit-salary-ins.company);
   const cTax=cit(cBase);
   const cTaxFull=cit(profit);      // 대표님 연봉을 한 푼도 주지 않았을 때의 법인세
@@ -96,9 +105,9 @@ function scenario(profit,salary,dividendWant){
   const after=Math.max(0,cBase-cTax);
   const dividend=Math.min(dividendWant,after);
   const dIns = INS_MODE ? dividendInsurance(dividend) : {ex:0,hi:0,ltc:0,total:0};
-  const pt=personTax(salary,dividend,ins.self);
+  const pt=personTax(taxSal,dividend,ins.self);
   const total=pt.total+ins.total+dIns.total;   // 대표님 쪽에 붙는 세금·보험료
-  return {salary,dividend,cTax,cTaxFull,cSaved,pTax:pt.total,ins,dIns,total,
+  return {salary,taxSal,dividend,cTax,cTaxFull,cSaved,pTax:pt.total,ins,dIns,total,
           net:total-cSaved,     // 연봉도 배당도 가져가지 않았을 때와 비교한 세금
           gross:cTax+total,                    // 법인세까지 더한 전체
           cash:salary+dividend-pt.total-ins.self-dIns.total,

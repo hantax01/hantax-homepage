@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>저가양도 세금 계산기 2026, 특수관계인 양도세·증여세 | 한택스</title>
+<title>저가양도 세금 계산기 2027, 특수관계인 양도세·증여세 | 한택스</title>
 <meta name="description" content="부동산을 시가보다 낮은 금액에 팔 때 파는 분의 양도소득세(부당행위계산 부인)와 사는 분의 증여세(저가양수 증여)를 특수관계인 여부에 따라 함께 계산합니다. 1세대 1주택 비과세와 다주택 중과를 반영하며, 취득세는 계산하지 않습니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/low-price-transfer.html">
 <meta property="og:title" content="부동산을 시가보다 싸게 팔면, 세금이 얼마나 나올까요?">
@@ -184,12 +184,12 @@
           </select>
         </div>
         <div>
-          <label for="i-kind">파는 부동산 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="1세대 1주택은 2년 이상 보유(조정대상지역에서 산 집은 2년 거주도)하면 양도가액 12억 원까지 비과세입니다. 조정대상지역 주택을 2주택 이상인 분이 팔면 2026년 5월 10일부터 기본세율에 20%p(3주택 이상 30%p)가 더해지고 장기보유특별공제를 받지 못합니다. 비사업용 토지는 10%p가 더해집니다.">?</button></label>
+          <label for="i-kind">파는 부동산 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="1세대 1주택은 2년 이상 보유(조정대상지역에서 산 집은 2년 거주도)하면 양도가액 12억 원까지 비과세입니다. 조정대상지역 주택을 2주택 이상인 분이 팔면 기본세율에 20%p(3주택 이상 30%p)가 더해지고 장기보유특별공제를 받지 못합니다. 다만 2년 이상 보유한 집을 2027년에 팔면 5%p(3주택 이상 10%p), 2028년에 팔면 10%p(15%p)만 더합니다. 양도일을 넣으시면 그에 맞춰 계산합니다. 비사업용 토지는 10%p가 더해집니다.">?</button></label>
           <select id="i-kind">
             <option value="one">1세대 1주택 (비과세 요건을 갖춘 집)</option>
             <option value="house">주택 (중과 대상이 아님)</option>
-            <option value="h2">조정대상지역 주택, 2주택자 (중과 20%p)</option>
-            <option value="h3">조정대상지역 주택, 3주택 이상 (중과 30%p)</option>
+            <option value="h2">조정대상지역 주택, 2주택자 (중과 대상)</option>
+            <option value="h3">조정대상지역 주택, 3주택 이상 (중과 대상)</option>
             <option value="land">토지·상가·건물</option>
             <option value="idle">비사업용 토지 (중과 10%p)</option>
           </select>
@@ -262,9 +262,11 @@
       </div>
 
       <p class="disc">
-        · 소득세법 제101조(시행령 제167조)와 상속세 및 증여세법 제35조(2026년 현재)를 기준으로 한 참고용 계산입니다. 사는 분은 개인이라고 보았고, 법인이 사거나 파는 경우는 법인세로 따로 따져야 합니다.<br>
+        · 소득세법 제101조(시행령 제167조)와 상속세 및 증여세법 제35조(2027년 1월 현재)를 기준으로 한 참고용 계산입니다. 사는 분은 개인이라고 보았고, 법인이 사거나 파는 경우는 법인세로 따로 따져야 합니다.<br>
         · <b>사는 분이 내는 취득세는 계산하지 않았습니다.</b> 특수관계인 사이의 저가 거래는 취득세도 시가인정액으로 매길 수 있으니 따로 확인해 주세요.<br>
         · 양도소득세는 올해 이 부동산 하나만 판다고 보고 기본공제 250만 원을 적용했고, 지방소득세(10%)를 포함했습니다. 1세대 1주택은 2년 이상 보유했으면 비과세로 보았습니다. 조정대상지역에서 산 집의 2년 거주 요건, 일시적 2주택 같은 특례, 중과에서 빠지는 주택인지는 직접 확인해 주세요.<br>
+        · 다주택자 중과 완화(2027년 5%p·10%p, 2028년 10%p·15%p)를 받는 집은 시행령으로 정해지며 아직 확정되지 않았습니다. 정부 발표대로 2년 이상 보유한 집이면 받는다고 보고 계산했습니다. 2026년 5월 10일부터 12월 31일 사이에 판 집도 2027년 이후에 신고하면 같은 세율을 쓰므로 그렇게 계산했고, 이미 신고했다면 다를 수 있습니다.<br>
+        · 2028년부터는 장기보유특별공제와 비사업용 토지 세율도 바뀝니다. 2028년 이후에 팔 계획이면 결과가 달라질 수 있습니다.<br>
         · 증여세는 10년 안에 같은 분(그 배우자 포함)에게 받은 다른 증여와 혼인·출산 공제를 반영하지 않았고, 기한 안에 신고해 신고세액공제 3%를 받는다고 보았습니다. 다른 증여가 있으면 합산되어 세금이 늘 수 있습니다.<br>
         · 증여세를 낸 사는 분이 나중에 이 부동산을 팔 때는 실제 낸 금액에 증여재산가액을 더해 취득가액으로 봅니다(소득세법 시행령 제163조).
       </p>
@@ -312,7 +314,7 @@ const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-lin
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
-/* ── 세법 기준값 (2026년) ───────────────────── */
+/* ── 세법 기준값 (2027년 1월) ───────────────────── */
 const PIT=[[14e6,.06,0],[5e7,.15,1260000],[8.8e7,.24,5760000],[1.5e8,.35,15440000],
            [3e8,.38,19940000],[5e8,.40,25940000],[1e9,.42,35940000],[Infinity,.45,65940000]];   // 소득세 기본세율
 const GIFT=[[1e8,.10,0],[5e8,.20,1e7],[1e9,.30,6e7],[3e9,.40,1.6e8],[Infinity,.50,4.6e8]];         // 증여세율
@@ -366,6 +368,13 @@ function invalid(o){
 }
 
 /* ── 파는 분: 양도소득세 ─────────────────────── */
+// 다주택 중과 완화: 2027년 5%p·10%p, 2028년 10%p·15%p. 2026. 5. 10.~12. 31. 양도분도 2027년 이후 신고하면 5%p·10%p (소득세법 제104조⑧, 부칙 제22151호 제14조)
+// 대상 주택은 시행령으로 정합니다. 정부 발표대로 보유 2년 이상이면 해당한다고 봅니다
+function surtax(o,k){
+  if(!k.add||!k.noLtd||o.hy<2||o.sd<'2026-05-10'||o.sd>'2028-12-31') return k.add||0;
+  const y28=o.sd>='2028-01-01', h3=k.add>.25;
+  return h3?(y28?.15:.10):(y28?.10:.05);
+}
 function cgt(o,P){
   const k=KIND[o.kind], d=o.S-P, T1=Math.min(o.S*.05,CAP);
   const unfair=!REL[o.rel].arm&&d>0&&d>=T1;             // 소득세법 시행령 제167조③: 차이가 시가의 5% 또는 3억 원 이상이면 시가로
@@ -379,7 +388,7 @@ function cgt(o,P){
   else if(one&&o.ry>=2){ const a=Math.min(.4,.04*o.hy), b=Math.min(.4,.04*o.ry); lr=a+b; lw='보유 '+o.hy+'년 '+pct(a)+' + 거주 '+o.ry+'년 '+pct(b); }
   else { lr=Math.min(.3,.06+.02*(o.hy-3)); lw='보유 '+o.hy+'년 '+pct(lr); }
   const ltd=tg*lr, inc=tg-ltd, base=Math.max(0,inc-BASIC);
-  const info=bracket(PIT,base), add=k.add||0, normal=info.tax+base*add;
+  const info=bracket(PIT,base), add=surtax(o,k), normal=info.tax+base*add;
   const sr=o.hy<2?(k.house?(o.hy<1?.7:.6):(o.hy<1?.5:.4)):0;   // 단기 보유 세율, 둘 이상 해당하면 큰 세액
   const short=sr>0&&base*sr>=normal;
   const sw=(o.hy<1?'1년':'2년')+' 미만 보유'+(k.house?' 주택':'');

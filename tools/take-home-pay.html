@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>급여 실수령액 계산기 2026, 세전·세후 월급 계산 | 한택스</title>
+<title>급여 실수령액 계산기 2027, 세전·세후 월급 계산 | 한택스</title>
 <meta name="description" content="세전 월급을 넣으면 4대보험과 소득세를 뗀 실수령액과 급여명세서를 보여 줍니다. 받고 싶은 세후 금액을 넣으면 세전 월급을 거꾸로 계산합니다.">
 <link rel="canonical" href="https://www.hantax47.com/tools/take-home-pay.html">
 <meta property="og:title" content="월급, 세금 떼고 얼마 받을까요?">
@@ -170,7 +170,7 @@
    "name": "4대보험 요율은 얼마인가요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "2026년 근로자 부담 기준으로 국민연금 4.75%(기준소득월액 41만~659만 원, 2026년 7월부터 적용), 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 각 금액의 10원 미만은 버립니다."
+    "text": "2027년 근로자 부담 기준으로 국민연금 5%(기준소득월액 41만~659만 원, 2027년 6월까지), 건강보험 3.595%, 장기요양보험은 건강보험료의 13.90%, 고용보험 1.0%입니다. 각 금액의 10원 미만은 버립니다."
    }
   },
   {
@@ -178,7 +178,7 @@
    "name": "비과세 급여는 어떻게 되나요?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "식대처럼 비과세로 받는 금액은 4대보험과 소득세 계산에서 뺍니다. 같은 연봉이라도 비과세가 많으면 실수령액이 늘어납니다."
+    "text": "식대는 월 20만 원까지, 자기 차로 업무를 보는 분의 차량유지비와 출산·보육수당도 요건을 갖추면 각각 월 20만 원까지 4대보험과 소득세를 매기지 않습니다. 식대 칸에 20만 원 넘게 넣으시면 넘는 금액은 과세 급여로 계산합니다. 같은 연봉이라도 비과세가 많으면 실수령액이 늘어납니다."
    }
   },
   {
@@ -264,7 +264,11 @@
         <p class="paynote" id="paynote">어느 칸에 넣어도 다른 칸이 바로 계산됩니다.</p>
 
         <div>
-          <label for="i-nontax">비과세 급여 <small>식대 등</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="식대(월 20만 원까지), 자가운전보조금(월 20만 원까지), 출산·보육수당(월 20만 원까지)처럼 세금과 4대보험을 매기지 않는 금액입니다. 없으면 비워 두세요.">?</button></label>
+          <label for="i-meal">식대 <small>월 20만 원까지 비과세</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="세전 월급여에 들어 있는 식대입니다. 현금으로 받는 식대는 월 20만 원까지 세금과 4대보험이 붙지 않습니다. 더 많이 넣으시면 20만 원을 넘는 금액은 과세 급여로 계산합니다. 회사가 식사를 따로 주면 비과세가 아니니 비워 두세요.">?</button></label>
+          <div class="unit"><input type="text" id="i-meal" inputmode="numeric" placeholder="예: 200,000"><span>원</span></div>
+        </div>
+        <div>
+          <label for="i-nontax">그 밖의 비과세 급여 <small>차량유지비, 보육수당 등</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="자기 차로 회사 일을 보는 분의 차량유지비(월 20만 원까지), 출산·보육수당(월 20만 원까지)처럼 세금과 4대보험을 매기지 않는 금액입니다. 요건을 갖춘 금액만 넣어 주세요. 없으면 비워 두세요.">?</button></label>
           <div class="unit"><input type="text" id="i-nontax" inputmode="numeric"><span>원</span></div>
         </div>
         <div>
@@ -311,11 +315,11 @@
         </details>
         <details>
           <summary>4대보험 요율은 얼마인가요?</summary>
-          <div class="a">2026년 근로자 부담 기준으로 국민연금 4.75%(기준소득월액 41만~659만 원, 2026년 7월부터 적용), 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 각 금액의 10원 미만은 버립니다.</div>
+          <div class="a">2027년 근로자 부담 기준으로 국민연금 5%(기준소득월액 41만~659만 원, 2027년 6월까지), 건강보험 3.595%, 장기요양보험은 건강보험료의 13.90%, 고용보험 1.0%입니다. 각 금액의 10원 미만은 버립니다.</div>
         </details>
         <details>
           <summary>비과세 급여는 어떻게 되나요?</summary>
-          <div class="a">식대처럼 비과세로 받는 금액은 4대보험과 소득세 계산에서 뺍니다. 같은 연봉이라도 비과세가 많으면 실수령액이 늘어납니다.</div>
+          <div class="a">식대는 월 20만 원까지, 자기 차로 업무를 보는 분의 차량유지비와 출산·보육수당도 요건을 갖추면 각각 월 20만 원까지 4대보험과 소득세를 매기지 않습니다. 식대 칸에 20만 원 넘게 넣으시면 넘는 금액은 과세 급여로 계산합니다. 같은 연봉이라도 비과세가 많으면 실수령액이 늘어납니다.</div>
         </details>
         <details>
           <summary>실제 월급과 왜 다른가요?</summary>
@@ -395,13 +399,14 @@ const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-lin
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
-/* ── 2026년 근로자 부담 4대보험 ─────────────── */
-const NP_RATE=0.0475, NP_MIN=410000, NP_MAX=6590000;   // 국민연금 기준소득월액 하한·상한 (2026. 7. ~ 2027. 6.)
-const HI_RATE=0.03595, HI_MIN=10080, HI_MAX=4591740;   // 건강보험 근로자 몫과 월 보험료 하한·상한
-const LTC_OF_HI=0.9448/7.19;                            // 장기요양보험료 = 건강보험료 × 0.9448% ÷ 7.19%
-const EI_RATE=0.009;                                    // 고용보험
-// 회사 부담: 국민연금·건강·장기요양은 직원과 같은 금액, 고용보험은 0.9% + 고용안정·직업능력개발 0.25%(150인 미만), 산재는 1%로 가정 (사무·서비스 업종이 많은 고객 기준, 채용 비용 계산기와 같은 요율)
-const EI_CO_RATE=0.0115, INJ_RATE=0.01;
+/* ── 2027년 근로자 부담 4대보험 ─────────────── */
+const NP_RATE=0.05, NP_MIN=410000, NP_MAX=6590000;   // 국민연금 기준소득월액 하한·상한 (2026. 7. ~ 2027. 6.)
+const HI_RATE=0.03595, HI_MIN=10080, HI_MAX=4715790;   // 건강보험 근로자 몫과 월 보험료 하한·상한
+const LTC_OF_HI=0.9994/7.19;                            // 장기요양보험료 = 건강보험료 × 0.9994% ÷ 7.19%
+const EI_RATE=0.01;                                     // 고용보험
+// 회사 부담: 국민연금·건강·장기요양은 직원과 같은 금액, 고용보험은 1.0% + 고용안정·직업능력개발 0.25%(150인 미만), 산재는 1%로 가정 (사무·서비스 업종이 많은 고객 기준, 채용 비용 계산기와 같은 요율)
+const EI_CO_RATE=0.0125, INJ_RATE=0.01;
+const MEAL_MAX=200000;                                  // 비과세 식대 한도 (월)
 const f10=x=>Math.floor(x/10+1e-9)*10;                  // 10원 미만 버림 (3,000,000×0.009가 26,999.999…로 계산되는 소수 오차를 막습니다)
 const won=n=>Math.round(n).toLocaleString('ko-KR');
 const num=s=>Number(String(s).replace(/[^0-9]/g,''))||0;
@@ -469,7 +474,7 @@ function opts(){
   const fam=Number($('i-fam').value);
   let child=Number($('i-child').value);
   if(child>fam-1){ child=Math.max(0,fam-1); $('i-child').value=child; }   // 자녀는 본인을 뺀 가족 수를 넘을 수 없습니다
-  return {nontax:num($('i-nontax').value),fam,child,ratio:Number($('i-ratio').value)};
+  return {nontax:Math.min(num($('i-meal').value),MEAL_MAX)+num($('i-nontax').value),fam,child,ratio:Number($('i-ratio').value)};
 }
 function update(){
   const o=opts();
@@ -497,10 +502,10 @@ function update(){
   render(r);
 }
 function fmt(el){ el.addEventListener('input',()=>{ const v=num(el.value); el.value=v?v.toLocaleString('ko-KR'):''; }); }
-['i-gross','i-net','i-nontax'].forEach(id=>fmt($(id)));
+['i-gross','i-net','i-meal','i-nontax'].forEach(id=>fmt($(id)));
 $('i-gross').addEventListener('input',()=>{ lastEdited='gross'; update(); });
 $('i-net').addEventListener('input',()=>{ lastEdited='net'; update(); });
-['i-nontax','i-fam','i-child','i-ratio'].forEach(id=>$(id).addEventListener(id==='i-nontax'?'input':'change',update));
+['i-meal','i-nontax','i-fam','i-child','i-ratio'].forEach(id=>$(id).addEventListener(id==='i-meal'||id==='i-nontax'?'input':'change',update));
 ['i-co','i-name','i-month'].forEach(id=>$(id).addEventListener(id==='i-month'?'change':'input',()=>{ if(LAST) render(LAST); }));
 
 /* ── 급여명세서 ───────────────────────────── */
@@ -539,7 +544,7 @@ function slipHtml(r,forPrint){
     +'<div class="pst-net"><span>실수령액</span><b>'+won(r.net)+'원</b></div>'
     +(forPrint
       ?'<h2>계산 근거</h2>'+basisTable(r)
-        +'<p class="pst-note">소득세는 2026년 2월 27일 개정 근로소득 간이세액표로, 4대보험은 2026년 근로자 부담 요율로 계산했습니다.</p>'
+        +'<p class="pst-note">소득세는 2026년 2월 27일 개정 근로소득 간이세액표로, 4대보험은 2027년 근로자 부담 요율로 계산했습니다.</p>'
         +'<p class="pst-foot">한택스 급여 계산기 · hantax47.com</p>'
       :'')
     +'</div>';
@@ -555,10 +560,10 @@ function corpHtml(r){
   const c=corpCost(r), row=(l,s,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+(s?'<small>'+s+'</small>':'')+'</td><td>'+won(v)+'</td></tr>';
   return '<div class="ch"><b>회사가 함께 내는 돈</b><span>직원 명세서·이미지·PDF에는 들어가지 않습니다</span></div>'
     +'<table>'
-    +row('국민연금','4.75%',r.np)
+    +row('국민연금','5%',r.np)
     +row('건강보험','3.595%',r.hi)
-    +row('장기요양보험','건강보험료의 13.14%',r.ltc)
-    +row('고용보험','실업급여 0.9% + 고용안정 0.25%',c.ei)
+    +row('장기요양보험','건강보험료의 13.90%',r.ltc)
+    +row('고용보험','실업급여 1.0% + 고용안정 0.25%',c.ei)
     +row('산재보험','1%로 가정',c.inj)
     +row('4대보험 회사 부담 합계','',c.ins,'sum')
     +row('이 직원 한 달 인건비','지급 합계 '+won(r.gross)+' + 회사 부담',c.month,'big')
@@ -577,11 +582,11 @@ function basisTable(r){
   if(it.credit) taxMid+=' − 자녀 '+r.child+'명 '+won(it.credit)+'원';
   if(r.ratio!==100) taxMid+=' × '+r.ratio+'%';
   return '<table class="stable">'
-    +row('과세 급여','지급 합계 '+won(r.gross)+' − 비과세 '+won(r.nontax),won(r.taxable)+'원')
-    +row('국민연금','기준소득월액 '+won(r.npBase)+' (천 원 미만 버림, 41만~659만 원) × 4.75%',won(r.np)+'원')
+    +row('과세 급여','지급 합계 '+won(r.gross)+' − 비과세 '+won(r.nontax)+(num($('i-meal').value)>MEAL_MAX?' (식대는 월 20만 원까지만)':''),won(r.taxable)+'원')
+    +row('국민연금','기준소득월액 '+won(r.npBase)+' (천 원 미만 버림, 41만~659만 원) × 5%',won(r.np)+'원')
     +row('건강보험','과세 급여 × 3.595%',won(r.hi)+'원')
-    +row('장기요양보험','건강보험료 × 13.14% (0.9448% ÷ 7.19%)',won(r.ltc)+'원')
-    +row('고용보험','과세 급여 × 0.9%',won(r.ei)+'원')
+    +row('장기요양보험','건강보험료 × 13.90% (0.9994% ÷ 7.19%)',won(r.ltc)+'원')
+    +row('고용보험','과세 급여 × 1.0%',won(r.ei)+'원')
     +row('소득세',taxMid,won(r.it.tax)+'원')
     +row('지방소득세','소득세 × 10%',won(r.local)+'원')
     +row('실수령액','지급 합계 − 공제 합계 '+won(r.ded),won(r.net)+'원')
