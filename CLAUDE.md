@@ -4,7 +4,11 @@
 
 ## 구조
 - `index.html` — 메인 (단일 페이지, 섹션: 히어로 → 왜 한택스인가 → 01 세무리포트 → 02 사전알림 → 중간 CTA → 03 고객정보 → 04 사람 → CTA)
-- `style.css` — 전 페이지 공용. **수정 시 모든 html의 `style.css?v=N`을 +1** (캐시 무효화)
+- `style.css` — 전 페이지 공용. **수정 시 `assets/menu-build.js`의 `V.css`를 +1 하고 `node assets/menu-build.js` 실행** (캐시 무효화)
+- **메뉴·바닥글**: html에서 직접 고치지 말 것. `assets/menu-build.js` 위쪽 목록(서비스 `S`, `MENU`, `FOOT`)을 고치고 `node assets/menu-build.js` → 머리말이 있는 모든 페이지에 적용. 새 페이지는 `column/_template.html`을 복사해 만든 뒤 실행하면 메뉴가 맞춰짐. 서비스를 숨기려면 `on:false`
+- **맨 위 안내 배너**: `assets/site.js` 위쪽 `BANNERS`(보이기, 기간, 배지, 문구, 주소). 고친 뒤 `V.site`를 +1 하고 `node assets/menu-build.js`. 내용이 바뀌면 `id`도 바꿔야 예전에 닫은 사람에게 다시 보임
+- **한택스북 LINK 메뉴**는 지금 `year-end/`로 연결. 전용 페이지(`hantaxbook-link/`)를 만들면 `S.link.href`와 메인 카드 링크를 바꿈
+- 서비스 버튼에는 `data-svc`(서비스)와 `data-loc`(위치: menu, home-card, banner, related, footer)를 달아 통계에서 구분
 - `column/` — 세무 칼럼 (index.html 목록 + _template.html 글 템플릿)
 - `faq/` — 자주 묻는 질문 (아코디언 + FAQPage JSON-LD)
 - `assets/` — 로고·사진·캡처

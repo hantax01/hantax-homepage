@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=34">
+<link rel="stylesheet" href="../style.css?v=36">
 <style>
 .cs{max-width:860px;margin:0 auto}
 .cs h2{font-family:var(--sans);font-size:22px;font-weight:800;letter-spacing:-.01em;margin:56px 0 10px}
@@ -68,21 +68,47 @@
 .cs h2{font-size:20px;margin-top:44px}
 }
 </style>
-<script src="../assets/ga.js?v=1" async></script>
+<script src="../assets/ga.js?v=3" async></script>
 </head>
 <body>
 
+<script src="../assets/site.js?v=1"></script>
 <header class="nav">
   <div class="wrap">
     <a href="../" class="logo" aria-label="한택스 홈"><img src="../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"></a>
     <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <nav class="nav-links" id="nav-links">
-      <a href="../">홈</a>
-      <a href="../tools/">세금계산기</a>
-      <a href="./">법인설립</a>
-      <a href="../column/">세무칼럼</a>
-      <a href="../faq/">FAQ</a>
-      <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-primary">카카오톡 문의</a>
+    <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-0">한택스 소개</button>
+        <div class="sub" id="sub-0">
+          <a href="../#story" data-loc="menu"><b>한택스 이야기</b></a>
+          <a href="../#alert" data-loc="menu"><b>사전알림 시스템</b></a>
+          <a href="../#record" data-loc="menu"><b>고객기록 시스템</b></a>
+          <a href="../#people" data-loc="menu"><b>함께하는 사람들</b></a>
+          <a href="../about/" data-loc="menu"><b>대표 세무사 소개</b></a>
+          <a href="../faq/" data-loc="menu"><b>자주 묻는 질문</b></a>
+        </div>
+      </div>
+      <a href="../bookkeeping/" data-svc="book" data-loc="menu">세무기장</a>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-2">세무서비스</button>
+        <div class="sub" id="sub-2">
+          <a href="../company-setup/" data-svc="setup" data-loc="menu" aria-current="page"><b>법인설립</b><small>상담부터 등기, 사업자등록까지</small></a>
+          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>법인세 신고대행 <em>2월 접수</em></b><small>한택스북 <i class="one">ONE</i></small></a>
+          <a href="../year-end/" data-svc="link" data-loc="menu"><b>연말정산 대행</b><small>한택스북 <i class="link">LINK</i></small></a>
+        </div>
+      </div>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-3">한택스북</button>
+        <div class="sub" id="sub-3">
+          <a href="../hantaxbook/" data-svc="hb" data-loc="menu"><b>한택스북 소개</b><small>낼 세금과 회사 숫자를 보는 화면</small></a>
+          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>한택스북 <i class="one">ONE</i> <em>2월 접수</em></b><small>1년 치 장부와 법인세 신고를 한 번에</small></a>
+          <a href="../hantaxbook-view/" data-svc="view" data-loc="menu"><b>한택스북 <i class="view">VIEW</i> <em>출시 예정</em></b><small>세무사는 그대로, 회사 숫자만 확인</small></a>
+          <a href="../year-end/" data-svc="link" data-loc="menu"><b>한택스북 <i class="link">LINK</i></b><small>인사팀 대신 직원과 직접 연말정산</small></a>
+          <a href="https://book.hantax47.com/demo" target="_blank" rel="noopener" data-loc="menu"><b>실제 화면 체험하기</b><small>로그인 없이 가상 회사로 둘러보기</small></a>
+          <a href="https://book.hantax47.com/login" target="_blank" rel="noopener" data-loc="menu"><b>고객 로그인</b><small>한택스북을 쓰고 계신 회사</small></a>
+        </div>
+      </div>
+      <a href="../tools/" data-loc="menu">세금계산기</a>
+      <a href="../column/" data-loc="menu">세무칼럼</a>
+      <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-primary" data-loc="menu">카카오톡 상담</a>
     </nav>
   </div>
 </header>
@@ -181,6 +207,8 @@
     </div>
 
     <div class="more" style="margin-top:28px">
+      <a href="../bookkeeping/" data-svc="book" data-loc="related"><span>서비스</span><b>세무기장, 설립한 첫해 장부부터 맡기기</b></a>
+      <a href="../hantaxbook-one/" data-svc="one" data-loc="related"><span>서비스</span><b>한택스북 ONE, 매달 기장 없이 법인세 신고</b></a>
       <a href="../column/company-setup-check.html"><span>세무 칼럼</span><b>법인 설립 전에 세무사랑 먼저 상담해야 하는 이유는?</b><em>실제로 많이 보는 실수와 손해 보기</em></a>
       <a href="../tools/company-setup.html"><span>세금계산기</span><b>법인설립 수수료와 세금 계산하기</b><em>자본금과 지역을 넣으면 바로 계산</em></a>
     </div>
@@ -191,24 +219,17 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div>
+    <div class="foot-info">
       <img src="../assets/logo.png?v=2" alt="HanTax Story" width="130" height="40">
       <p><b>한택스는 나이스원세무법인 스마트지점의 브랜드명입니다.</b><br>대표 한진식 세무사 · 서울특별시 영등포구 63로 32(여의도동 61-4), 1211호 라이프콤비빌딩<br>사업자등록번호 394-85-01876 · 전화 0507-1361-6622</p>
     </div>
-    <div class="foot-links">
-      <a href="../tools/">세금 계산기</a>
-      <a href="../company-setup/">법인설립</a>
-      <a href="../column/">세무칼럼</a>
-      <a href="../faq/">FAQ</a>
-      <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener">카카오톡 상담</a>
-      <a href="tel:0507-1361-6622">전화 상담</a>
-      <a href="http://blog.naver.com/hantax47" target="_blank" rel="noopener">네이버 블로그</a>
-      <a href="https://www.instagram.com/hantax47" target="_blank" rel="noopener">인스타그램</a>
-      <a href="../privacy/">개인정보처리방침</a>
-      <a href="../">홈으로</a>
+    <div class="foot-cols">
+      <div><b>서비스</b><a href="../bookkeeping/" data-loc="footer">세무기장</a><a href="../company-setup/" data-loc="footer">법인설립</a><a href="../hantaxbook/" data-loc="footer">한택스북</a><a href="../hantaxbook-one/" data-loc="footer">한택스북 ONE</a><a href="../hantaxbook-view/" data-loc="footer">한택스북 VIEW</a><a href="../year-end/" data-loc="footer">연말정산 대행 (LINK)</a></div>
+      <div><b>알아보기</b><a href="../tools/" data-loc="footer">세금 계산기</a><a href="../column/" data-loc="footer">세무칼럼</a><a href="../faq/" data-loc="footer">자주 묻는 질문</a><a href="../about/" data-loc="footer">대표 세무사 소개</a><a href="http://blog.naver.com/hantax47" target="_blank" rel="noopener" data-loc="footer">네이버 블로그</a><a href="https://www.instagram.com/hantax47" target="_blank" rel="noopener" data-loc="footer">인스타그램</a></div>
+      <div><b>문의</b><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="footer">카카오톡 상담</a><a href="tel:0507-1361-6622" data-loc="footer">전화 상담</a><a href="../consult/" data-loc="footer">상담 신청서</a><a href="https://book.hantax47.com/login" target="_blank" rel="noopener" data-loc="footer">한택스북 로그인</a><a href="../privacy/" data-loc="footer">개인정보처리방침</a></div>
     </div>
   </div>
-  <div class="copy">© 2026 HanTax</div>
+  <div class="copy">© 2027 HanTax</div>
 </footer>
 
 <script>

@@ -78,7 +78,6 @@ const page=`<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
 <title>${TITLE}</title>
 <meta name="description" content="${DESC}">
 <link rel="canonical" href="${URL}">
@@ -493,3 +492,5 @@ const foot=bk.slice(bk.indexOf('<footer class="foot">'));
 const write=(f,t,extra='')=>{const o=t.replace('@@FOOT@@',()=>foot.replace('</body>',()=>extra+'</body>'));fs.writeFileSync(path.join(__dirname,f),o);console.log('만들었습니다',f,o.length);};
 write('index.html',page);
 write('apply.html',apply,js);
+// 메뉴와 바닥글을 전체 페이지와 같게 맞춥니다
+require('../assets/menu-build.js');
