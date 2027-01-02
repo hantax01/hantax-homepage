@@ -59,7 +59,9 @@ $('sform').addEventListener('change',e=>{ if(e.target.name==='q-solo') $('solo-t
 const form=$('sform'), err=$('f-err'), btn=$('f-submit');
 const radio=n=>(form.querySelector('input[name='+n+']:checked')||{}).value||'';
 // 선택 질문과 신청하실 때의 가격 조건은 접수 시트의 「요청사항」 칸에 「이름: 답」 줄로 남깁니다
-const extra=()=>'\n[상담 참고] 매출 예상 시기: '+(radio('q-sales')||'답 없음')+' / 개인사업자: '+(radio('q-solo')||'답 없음')+' / 예상 직원 수: '+(radio('q-staff')||'답 없음')+'\n[확인하신 이용 조건] '+HXSetup.terms();
+let prev='';try{const r=new URL(document.referrer);if(r.host===location.host)prev=r.pathname.replace(/index\.html$/,'');}catch(e){}
+const came=(new URLSearchParams(location.search).get('from')||prev||'direct').replace(/[^a-z0-9\/.,_-]/gi,'').slice(0,60);   // 상담 신청서와 같은 방식
+const extra=()=>'\n[상담 참고] 매출 예상 시기: '+(radio('q-sales')||'답 없음')+' / 개인사업자: '+(radio('q-solo')||'답 없음')+' / 예상 직원 수: '+(radio('q-staff')||'답 없음')+'\n[확인하신 이용 조건] '+HXSetup.terms()+'\n들어온 곳: '+came;
 function fail(msg,el){ alert(msg); if(el){ el.focus(); el.scrollIntoView({block:'center',behavior:'smooth'}); } }
 form.addEventListener('submit',async e=>{
   e.preventDefault(); err.style.display='none';

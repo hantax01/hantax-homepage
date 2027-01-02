@@ -107,7 +107,7 @@ else (function(){
         var j=H.judgeArea(d),t=s1('judge'); on(false); s1('area').value=j.area==='metro'?'1':'0'; s1('ex').checked=false; t.hidden=false; t.textContent=(d.sigungu?d.sido+' '+d.sigungu+' '+(d.bname||''):d.address)+': '+j.why+(j.check?' 정확한 위치는 확인이 필요합니다.':'')+(j.hint?' '+j.hint:''); touch();
       }}).embed(p);}).catch(function(){var t=s1('judge');t.hidden=false;t.textContent='주소 검색을 불러오지 못했습니다. 위에서 지역을 직접 골라 주세요.';});
     });
-    var back1=function(){var o=got('next-setup'); if(o&&o.cap>0){s1('cap').value=o.cap.toLocaleString('ko-KR');s1('area').value=o.metro?'1':'0';s1('ex').checked=!!(o.metro&&o.ex);} draw();};
+    var back1=function(){var o=got('next-setup'); if(o&&o.cap>0){s1('cap').value=o.cap.toLocaleString('ko-KR');if(!o.na){s1('area').value=o.metro?'1':'0';s1('ex').checked=!!(o.metro&&o.ex);}} draw();};
     back1(); addEventListener('pageshow',function(e){if(e.persisted)back1();});
   }
 
@@ -132,8 +132,8 @@ else (function(){
   if(tool){
     var wn=function(x){return x?(+x).toLocaleString('ko-KR'):'';},V=function(i,x){if(x===undefined)return id(i).value;id(i).value=x;},key='next-tool-'+tool,n0=function(x){return Number(String(x).replace(/[^0-9]/g,''))||0;};
     var KEEP={
-      setup:{load:function(){var v=got('next-setup');if(!v||!(v.cap>0))return;V('i-cap',wn(v.cap));if(v.addr){V('i-addr',v.addr);id('addr-judge').textContent=v.why||'';id('addr-judge').hidden=!v.why;}else id('area-row').hidden=false;V('i-area',v.metro?'metro':'other');syncArea();id('i-exempt').checked=!!(v.metro&&v.ex);id('i-notary-need').checked=!!v.open;render();},
-        save:function(){var c=n0(V('i-cap'));if(c&&areaKnown())keep('next-setup',{cap:c,metro:V('i-area')==='metro',ex:id('i-exempt').checked,open:id('i-notary-need').checked,addr:id('addr-judge').hidden?'':V('i-addr'),why:id('addr-judge').textContent});}},
+      setup:{load:function(){var v=got('next-setup');if(!v||!(v.cap>0||v.addr))return;V('i-cap',wn(v.cap));if(v.na)return;if(v.addr){V('i-addr',v.addr);id('addr-judge').textContent=v.why||'';id('addr-judge').hidden=!v.why;}else id('area-row').hidden=false;V('i-area',v.metro?'metro':'other');syncArea();id('i-exempt').checked=!!(v.metro&&v.ex);id('i-notary-need').checked=!!v.open;if(v.cap)render();},
+        save:function(){var c=n0(V('i-cap')),a=areaKnown();if(c||a)keep('next-setup',{cap:c,na:!a,metro:V('i-area')==='metro',ex:id('i-exempt').checked,open:id('i-notary-need').checked,addr:id('addr-judge').hidden?'':V('i-addr'),why:id('addr-judge').textContent});}},
       conversion:{load:function(){var v=got('next-calc');if(!v||!(v.income>0))return;V('i-income',wn(v.income));V('i-salary',wn(v.salary));V('i-reduce',String(+v.red||0));V('i-redc',v.mode||'unknown');V('i-redo',String(+v.rate||0));showRed();
           if(v.card>0){id('i-hascard').checked=true;id('w-card').hidden=id('w-over').hidden=false;V('i-card',wn(v.card));V('i-over',v.over?'1':'0');}
           if(v.salary>0&&v.salary<=v.income){var y=scrollY;id('calc').click();scrollTo({top:y,behavior:'instant'});}},
@@ -150,11 +150,16 @@ else (function(){
   }
 
   // 상담 신청서와 설립 신청서: 보시던 곳으로 돌아가기. 주소의 from 은 아래 정해 둔 곳을 고르는 데만 씁니다
-  var nb=id('n-back'),FROM={start:['start/','법인설립 안내'],conversion:['conversion/','법인전환 안내'],guide:['guide/','법인 가이드'],progress:['progress/','진행현황 예시'],'progress/conversion':['progress/conversion/','진행현황 예시'],tools:['tools/','계산기 모음'],
-    'tools/setup':['tools/setup/','법인설립 비용 계산기'],'tools/startup':['tools/startup/','창업감면 자가진단'],'tools/conversion':['tools/conversion/','법인전환 계산기'],'tools/business-transfer':['tools/business-transfer/','포괄양수도 자가진단'],'tools/goodwill':['tools/goodwill/','영업권 계산기']};
+  var nb=id('n-back'),FROM={home:['','한택스 NEXT 첫 화면'],start:['start/','법인설립 안내'],conversion:['conversion/','법인전환 안내'],guide:['guide/','법인 가이드'],'guide/name-and-address':['guide/name-and-address/','보시던 글'],'guide/reading-the-comparison':['guide/reading-the-comparison/','보시던 글'],'guide/first-month':['guide/first-month/','보시던 글'],progress:['progress/','진행현황 예시'],'progress/conversion':['progress/conversion/','진행현황 예시'],tools:['tools/','계산기 모음'],
+    'tools/setup':['tools/setup/','법인설립 비용 계산기'],'tools/startup':['tools/startup/','창업감면 자가진단'],'tools/conversion':['tools/conversion/','법인전환 계산기'],'tools/business-transfer':['tools/business-transfer/','포괄양수도 자가진단'],'tools/goodwill':['tools/goodwill/','영업권 계산기'],consult:['consult/','상담 신청서'],apply:['apply/','설립 신청서']};
   if(nb&&id('n-done')){
+    // 메뉴에서 지금 보는 신청서를 다시 눌러도 어디서 오셨는지를 잃지 않게 합니다
+    $('a[href]').forEach(function(a){if(a.host===location.host&&a.pathname===location.pathname&&!a.hash)a.href=location.pathname+location.search;});
     var w0=FROM[(/[?&]from=next\/([a-z\/-]+)/.exec(location.search)||[])[1]];
-    if(w0){var home=document.querySelector('.logo').href; nb.href=home+w0[0]; nb.querySelector('span').textContent=w0[1]+(/[단음]$/.test(w0[1])?'으로':'로')+' 돌아가기';
+    if(w0){var home=document.querySelector('.logo').href; nb.href=home+w0[0];
+      // 상담 신청서와 설립 신청서를 오간 경우에는, 돌아간 신청서에서도 처음 보시던 곳으로 갈 수 있게 그때 주소를 그대로 씁니다
+      if(/^(consult|apply)/.test(w0[0])&&document.referrer.split('?')[0]===nb.href) nb.href=document.referrer;
+      var bc=(w0[1].charCodeAt(w0[1].length-1)-44032)%28; nb.querySelector('span').textContent=w0[1]+(bc&&bc!==8?'으로':'로')+' 돌아가기';
       var d=document.createElement('a'); d.className='btn btn-ghost'; d.href=nb.href; d.textContent='보시던 페이지로 돌아가기'; id('n-done').parentNode.insertBefore(d,id('n-done').nextSibling);}
   }
   // 상담 신청서: 전환 전 체크리스트에서 고른 항목. 동의에 표시하신 경우에만 상세 내용 칸에 적혀 함께 접수됩니다

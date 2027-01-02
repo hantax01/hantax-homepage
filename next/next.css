@@ -85,7 +85,7 @@
 .n-deal h2{margin:14px 0 18px;font-size:clamp(25px,2.5vw,30px);line-height:1.45;color:var(--ink)}
 .n-deal ul{margin-bottom:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.n-deal li{position:relative;padding:5px 0 5px 30px;font-size:17px;font-weight:700;color:var(--ink)}
 .n-deal li::before{content:"";position:absolute;left:4px;top:14px;width:13px;height:7px;border:solid var(--blue);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.n-deal p{font-size:15px;line-height:1.75}.n-deal p+p{margin-top:6px}.n-deal p b{color:var(--ink)}
+.n-deal p{font-size:15px;line-height:1.75}.n-deal p+p{margin-top:6px}.n-deal p b{color:var(--ink)}.n-deal .n-tiny{margin-top:4px;font-size:13px;line-height:1.6}
 .n-off{width:100%;margin:-6px 0 20px;padding:14px 16px;border-radius:12px;background:var(--blue-soft);font-size:14.5px;line-height:1.7;color:var(--char)}.n-off strong{display:block;font-size:16px;color:var(--blue)}
 .n-ct caption,.n-off6 caption{padding-bottom:10px;font-size:14.5px;text-align:left;color:var(--mute)}.n-ct{margin-top:0;font-size:16px}.n-ct th,.n-ct td{padding:13px 0 13px 8px}.n-ct th:first-child{padding-left:0}.n-ct thead th{font-size:14px;border-bottom:2px solid var(--ink)}
 .n-res .m td,.n-res .m th:first-child{color:var(--blue);font-weight:700}
