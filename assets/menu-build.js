@@ -8,7 +8,7 @@ const V={css:37,ga:5,site:5};   // 파일을 고치면 해당 숫자를 1 올립
 //   false: 새 페이지 3개는 주소를 아는 사람만 볼 수 있고(검색 제외), 공개 중인 페이지의 메뉴·메인·계산기에는 나오지 않습니다.
 //          새 페이지 3개와 home-preview/ 에는 공개했을 때의 메뉴와 메인이 미리 보입니다.
 //   true : 메뉴, 바닥글, 메인, 세무기장, 계산기에 연결되고 검색 제외가 풀리며 사이트맵과 llms.txt 에 들어갑니다. home-preview/ 는 지워집니다.
-const PRO=false;
+const PRO=true;
 const PROPAGES=['tax-review/','tax-audit/','property-tax/'];
 
 // 서비스 목록. on:false 면 메뉴와 바닥글에 나오지 않습니다. 주소를 바꿀 때도 여기만 고칩니다
