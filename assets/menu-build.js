@@ -1,8 +1,9 @@
 // 모든 페이지의 머리말(메뉴)과 바닥글을 한 번에 바꿉니다. 아래 내용을 고치고 저장소 맨 위에서 `node assets/menu-build.js`
+// 한택스 NEXT(next/)는 메뉴가 달라 여기서 고치지 않고, 맨 끝에서 next/build.js 를 함께 실행합니다(바닥글과 공통 디자인 숫자가 따라 바뀝니다).
 // 여러 번 실행해도 결과가 같습니다. 머리말이 없는 페이지(옛 주소 이동용)는 건너뜁니다.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'..');
-const V={css:37,ga:5,site:5};   // 파일을 고치면 해당 숫자를 1 올립니다
+const V={css:37,ga:5,site:6};   // 파일을 고치면 해당 숫자를 1 올립니다
 
 // ★ 전문 세무서비스(세무진단·경정청구, 세무조사·소명 대응, 양도·상속·증여) 공개 스위치
 //   false: 새 페이지 3개는 주소를 아는 사람만 볼 수 있고(검색 제외), 공개 중인 페이지의 메뉴·메인·계산기에는 나오지 않습니다.
@@ -118,7 +119,7 @@ const COL={
   'year-end-tax-2026-changes':['link'],'year-end-bulk-company':['link'],
 };
 
-const files=execFileSync('git',['-c','core.quotepath=off','ls-files','-co','--exclude-standard','*.html'],{cwd:ROOT,encoding:'utf8'}).split('\n').filter(f=>f&&!f.startsWith('home-preview/')&&fs.existsSync(path.join(ROOT,f)));
+const files=execFileSync('git',['-c','core.quotepath=off','ls-files','-co','--exclude-standard','*.html'],{cwd:ROOT,encoding:'utf8'}).split('\n').filter(f=>f&&!f.startsWith('home-preview/')&&!f.startsWith('next/')&&fs.existsSync(path.join(ROOT,f)));
 const put=(p,s,old)=>{if(s!==old){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);return 1;}return 0;};
 
 function render(s,f,pro){   // s: 줄바꿈이 \n 인 페이지 내용, pro: 전문 세무서비스를 보여 줄지
@@ -226,3 +227,4 @@ const LLM={'tax-review/':'[세무진단·경정청구](https://www.hantax47.com/
 line('llms.txt','hantax47.com/company-setup/)',d=>'- '+LLM[d]);
 
 console.log(`전문 세무서비스 ${PRO?'공개':'비공개(미리보기만)'}. 바꾼 파일 ${n}개 / 페이지 ${files.length}개, 건너뜀 ${skip.length}개:`,skip.join(', '));
+require('../next/build.js');

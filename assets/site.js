@@ -112,13 +112,33 @@ var ONE = {
     var link = function (href, title, text) { var a = document.createElement('a'), b = document.createElement('b'); a.href = href; b.textContent = title; a.appendChild(b); if (text) { var s = document.createElement('span'); s.textContent = text; a.appendChild(s); } return a; };
     var head = document.querySelector('main .page-head .wrap') || document.querySelector('main .wrap');
     if (head) { var p = document.createElement('p'), back = link(to, '← 한택스 NEXT로 돌아가기'); back.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:var(--blue)'; p.appendChild(back); head.insertBefore(p, head.firstChild); }
-    // 법인전환 계산기 결과 아래: 상담하기와 결과 해석 가이드. 넣은 금액은 넘기지 않습니다
+    // NEXT 에서 적어 둔 것(sessionStorage, 이 브라우저 탭에만 있음)을 꺼냅니다. 주소에는 금액이나 고른 항목을 넣지 않습니다
+    var got = function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } };
+    // 법인전환 계산기: 간편 계산기에서 넣은 금액을 이어서 계산하고, 결과 아래에 상담하기와 결과 해석 가이드를 둡니다
     var box = /\/tools\/incorporation(\.html)?$/.test(location.pathname) && document.querySelector('.calc-svc');
     if (box) {
+      var v = got('next-calc'), put = function (id, x) { document.getElementById(id).value = x; }, won = function (x) { return x ? (+x).toLocaleString('ko-KR') : ''; };
+      if (v && v.income > 0) {
+        put('i-income', won(v.income)); put('i-salary', won(v.salary)); put('i-reduce', String(+v.red || 0));
+        if (v.card > 0) { document.getElementById('i-hascard').checked = true; document.getElementById('w-card').hidden = document.getElementById('w-over').hidden = false; put('i-card', won(v.card)); put('i-over', v.over ? '1' : '0'); }
+        if (v.salary > 0 && v.salary <= v.income) document.getElementById('calc').click();
+      }
       box.textContent = '';
       var h = document.createElement('p'); h.textContent = '결과를 보신 다음에는'; box.appendChild(h);
       var c = link('../consult/?service=conversion&from=next/conversion', '법인전환 상담하기', '넣으신 금액은 전달되지 않으니 상담 때 말씀해 주세요'); c.setAttribute('data-loc', 'calc-incorporation'); box.appendChild(c);
       box.appendChild(link(NEXT + 'conversion/#read', '결과 해석 가이드', '쓸 돈, 남길 돈, 한 번 드는 비용 순서로 읽기'));
+    }
+    // 상담 신청서: 전환 전 체크리스트에서 고른 항목. 동의에 표시하신 경우에만 상세 내용 칸에 적혀 함께 접수됩니다
+    var list = got('next-check'), area = document.getElementById('f-detail');
+    if (area && conv && list && list.length) {
+      var text = '[전환 전에 확인할 항목] ' + list.slice(0, 11).map(function (x) { return String(x).slice(0, 30); }).join(', ');
+      var w = document.createElement('div'), t = document.createElement('p'), lb = document.createElement('label'), ck = document.createElement('input'), sp = document.createElement('span');
+      w.id = 'next-check'; w.style.cssText = 'margin:0 0 20px;padding:16px 18px;border:1px solid var(--blue-line);border-radius:12px;background:var(--blue-soft)';
+      t.textContent = '한택스 NEXT에서 고르신 항목: ' + list.slice(0, 11).join(', '); t.style.cssText = 'font-size:15px;line-height:1.7;color:var(--ink)';
+      lb.style.cssText = 'display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer'; ck.type = 'checkbox'; ck.style.cssText = 'width:20px;height:20px;flex:none;accent-color:var(--blue)';
+      sp.textContent = '이 내용을 상담 신청에 함께 보내는 데 동의합니다 (선택)'; lb.appendChild(ck); lb.appendChild(sp); w.appendChild(t); w.appendChild(lb);
+      ck.addEventListener('change', function () { var rest = area.value.split(text).join('').trim(); area.value = ck.checked ? (text + (rest ? '\n' + rest : '')) : rest; });
+      area.closest('.fld').parentNode.insertBefore(w, area.closest('.fld'));
     }
   });
 })();
