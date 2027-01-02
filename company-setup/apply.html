@@ -36,7 +36,11 @@
 .cform .unit span{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14.5px}
 .cform .unit input{padding-right:40px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.opts.two{grid-template-columns:1fr 1fr}
+.opts.two{grid-template-columns:1fr 1fr}.opts.one{grid-template-columns:1fr}
+.terms{margin-bottom:44px;padding:26px 26px 20px;border:1px solid var(--blue-line);border-radius:16px;background:var(--blue-soft)}
+.terms h2{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.5}.terms p{margin:0;font-size:15px;line-height:1.75;color:var(--char)}
+.terms ul{margin:14px 0;padding:0;list-style:none}.terms li{position:relative;padding:3px 0 3px 24px;font-size:15.5px;font-weight:700;color:var(--ink)}.terms li::before{content:"";position:absolute;left:3px;top:11px;width:11px;height:6px;border:solid var(--blue);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.terms .tn{font-size:14px}.terms .agree{margin-top:14px;background:#fff}#solo-tip{margin-top:10px}#solo-tip a{display:inline-block;padding:8px 0;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .opts label{display:flex;align-items:center;gap:9px;font-weight:500;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;margin:0;background:#fff}
 .opts label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
 .opts input{width:17px;height:17px;accent-color:var(--blue);flex:none}
@@ -148,6 +152,13 @@
 <section class="sec" style="padding-top:36px">
   <div class="wrap">
     <form class="cform" id="sform" novalidate>
+      <!--sp:apply-terms--><div class="terms">
+        <h2>법인설립 신청 전 확인해 주세요.</h2>
+        <p>한택스의 법인설립 서비스는 설립 이후 세무기장을 함께 맡기시는 고객을 대상으로 제공합니다.</p>
+        <ul><li>법인설립 수수료 20만 원 선납</li><li>기장 시작 후 매월 5만 원씩 최대 4개월 할인</li><li>기장 의무 유지기간 없음</li><li>중도해지 위약금 없음</li><li>등록면허세 등 공과금과 월 기장료 별도</li></ul>
+        <p class="tn">구체적인 설립 비용과 월 기장료는 상담과 견적 확인 후 결정됩니다. 부가세 적용 기준은 견적에서 안내해 드립니다. 신청서를 보내셔도 계약이 맺어지는 것은 아닙니다.</p>
+        <label class="agree"><input type="checkbox" id="f-terms"><span>(필수) 법인설립 서비스의 이용 조건과 기장료 할인 기준을 확인했습니다.</span></label>
+      </div><!--/sp-->
       <div class="grp">신청하시는 분</div>
       <div class="row2">
         <div class="fld">
@@ -239,13 +250,44 @@
       </div>
       <div class="fld">
         <label class="lb" for="f-detail">요청하실 내용 <small>선택</small></label>
-        <textarea id="f-detail" maxlength="2000" style="min-height:90px"></textarea>
+        <textarea id="f-detail" maxlength="1500" style="min-height:90px"></textarea>
+      </div>
+
+      <div class="grp">상담 준비를 위한 질문 (선택)</div>
+      <div class="fld">
+        <span class="lb">실제 매출이 생기는 때는 언제쯤인가요? <small>선택</small></span>
+        <div class="opts">
+          <label><input type="radio" name="q-sales" value="설립 직후">설립 직후</label>
+          <label><input type="radio" name="q-sales" value="1개월 이내">1개월 이내</label>
+          <label><input type="radio" name="q-sales" value="3개월 이내">3개월 이내</label>
+          <label><input type="radio" name="q-sales" value="6개월 이내">6개월 이내</label>
+          <label><input type="radio" name="q-sales" value="아직 미정">아직 미정</label>
+        </div>
+      </div>
+      <div class="fld">
+        <span class="lb">현재 개인사업자를 운영하고 계신가요? <small>선택</small></span>
+        <div class="opts one">
+          <label><input type="radio" name="q-solo" value="운영 중">운영하고 있습니다.</label>
+          <label><input type="radio" name="q-solo" value="운영하지 않음">운영하고 있지 않습니다.</label>
+          <label><input type="radio" name="q-solo" value="과거 운영, 폐업">과거 운영했으나 현재는 폐업했습니다.</label>
+        </div>
+        <div class="tip" id="solo-tip" role="status" hidden>현재 운영 중인 사업을 법인으로 이전하실 예정이라면 법인전환 검토가 필요할 수 있습니다. <a href="./#conversion" id="solo-go" target="_blank" rel="noopener" data-loc="apply">법인전환 알아보기</a></div>
+      </div>
+      <div class="fld">
+        <span class="lb">예상 직원 수 <small>선택</small></span>
+        <div class="opts">
+          <label><input type="radio" name="q-staff" value="대표자만 근무">대표자만 근무</label>
+          <label><input type="radio" name="q-staff" value="1~4명">1~4명</label>
+          <label><input type="radio" name="q-staff" value="5~9명">5~9명</label>
+          <label><input type="radio" name="q-staff" value="10명 이상">10명 이상</label>
+          <label><input type="radio" name="q-staff" value="아직 미정">아직 미정</label>
+        </div>
       </div>
 
       <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" id="f-website" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="grp">동의</div>
-      <label class="agree"><input type="checkbox" class="ag"><span>(필수) 개인정보 수집·이용에 동의합니다.<small>신청인 성함·연락처와 주주·임원의 성명, 주민등록상 주소, 대표자와의 관계, 지분율을 법인설립 등기와 사업자등록 진행에 사용하고, 등기와 사업자등록이 끝난 날부터 3개월 안에 파기합니다.</small></span></label>
+      <label class="agree"><input type="checkbox" class="ag"><span>(필수) 개인정보 수집·이용에 동의합니다.<small>신청인 성함·연락처와 주주·임원의 성명, 주민등록상 주소, 대표자와의 관계, 지분율을 법인설립 등기와 사업자등록 진행에 사용하고, 선택으로 답하신 매출 예상 시기와 개인사업자 운영 여부, 예상 직원 수는 상담에만 사용합니다. 등기와 사업자등록이 끝난 날부터 3개월 안에 파기합니다.</small></span></label>
       <label class="agree"><input type="checkbox" class="ag"><span>(필수) 주민등록번호 처리에 동의합니다.<small>주민등록번호는 상업등기 법령에 따라 등기 신청서에 적어야 하는 정보로, 등기 신청에만 사용합니다.</small></span></label>
       <label class="agree"><input type="checkbox" class="ag"><span>(필수) 제휴 법무법인에 제공하는 것에 동의합니다.<small>위 정보를 법인설립 등기 신청을 위해 상업등기를 맡는 제휴 법무법인에 제공하며, 법무법인은 등기 업무와 관련 법령이 정한 기간 동안만 보관합니다.</small></span></label>
       <label class="agree"><input type="checkbox" class="ag"><span>(필수) 다른 주주·임원의 정보를 입력한 경우, 그분들께 위 내용에 대한 동의를 받았습니다.</span></label>
@@ -260,7 +302,7 @@
       <h2>법인설립 신청이 접수되었습니다</h2>
       <p>담당자가 내용을 확인한 뒤 영업일 기준 1일 안에 연락드립니다. 다음 순서로 진행됩니다.</p>
       <ol>
-        <li>견적서 확인 후 법무법인 계좌로 입금</li>
+        <li>상담과 견적 확인 후 공과금과 설립 수수료 입금</li>
         <li>자본금 잔액증명서 발급(스캔본이나 PDF)</li>
         <li>법무법인 서류가 준비되면 전자서명</li>
       </ol>
@@ -285,6 +327,7 @@
   <div class="copy">© 2027 HanTax</div>
 </footer>
 
+<script src="../assets/setup-core.js?v=0d1996ab"></script>
 <script>
 const GAS_URL='https://script.google.com/macros/s/AKfycbzbudLmwG-B1iOHNLoTlxPrmMK5bIKoRZ_gdTRMvVXOCvGpwdKO-FeJpBrbAAUtbCQQhg/exec';
 const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-links");
@@ -343,11 +386,17 @@ $('addp').onclick=()=>addPerson(false);
 addPerson(true);
 $('f-capital').addEventListener('input',e=>{ const v=digits(e.target.value); e.target.value=v?Number(v).toLocaleString('ko-KR'):''; });
 
+// 개인사업자를 운영 중이면 법인전환 안내 (NEXT 에서 오셨으면 NEXT 의 법인전환 페이지로)
+if(/[?&]from=next\//.test(location.search)) $('solo-go').href='../next/conversion/';
+$('sform').addEventListener('change',e=>{ if(e.target.name==='q-solo') $('solo-tip').hidden=e.target.value!=='운영 중'; });
 const form=$('sform'), err=$('f-err'), btn=$('f-submit');
 const radio=n=>(form.querySelector('input[name='+n+']:checked')||{}).value||'';
+// 선택 질문과 신청하실 때의 가격 조건은 접수 시트의 「요청사항」 칸에 「이름: 답」 줄로 남깁니다
+const extra=()=>'\n[상담 참고] 매출 예상 시기: '+(radio('q-sales')||'답 없음')+' / 개인사업자: '+(radio('q-solo')||'답 없음')+' / 예상 직원 수: '+(radio('q-staff')||'답 없음')+'\n[확인하신 이용 조건] '+HXSetup.terms();
 function fail(msg,el){ alert(msg); if(el){ el.focus(); el.scrollIntoView({block:'center',behavior:'smooth'}); } }
 form.addEventListener('submit',async e=>{
   e.preventDefault(); err.style.display='none';
+  if(!$('f-terms').checked) return fail('법인설립 서비스의 이용 조건을 확인하신 뒤 맨 위 확인란에 표시해 주세요.',$('f-terms'));
   const need=[['f-name','성함'],['f-phone','연락처'],['f-names1','1순위 상호'],['f-addr','본점 주소'],['f-capital','자본금'],['f-purpose','목적사업']];
   for(const [id,label] of need) if(!$(id).value.trim()) return fail(label+'을(를) 입력해 주세요.',$(id));
   const ps=people();
@@ -374,7 +423,7 @@ form.addEventListener('submit',async e=>{
     capital:$('f-capital').value.trim()+'원',purpose:$('f-purpose').value.trim()+($('f-ref').value.trim()?'\n참고 홈페이지: '+$('f-ref').value.trim():''),
     people:ps.map(p=>({name:p.name,rrn:p.rrn1+'-'+p.rrn2,addr:p.addr,rel:p.rel,share:p.roles.includes('주주')?p.share:'',roles:p.roles.join('·')})),
     ceoMode:ceos.length>1?radio('ceoMode'):'단독대표',cert:'임원 '+radio('certE')+' / 주주 '+radio('certS'),seal:radio('seal'),
-    due:$('f-due').value,startup:radio('startup'),detail:$('f-detail').value.trim(),website:$('f-website').value};
+    due:$('f-due').value,startup:radio('startup'),detail:$('f-detail').value.trim()+extra(),website:$('f-website').value};
   try{
     const res=await fetch(GAS_URL,{method:'POST',body:JSON.stringify(body)});
     const out=await res.json();

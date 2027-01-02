@@ -2,6 +2,8 @@
 // 디자인은 공식 홈페이지의 style.css 를 그대로 씁니다. 머리말 틀·글꼴은 같은 모양으로, 바닥글은 company-setup/index.html 것을 그대로 가져옵니다.
 // next.css 에는 공식 홈페이지에 없는 것(간편 계산기, 진행현황 화면, 비교표)만 있습니다.
 const fs=require('fs'),path=require('path'),C=require('../assets/incorporation-core.js'),{view}=C,{bars}=require('./next.js');
+// 법인설립 가격 정책: 금액은 assets/setup-core.js, 문장과 자주 묻는 질문은 assets/setup-build.js
+const SB=require('../assets/setup-build.js'),{S,W,QA,qa}=SB,PO=S.POLICY;
 
 // ★ 기본 주소. 도메인을 따로 연결하면 여기와 assets/site.js 의 NEXT 두 곳을 바꿉니다 (예: https://next.hantax47.com/)
 //   주소가 달라지면 계산기 금액과 고른 항목을 넘기는 방식(sessionStorage, 같은 주소에서만 보임)도 다시 만들어야 합니다
@@ -13,7 +15,7 @@ const LAW_REVIEW=null;
 // ★ 계산기와 본문을 세무사가 모두 검토한 날. 적으면(예: '2027-01-20') 첫 화면의 세무사 이름 옆에 검토 기준일이 나옵니다. 실제로 검토를 마친 뒤에만 적습니다
 const REVIEWED='';
 const OUT=process.env.NEXT_OUT||__dirname;
-const VER=4;   // next.css, next.js 를 고치면 1 올립니다
+const VER=5;   // next.css, next.js 를 고치면 1 올립니다
 const CORE=2;  // assets/incorporation-core.js, incorporation-result.css 를 고치면 1 올립니다 (tools/incorporation.html 도 같이)
 
 const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8').replace(/\r\n/g,'\n');
@@ -80,7 +82,7 @@ ${full?`    <details class="n-more"><summary>계산에 쓴 기준 보기</summar
 /* ---------- 누가 무엇을 하는지 ---------- */
 const LANE={
   setup:[['검토','하시려는 사업과 생각하시는 지역을 알려 주세요.','사업자등록이 되는 주소와 업종인지, 창업감면 조건에 맞는지 먼저 봅니다.',''],
-    ['견적 확인','포함된 업무를 확인하고 진행 여부를 정해 주세요.','공과금과 보수를 나누어 견적서를 보내 드립니다.',''],
+    ['견적 확인','설립 비용과 월 기장료를 확인하고 진행 여부를 정해 주세요. 진행하시면 공과금과 설립 수수료를 먼저 내 주세요.','공과금과 설립 수수료, 월 기장료를 나누어 견적을 보내 드립니다.',''],
     ['자료 준비','자본금 잔액증명서와 주주·임원 정보를 준비해 주세요.','','등기 서류를 만듭니다.'],
     ['전자서명','인증서로 서명해 주세요. 인증서가 없는 분은 인감 서류를 내시면 됩니다.','','전자서명을 요청하고 사람마다 필요한 서류를 안내합니다.'],
     ['등기 접수','','','등기소에 설립 등기를 접수합니다.'],
@@ -94,7 +96,7 @@ const LANE={
     ['기존 사업자 정리 및 완료 확인','통장, 카드, 계약 명의가 바뀌었는지 확인해 주세요.','기존 사업자 정리와 남은 신고를 확인합니다.','']],
 };
 // 휴대폰에서 제목 아래에 먼저 보이는 한 줄
-const GIST={setup:['주소, 업종, 창업감면 조건 보기','공과금과 보수를 나눈 견적','잔액증명서와 주주·임원 정보','인증서나 인감 서류로 서명','등기소에 설립 등기 접수','등기부등본, 정관, 법인인감 받기','세무서에 신청하고 등록증 받기'],
+const GIST={setup:['주소, 업종, 창업감면 조건 보기','공과금과 수수료를 나눈 견적','잔액증명서와 주주·임원 정보','인증서나 인감 서류로 서명','등기소에 설립 등기 접수','등기부등본, 정관, 법인인감 받기','세무서에 신청하고 등록증 받기'],
   conversion:['업종과 한 해 이익 이야기하기','신고서, 직원, 자산, 감면 확인','개인으로 남을 때와 나란히 비교','전환, 유지, 보류 가운데 결정','등기, 사업을 넘기는 계약, 사업자등록','명의 변경과 남은 신고 확인']};
 const acc=(t,s)=>`<button type="button" class="n-acc">${t}<small>${s}</small></button>`;
 const lane=k=>`<table class="n-lane"><thead><tr><th scope="col">순서</th><th scope="col">고객</th><th scope="col">한택스</th><th scope="col">협력 법무법인</th></tr></thead><tbody>${LANE[k].map(([t,...w],i)=>`<tr><th scope="row"><i>${i+1}</i>${acc(t,GIST[k][i])}</th>${w.map((x,j)=>x?`<td data-w="${['고객','한택스','협력 법무법인'][j]}">${x}</td>`:'<td class="e"></td>').join('')}</tr>`).join('')}</tbody></table>`;
@@ -191,8 +193,30 @@ const sample=()=>`<div class="n-tabs n-only" data-pick="case-list" role="group" 
   <p class="n-note">이해를 돕기 위한 <b>가상 사례</b>이며 실제 고객의 사례가 아닙니다. 2027년 세율과 보험료율로 위 계산기와 같은 방식으로 계산했습니다. 다른 소득과 소득공제, 전환 비용, 배당이나 퇴직금으로 꺼낼 때의 세금은 넣지 않았습니다.</p>`;
 
 /* ---------- 법인설립: 세금과 공과금 예 ---------- */
-// 계산 방법은 tools/company-setup.html 과 같습니다: 등록면허세 0.4%(최저 112,500원), 과밀억제권역 3배, 지방교육세 20%, 전자신청 공과금 34,000원
-const CAP=30000000,regTax=h=>{const r=Math.max(CAP*.004,112500)*(h?3:1);return r*1.2+34000;},w0=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 계산식은 assets/setup-core.js 한 곳. 표는 만들 때 계산해 적습니다
+const CAP=30000000,w0=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원',mw=n=>n%1e4?n.toLocaleString('ko-KR')+'원':n/1e4+'만 원';
+function costTable(){
+  const a=[0,1].map(h=>S.bill(S.pub(CAP,!!h,false).pub)),tr=(t,f,c='')=>`<tr${c?` class="${c}"`:''}><th scope="row">${t}</th>${a.map(x=>`<td>${w0(f(x))}</td>`).join('')}</tr>`;
+  return `<table class="n-res n-ct"><caption>자본금 ${won(CAP)}으로 세울 때 · 2027년 기준</caption><thead><tr><th scope="col">구분</th><th scope="col">과밀억제권역 밖</th><th scope="col">과밀억제권역 안</th></tr></thead><tbody>${tr('세금과 공과금',x=>x.pub)}${tr('법인설립 수수료',x=>x.fee)}${tr('최초 부담액',x=>x.first,'k')}${PO.on?tr('기장료 할인 혜택',x=>-x.off,'m')+tr('할인 적용 후 설립 관련 순부담',x=>x.net,'k'):''}</tbody></table>`;
+}
+// 간편 계산기 (계산은 next.js, 계산식은 assets/setup-core.js)
+const setupBox=()=>`<div class="n-calc" id="setup-box"><div class="n-ch"><h3>우리 회사는 얼마일까요?</h3><p>처음 금액은 예시입니다</p></div>
+    <div class="n-f"><label for="s-cap">자본금</label><div class="n-unit"><input type="text" id="s-cap" inputmode="numeric" autocomplete="off" value="${CAP.toLocaleString('ko-KR')}"><span>원</span></div><p class="n-kr" id="s-cap-kr">${won(CAP)}</p></div>
+    <div class="n-f"><label for="s-area">본점 지역</label><select id="s-area"><option value="1">과밀억제권역 안 (서울 전역, 인천·경기 일부)</option><option value="0">과밀억제권역 밖</option></select>
+      <button type="button" class="n-find" id="s-find" aria-expanded="false">잘 모르겠어요, 주소로 찾기</button><div class="n-pop" id="s-pop" hidden></div><p class="n-judge" id="s-judge" role="status" hidden></p></div>
+    <label class="n-one" id="s-ex-row"><input type="checkbox" id="s-ex"><span>산업단지 안이거나 중과 제외 업종입니다<small>해당하는지 애매하면 표시하지 마세요. 상담에서 확인해 드립니다</small></span></label>
+    <p class="n-err" id="s-err" role="alert"></p>
+    <div id="s-out" aria-live="polite"><table class="n-res"><tbody>
+      <tr><th scope="row">등록면허세</th><td id="s-reg"></td></tr><tr><th scope="row">지방교육세</th><td id="s-edu"></td></tr><tr><th scope="row">등기신청·증명서 공과금</th><td id="s-fees"></td></tr><tr><th scope="row">법인설립 수수료</th><td id="s-fee"></td></tr>
+      <tr class="k"><th scope="row">최초 예상 부담액</th><td id="s-first"></td></tr>${PO.on?'<tr class="m"><th scope="row">기장료 할인 예정액</th><td id="s-off"></td></tr><tr class="k"><th scope="row">할인 적용 후 설립 관련 순부담</th><td id="s-net"></td></tr>':''}</tbody></table>
+      <p class="n-tiny" id="s-note" hidden>자본금이 10억 원 이상이면 정관 공증료가 따로 들고, 설립 수수료도 따로 견적을 드립니다.</p></div>
+    ${ext('우리 회사 설립비용 계산하기','%M%tools/company-setup.html?from=next/start','btn btn-ghost n-w',' data-svc="calc-setup" data-loc="next-start"')}<p class="n-tiny">넣으신 금액은 서버로 전송되지 않습니다.</p></div>`;
+// 기장료 할인 그래프. 할인 뒤 두 달을 더 보여 줍니다
+function offChart(){
+  const n=PO.months+2,f=PO.sample;
+  return `<table class="n-off6"><caption>월 기장료 ${mw(f)}을 가정한 예시</caption><thead><tr><th scope="col">기간</th><th scope="col">정상 기장료 ${mw(f)}, 옅은 칸이 할인</th><th scope="col">실제 납부액</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>{const o=S.offAt(i+1);return `<tr><th scope="row">${i+1}개월 차</th><td><div><i style="flex:${f-o}"></i>${o?`<b style="flex:${o}">${mw(o)}<span> 할인</span></b>`:''}</div></td><td>${mw(f-o)}</td></tr>`;}).join('')}</tbody></table>`;
+}
+const quitTable=()=>`<table class="n-res"><thead><tr><th scope="col">기장 유지기간</th><th scope="col">누적 할인액</th><th scope="col">추가 반환금</th></tr></thead><tbody>${Array.from({length:PO.months},(_,i)=>`<tr><th scope="row">${i+1}개월${i+1===PO.months?' 이상':''}</th><td>${mw(S.offSum(i+1))}</td><td>0원</td></tr>`).join('')}</tbody></table>`;
 
 /* ---------- 자주 묻는 질문 ---------- */
 const Q={
@@ -203,11 +227,11 @@ const Q={
     ['법인에 남는 돈도 제가 쓸 수 있나요?','회사 돈과 대표님 개인 돈은 나누어 보셔야 합니다. 대표님은 급여나 배당으로 받으셔야 하고, 그때 세금이 붙습니다. 생활비로 필요한 금액부터 정하시면 비교하기 쉽습니다.'],
   ],
   start:[
+    ...qa('fee','first','keep','quit','only','book','zero','conv'),
     ['상호를 아직 정하지 못했는데 상담할 수 있나요?','네. 상담에서 함께 정리하시면 됩니다. 같은 시·군에 비슷한 업종의 같은 상호가 있으면 등기가 거부될 수 있어, 신청서를 쓰실 때는 후보를 2~3개 준비해 주세요.'],
     ['본점 주소는 집 주소로 해도 되나요?','할 수 있지만 업종에 따라 다릅니다. 제조업이나 건설업은 집 주소로 사업자등록이 거부될 수 있습니다. 본점 지역에 따라 설립할 때 내는 세금과 창업감면도 달라지므로 등기 전에 먼저 확인합니다.'],
     ['공동인증서가 없어 전자서명이 어려우면 어떻게 하나요?','인증서가 없는 분은 인감도장과 인감증명서 같은 서류를 협력 법무법인에 내는 방법으로 진행합니다. 사람마다 필요한 서류를 따로 안내해 드립니다.'],
-    ['견적에는 어떤 업무가 들어가나요?','등록면허세 같은 공과금, 협력 법무법인의 등기 보수, 한택스 업무 보수를 나누어 적습니다. 견적에 들어간 업무와 빠진 업무를 확인하신 뒤에 시작합니다.'],
-    ['기장 없이 법인설립만 맡길 수 있나요?','아니요. 한택스의 법인설립은 설립한 뒤 세무기장까지 함께 맡기시는 분께 해 드립니다. 매달 기장 대신 1년 치 장부와 신고를 한 번에 맡기는 한택스북 ONE으로 하셔도 됩니다. 기장료는 설립 비용에 들어 있지 않으며, 설립 견적과 함께 미리 안내해 드립니다.'],
+    ['견적에는 어떤 업무가 들어가나요?','등록면허세 같은 공과금과 법인설립 수수료, 월 기장료를 나누어 적습니다. 인허가나 사용인감처럼 추가 업무가 있으면 금액을 따로 적습니다. 견적에 들어간 업무와 빠진 업무를 확인하신 뒤에 시작합니다.'],
   ],
   conversion:[
     ['법인으로 바꾸기 좋은 때가 정해져 있나요?','매출 하나로 정해지지 않습니다. 한 해 이익, 대표님이 생활비로 가져가실 돈, 받고 있는 감면이 언제 끝나는지를 함께 봅니다. 지금은 개인으로 두는 편이 나을 수도 있습니다.'],
@@ -266,10 +290,11 @@ const faq=k=>`<div class="faq">${Q[k].map(([q,a])=>`<details><summary>${q}</summ
 const faqSec=k=>`<section class="sec" id="faq"><div class="wrap n-mid"><h2>자주 묻는 질문</h2>${faq(k)}</div></section>`;
 const cta=(h,p,b)=>`<section class="cta"><div class="wrap"><h2>${h}</h2><p>${p}</p><div class="btns">${b}</div></div></section>`;
 const two=(name,a,b)=>`<div class="n-tabs" data-tabs role="group" aria-label="${name}"><button type="button" aria-pressed="true" data-for="${a[0]}">${a[1]}</button><button type="button" aria-pressed="false" data-for="${b[0]}">${b[1]}</button></div><div id="${a[0]}">${a[2]}</div><div id="${b[0]}" hidden>${b[2]}</div>`;
-const pick=(u1,u2,t1,t2,g1,g2)=>`<div class="n-pick">
-    <a href="${u1}" data-svc="next-setup" data-loc="pick"><i>${I.build}</i><span>법인설립</span><b>${t1[0]}</b><small>${t1[1]}</small><em>${g1} →</em></a>
+const pick=(u1,u2,t1,t2,g1,g2,off='')=>`<div class="n-pick">
+    <a href="${u1}" data-svc="next-setup" data-loc="pick"><i>${I.build}</i><span>법인설립</span><b>${t1[0]}</b><small>${t1[1]}</small>${off}<em>${g1} →</em></a>
     <a href="${u2}" data-svc="next-conversion" data-loc="pick"><i>${I.swap}</i><span>법인전환</span><b>${t2[0]}</b><small>${t2[1]}</small><em>${g2} →</em></a>
   </div>`;
+const CARD=`<p class="n-off"><strong>${W.card[0]}</strong>${W.card[1]}<br>${W.card[2]}</p>`;
 const head=(eb,h,l)=>`<section class="page-head"><div class="wrap"><span class="eyebrow">${eb}</span><h1>${h}</h1><p class="lead">${l}</p></div></section>`;
 const hd=(eb,h,l='')=>`<div class="n-hd"><span class="eyebrow">${eb}</span><h2>${h}</h2>${l?`<p class="lead">${l}</p>`:''}</div>`;
 const steps=l=>`<ol class="n-read">${l.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>`;
@@ -279,7 +304,7 @@ const FIRST=[['대표자 급여를 정했어요','급여를 시작하면 4대보
 const P=[
 {dir:'',pg:'next',title:'한택스 NEXT | 여의도 한택스의 법인설립·법인전환',desc:'법인을 만들기 전 세금 검토부터 설립과 전환, 이후 세무관리까지. 여의도 한택스의 법인설립·개인사업자 법인전환 안내입니다.',
  faq:'home',bar:['상담 신청하기','%R%contact/'],body:`<section class="hero n-hero"><div class="wrap"><span class="eyebrow">여의도 한택스 · 법인설립 및 법인전환</span><h1>사업의 다음 단계,<br><em>한택스 NEXT</em></h1><p class="lead">법인을 만들기 전 세금 검토부터<br>설립과 전환, 이후 세무관리까지 함께합니다.</p>${BY}
-  ${pick('%R%start/','%R%conversion/',['처음 법인을 만들고 싶어요.','설립 비용과 절차, 준비사항을 확인해 보세요.'],['법인으로 바꾸면 유리할까요?','개인사업자와 법인사업자의 세금을 비교해 보세요.'],'법인설립 알아보기','법인전환 진단하기')}
+  ${pick('%R%start/','%R%conversion/',['처음 법인을 만들고 싶어요.','설립 비용과 절차, 준비사항을 확인해 보세요.'],['법인으로 바꾸면 유리할까요?','개인사업자와 법인사업자의 세금을 비교해 보세요. 전환 비용은 사업 내용을 확인한 뒤 따로 견적을 드립니다.'],'법인설립 알아보기','법인전환 진단하기',CARD)}
 </div></section>
 <section class="sec" id="why"><div class="wrap n-why"><div>${hd('왜 한택스 NEXT인가요','법인을 만드는 과정부터<br><em>법인을 운영하는 과정까지</em> 생각합니다.')}</div>
   <ul><li>${I.check}<div><b>설립 전 세무 검토</b><p>업종, 사업장 주소, 창업감면 가능성을 등기하기 전에 미리 확인합니다.</p></div></li>
@@ -300,35 +325,52 @@ ${prof('대표님에게 실질적인<br>도움이 되고 싶습니다.',['세무
 ${faqSec('home')}
 ${cta('아직 정하지 못하셨어도<br><em>괜찮습니다.</em>','상담에서 지금 상황부터 함께 정리합니다. 회원가입은 필요 없습니다.',ext('법인설립 상담 신청',consult('setup','home'),'btn btn-primary',' data-loc="end"')+ext('법인전환 상담 신청',consult('conversion','home'),'btn btn-ghost',' data-loc="end"'))}`},
 
-{dir:'start/',nav:'start/',pg:'next-setup',title:'법인설립 비용·절차와 사업자등록 | 여의도 한택스 NEXT',desc:'법인설립 비용이 무엇으로 나뉘는지, 등기 전에 확인할 세금, 자본금과 지분, 임원 구성, 전자서명부터 사업자등록까지의 순서를 안내합니다.',crumb:'법인설립',
- faq:'start',svc:['법인설립 세무 지원','법인설립 전 세무 검토와 사업자등록. 법인등기는 협력 법무법인이 진행'],bar:['설립 비용 상담 신청',consult('setup','start')],body:`<section class="hero n-split"><div class="wrap"><div><span class="eyebrow">법인설립</span><h1>법인을 만들기 전에<br><em>비용과 순서부터.</em></h1><p class="lead">예정 지역과 자본금을 알려 주시면 비용을 항목별로 나누어 안내합니다. 아직 정하지 못한 것은 상담에서 함께 정합니다.</p>
-  <div class="btns">${ext('설립 비용 상담 신청',consult('setup','start'),'btn btn-primary',' data-loc="hero"')}${ext('설립 신청서 작성',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-hero"')}</div>${BY}</div>
-  <div class="n-calc" id="cost"><div class="n-ch"><h2>본점 지역에 따라 세금이 달라집니다</h2><p>자본금 ${won(CAP)}으로 세울 때 · 2027년 기준</p></div>
-    <div class="n-two"><div><p><span>과밀억제권역 밖</span><b>${w0(regTax(0))}</b></p><div class="n-bar"><i class="t" style="flex:${Math.round(regTax(0)/1000)}"></i><i class="e" style="flex:${Math.round((regTax(1)-regTax(0))/1000)}"></i></div></div><div><p><span>과밀억제권역 안 <small>서울 전역 등</small></span><b>${w0(regTax(1))}</b></p><div class="n-bar"><i class="t" style="flex:1"></i></div></div></div>
-    <p class="n-warn">등록면허세, 지방교육세, 전자신청 공과금을 더한 금액입니다. 법무법인과 한택스 보수는 들어 있지 않습니다. 산업단지나 정해진 업종은 권역 안이라도 낮은 쪽 금액으로 계산합니다.</p>
-    ${ext('우리 회사 금액 계산하기','%M%tools/company-setup.html?from=next/start','btn btn-ghost n-w',' data-svc="calc-setup" data-loc="next-start"')}</div>
+{dir:'start/',nav:'start/',pg:'next-setup',title:'법인설립 비용·절차와 사업자등록 | 여의도 한택스 NEXT',desc:`법인설립 수수료 ${W.FEE}${PO.on?`, 기장료에서 매월 ${W.ONE}씩 ${PO.months}개월 할인`:''}. 기장 의무기간은 없습니다. 지역별 설립 비용과 등기 전 세무 검토, 사업자등록까지의 순서를 안내합니다.`,crumb:'법인설립',
+ faq:'start',svc:['법인설립 세무 지원','법인설립 전 세무 검토와 사업자등록. 법인등기는 협력 법무법인이 진행'],bar:['법인설립 상담 신청하기',consult('setup','start')],body:`<section class="hero n-split n-mix"><div class="wrap"><div><span class="eyebrow">여의도 한택스 · 신규 법인설립</span><h1>법인의 시작부터,<br><em>세무사가 함께합니다.</em></h1><p class="lead">창업감면 검토부터 법인등기, 사업자등록, 설립 이후 세무관리까지 함께합니다.</p>
+  <div class="btns">${ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary',' data-loc="hero"')}${ext('설립 신청서 작성하기',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-hero"')}</div>${BY}</div>
+  <div class="n-calc n-deal"><p class="n-badge">한택스 기장계약 고객${PO.on?' 혜택':''}</p><h2>${W.slogan.join('<br>')}</h2>
+    <ul>${W.list.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <p>${PO.on?`설립 수수료 ${W.FEE}을 먼저 납부하시면 기장계약 유지기간에 따라 매월 기장료에서 ${W.ONE}씩 할인해 드립니다.`:W.how}</p><p><b>등록면허세 등 공과금과 월 기장료는 별도입니다.</b></p>
+    ${PO.on?ext('할인 혜택 자세히 보기','#discount','btn btn-ghost n-w',' data-loc="next-start-deal"'):ext('설립 비용 보기','#cost','btn btn-ghost n-w',' data-loc="next-start-deal"')}</div>
 </div></section>
-<section class="sec" id="quote"><div class="wrap n-why"><div>${hd('예상 비용','견적서는<br><em>항목별로 나누어</em> 적습니다.','견적에 들어간 업무와 빠진 업무를 확인하신 뒤에 시작합니다.')}</div>
-  <dl class="n-dl one"><div><dt>공과금</dt><dd>본점 지역과 자본금에 따라 정해지는 세금과 수수료</dd></div><div><dt>협력 법무법인 보수</dt><dd>등기 서류 작성과 등기 접수</dd></div><div><dt>한택스 업무 보수</dt><dd>맡기시는 세무 검토와 사업자등록 범위</dd></div><div><dt>설립 후 기장료</dt><dd>설립 비용과 별도이며, 설립 견적과 함께 안내</dd></div></dl><p class="n-note">한택스의 법인설립은 설립한 뒤 세무기장까지 함께 맡기시는 분께 해 드립니다. 매달 기장 대신 <a href="%M%hantaxbook-one/" data-svc="one" data-loc="next-start">한택스북 ONE</a>으로 하셔도 됩니다.</p></div></section>
+<section class="sec" id="cost"><div class="wrap">${hd('예상 비용','법인설립,<br><em>얼마가 필요할까요?</em>','법인설립 비용은 국가에 납부하는 세금과 공과금, 설립 업무 수수료로 나뉩니다. 자본금과 본점 주소에 따라 달라지는 비용을 미리 확인해 보세요.')}
+  <div class="n-try"><div>${costTable()}
+    <p class="n-note">${{'':'부가세와 추가 업무비용은 넣지 않은 구성 예시입니다.',excluded:'부가세와 추가 업무비용은 넣지 않은 구성 예시입니다.',included:'수수료와 할인금액은 부가세를 포함한 금액이며, 추가 업무비용은 넣지 않은 구성 예시입니다.'}[PO.vat]} <b>월 기장료와 세무조정료는 들어 있지 않습니다.</b>${PO.on?` 순부담은 기장을 ${PO.months}개월 이어 가며 할인을 모두 받으셨을 때의 금액입니다.`:''}</p>
+    <details class="n-fold n-kind" data-wide><summary>비용 항목 설명 보기</summary><dl class="n-dl one"><div><dt>세금과 공과금</dt><dd>등록면허세, 지방교육세, 등기신청과 증명서 발급 비용. 서울 전역 같은 과밀억제권역 안에 세우면 등록면허세가 3배입니다. 산업단지나 정해진 업종은 예외입니다.</dd></div><div><dt>법인설립 수수료</dt><dd>일반적인 신규 법인설립 기준 ${W.FEE}이며, 설립을 진행하실 때 먼저 납부하십니다.</dd></div><div><dt>따로 드는 비용</dt><dd>월 기장료와 세무조정료, 그리고 인허가나 특수한 지분구조처럼 추가 업무가 있을 때의 비용입니다. 시작하기 전에 견적으로 안내해 드립니다.</dd></div></dl></details></div>
+  ${setupBox()}</div></div></section>
+${PO.on?`<section class="sec soft" id="discount"><div class="wrap">${hd('기장료 할인',`${S.offSum(PO.months)===PO.fee?'설립 수수료만큼':`최대 ${W.ALL}까지`}<br><em>기장료를 할인해 드립니다.</em>`,`법인설립 수수료 ${W.FEE}을 먼저 납부하시면, ${PO.start} 매월 ${W.ONE}씩 최대 ${PO.months}개월간 기장료에서 할인해 드립니다.`)}
+  <div class="n-give"><div><h3>${PO.months}개월 동안 모두 <em>${W.ALL}</em>을 할인받습니다</h3>${offChart()}<p class="n-tiny">월 ${mw(PO.sample)}은 설명을 위한 가상의 금액입니다. 실제 기장료는 업종과 업무 범위에 따라 달라집니다.</p></div>
+  <div><h3>중간에 기장을 해지하면 어떻게 되나요?</h3><p>이미 적용받은 할인금액은 반환하지 않습니다. 아직 적용되지 않은 할인 혜택만 종료되며, 별도의 중도해지 위약금은 없습니다.</p>${quitTable()}</div></div>
+  <div class="n-brand"><p>의무기간 없이,<br><em>한택스의 세무관리를 경험해 보세요.</em></p><span>기장계약은 필요하지만 6개월, 12개월처럼 정해 둔 유지기간은 없습니다. 직접 경험해 보시고 계속 함께할지 결정하세요.</span></div>
+  <p class="n-note">${W.note} 일반적인 신규 법인설립에 적용하며, 법인전환은 따로 견적을 드립니다.</p></div></section>
+`:''}<section class="sec" id="service"><div class="wrap"><div class="n-why"><div>${hd('한택스 세무기장','법인을 설립한 이후가<br><em>더 중요하니까요.</em>','법인을 설립하면 매출과 비용을 관리하고, 대표자 급여를 정하고, 각종 세금을 신고해야 합니다. 한택스는 직접 개발한 세무관리 시스템으로 대표님이 회사의 경영상황을 이해하고 미리 준비하실 수 있도록 돕습니다.')}
+    <div class="n-pic">${wide('biz','경영 대시보드')}<p class="shot-note">실제 한택스북 화면이며 가상 업체의 예시 자료입니다</p></div></div>
+  <ul><li>${I.chart}<div><b>한택스북을 통한 경영관리</b><p>매출과 매입, 손익, 예상 세금, 미수금을 대표님이 직접 확인하실 수 있습니다.</p></div></li>
+  <li>${I.scale}<div><b>신고 전 예상 세금 안내</b><p>각종 신고에 앞서 예상 세금과 확인할 사항을 안내합니다.</p></div></li>
+  <li>${I.doc}<div><b>체계적인 고객기록 관리</b><p>상담 내용과 신고 이력, 회사의 주요 변경사항을 이어서 기록하고 관리합니다.</p></div></li>
+  <li>${I.build}<div><b>대표자 급여와 초기 세무관리</b><p>설립 초기부터 대표자 급여, 법인카드, 사업용 계좌 등 필요한 사항을 안내합니다.</p></div></li>
+  <li>${I.check}<div><b>세액공제와 감면 검토</b><p>업종과 사업장 소재지, 고용 현황에 따라 검토할 수 있는 공제와 감면을 확인합니다.</p></div></li></ul></div>
+  <p class="n-note">월별 손익과 미수금은 통장과 카드를 연결해 <b>매달 결산</b>까지 맡기신 회사가 보실 수 있습니다. 맡기시는 범위에 따라 기장료가 달라집니다.</p>
+  <div class="btns">${ext('한택스 기장서비스 자세히 보기','%M%bookkeeping/','btn btn-primary',' data-svc="book" data-loc="next-start-service"')}${ext('한택스북 실제 화면 체험하기','https://book.hantax47.com/demo','btn btn-ghost',' target="_blank" rel="noopener" data-svc="hb" data-loc="next-start-demo"')}</div></div></section>
 <section class="sec soft" id="review"><div class="wrap">${hd('설립 전 세무 검토','등기한 뒤에 바꾸면<br><em>늦는 것들이 있습니다.</em>','주소와 대표자는 등기한 뒤에도 바꿀 수 있지만, 그때 놓친 감면은 되돌리기 어렵습니다. 그래서 등기보다 먼저 봅니다.')}
-  <dl class="n-dl"><div><dt>본점 주소</dt><dd>그 주소로 사업자등록이 되는지, 과밀억제권역 안인지에 따라 설립 세금과 창업감면이 달라집니다.</dd></div><div><dt>업종과 목적사업</dt><dd>등기부의 목적사업에 있어야 사업자등록에 업종을 넣을 수 있고, 업종에 따라 감면 대상인지가 갈립니다.</dd></div><div><dt>대표자와 지분</dt><dd>청년 창업감면은 대표자의 나이와 지분을 함께 봅니다. 지분 50%를 넘는 주주가 지는 책임도 확인합니다.</dd></div><div><dt>인허가</dt><dd>허가증이 있어야 사업자등록이 되는 업종인지, 정해진 자본금 요건이 있는지 확인합니다.</dd></div></dl>
-  <div class="qa"><p><b>창업감면도 함께 검토합니다</b></p><p>창업중소기업에 해당하면 법인세를 5년 동안 감면받을 수 있습니다. 받을 수 있는지는 설립할 때 정한 업종과 주소, 대표자로 정해집니다. <a href="%M%tools/startup-tax-credit.html?from=next/start" data-svc="calc-startup" data-loc="next-start">창업감면 자가진단 해 보기</a></p></div></div></section>
+  <dl class="n-dl"><div><dt>본점 주소</dt><dd>그 주소로 사업자등록이 되는지, 과밀억제권역 안인지에 따라 설립 세금과 창업감면이 달라집니다.</dd></div><div><dt>업종과 목적사업</dt><dd>등기부의 목적사업에 있어야 사업자등록에 업종을 넣을 수 있고, 업종에 따라 감면 대상인지가 갈립니다.</dd></div><div><dt>대표자와 지분</dt><dd>청년 창업감면은 대표자의 나이와 지분을 함께 봅니다. 가족 지분까지 더해 50%를 넘는 주주가 질 수 있는 책임도 확인합니다.</dd></div><div><dt>인허가</dt><dd>허가증이 있어야 사업자등록이 되는 업종인지, 정해진 자본금 요건이 있는지 확인합니다.</dd></div></dl>
+  <div class="qa"><p><b>창업감면도 함께 검토합니다</b></p><p>창업중소기업에 해당하면 법인세를 5년 동안 감면받을 수 있습니다. 받을 수 있는지와 감면율은 설립할 때 정한 업종과 주소, 대표자에 따라 달라집니다. 하시던 개인사업을 법인으로 바꾸거나 다른 사업을 이어받는 경우는 창업으로 보지 않을 수 있습니다. <a href="%M%tools/startup-tax-credit.html?from=next/start" data-svc="calc-startup" data-loc="next-start">창업감면 자가진단 해 보기</a></p></div></div></section>
 <section class="sec" id="decide"><div class="wrap n-mid">${hd('설립 전에 정할 것','자본금, 지분, 임원은<br><em>이렇게 정하세요.</em>')}
-  <div class="faq"><details open><summary>자본금은 얼마로 할까요?</summary><p>법으로 정한 최저 금액은 없습니다. 보통 2천만~3천만 원으로 설립하고, 1천만 원 미만이면 은행에 따라 법인계좌를 만들기 어려울 수 있습니다. 나중에 늘리면 수수료와 세금이 다시 들어 처음에 필요한 만큼 정하시는 것이 좋습니다.</p></details>
-  <details><summary>지분은 어떻게 나눌까요?</summary><p>한 명이 모두 가져도 됩니다. 회사에 이익이 쌓인 뒤 지분을 넘기면 증여세나 양도소득세가 붙을 수 있어, 나중에 나눌 계획이 있으시면 설립할 때 함께 정하세요. 지분이 50%를 넘는 주주는 회사가 내지 못한 세금을 대신 낼 책임이 생길 수 있습니다.</p></details>
+  <div class="faq"><details open><summary>자본금은 얼마로 할까요?</summary><p>법으로 정한 최저 금액은 없지만, 건설업이나 여행업처럼 인허가에 자본금 기준이 있는 업종은 그 금액을 맞춰야 합니다. 보통 2천만~3천만 원으로 설립하고, 1천만 원 미만이면 은행에 따라 법인계좌를 만들기 어려울 수 있습니다. 나중에 늘리면 수수료와 세금이 다시 들어 처음에 필요한 만큼 정하시는 것이 좋습니다.</p></details>
+  <details><summary>지분은 어떻게 나눌까요?</summary><p>한 명이 모두 가져도 됩니다. 회사에 이익이 쌓인 뒤 지분을 넘기면 증여세나 양도소득세가 붙을 수 있어, 나중에 나눌 계획이 있으시면 설립할 때 함께 정하세요. 가족 등 특수관계인의 지분까지 더해 50%를 넘으면, 회사가 내지 못한 세금을 대신 낼 책임이 주주에게 생길 수 있습니다.</p></details>
   <details><summary>임원은 몇 명이 필요한가요?</summary><p>자본금 10억 원 미만이면 대표이사 한 명으로 설립할 수 있고 감사는 두지 않아도 됩니다. 다만 임원이 모두 주주이면 공증인이 조사하는 절차가 더해져 비용이 늘어납니다. 지분이 없는 이사를 한 명 두면 피할 수 있습니다.</p></details>
-  <details><summary>등기 임원이 되면 달라지는 것이 있나요?</summary><p>등기된 임원은 고용 관련 지원금과 세액공제 대상에서 빠집니다. 꼭 필요한 분만 올리시는 것이 좋습니다. 이름과 생년월일은 등기부등본으로 누구나 볼 수 있습니다.</p></details></div></div></section>
+  <details><summary>등기 임원이 되면 달라지는 것이 있나요?</summary><p>등기된 임원은 대체로 고용 관련 지원금과 세액공제 대상에서 빠집니다. 꼭 필요한 분만 올리시는 것이 좋습니다. 이름과 생년월일은 등기부등본으로 누구나 볼 수 있습니다.</p></details></div></div></section>
 <section class="sec soft" id="ready-sec"><div class="wrap n-mid">${hd('준비사항 확인','어디까지 정하셨나요?','정하신 것만 눌러 보세요. 내용은 적지 않으셔도 되고, 고르신 것은 이 화면에만 보입니다.')}
   <form id="ready"><fieldset class="n-chk"><legend>정하신 항목</legend>${['상호','본점 주소','목적사업','자본금','주주와 임원','희망 날짜'].map(t=>`<label><input type="checkbox" value="${t}"><span>${t}</span></label>`).join('')}</fieldset></form>
   <p class="n-says" id="ready-out" role="status">정하지 않은 항목이 있어도 상담을 신청하실 수 있습니다.</p>
-  <div class="btns">${ext('설립 비용 상담 신청',consult('setup','start'),'btn btn-primary',' data-loc="ready"')}${ext('설립 신청서 작성',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-ready"')}</div></div></section>
+  <div class="btns">${ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary',' data-loc="ready"')}${ext('설립 신청서 작성하기',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-ready"')}</div></div></section>
 <section class="sec" id="steps"><div class="wrap">${hd('진행 절차','상담부터 사업자등록증까지<br><em>일곱 단계입니다.</em>',DAYS)}${lane('setup')}
   <div class="n-gap2">${app('setup')}<p class="shot-note">${SOON}</p></div>
   <p class="toolall"><a href="%R%progress/">진행 예시 자세히 보기</a></p></div></section>
 ${prof('만들고 나서가 아니라<br>만들기 전에 함께 정합니다.',['법인은 세우는 날 정한 것들이 오래 갑니다. 주소와 지분, 대표자를 어떻게 정하느냐에 따라 받을 수 있는 감면과 앞으로 낼 세금이 달라집니다.','서둘러 등기부터 하시기 전에, 지금 생각하시는 사업 이야기를 먼저 들려 주세요.'])}
-${hbRow('설립한 다음 달부터<br><em>신고와 관리가 시작됩니다.</em>','법인은 첫 급여를 준 다음 달부터 신고할 일이 생깁니다. 낼 세금과 회사 숫자를 한 화면에서 확인하실 수 있습니다.',[['paid','세금납부'],['home','홈']],[['예상 세금','다음에 낼 세금과 날짜를 계산 근거와 함께 봅니다.'],['급여 관리','직원 명부와 이달 급여, 급여대장을 확인합니다.'],['서류와 자료 요청','신고서와 접수증을 내려받고, 요청받은 자료를 올립니다.'],['월별 손익','그달에 실제로 남은 이익을 봅니다.',1]],'start').replace('</div></section>',`<div class="n-first"><h3>법인으로 시작하는 첫 달, 준비하신 것에 표시해 보세요</h3><fieldset class="n-chk one"><legend>첫 달 준비</legend>${FIRST.map(([t,g])=>`<div><label><input type="checkbox"><span>${t}</span></label><p>${g}</p></div>`).join('')}</fieldset></div></div></section>`)}
+${hbRow('설립한 다음 달부터<br><em>신고와 관리가 시작됩니다.</em>','법인은 첫 급여를 준 다음 달부터 신고할 일이 생깁니다. 낼 세금과 회사 숫자를 한 화면에서 확인하실 수 있습니다.',[['paid','세금납부'],['home','홈']],[['세금 납부','낼 세금과 납부 날짜, 이미 낸 세금을 한곳에서 봅니다.'],['할 일','담당자가 물어본 거래와 준비할 내용이 첫 화면에 나옵니다.'],['급여 관리','직원 명부와 이달 급여, 급여대장을 확인합니다.'],['서류와 자료 요청','신고서와 접수증을 내려받고, 요청받은 자료를 올립니다.']],'start').replace('</div></section>',`<div class="n-first"><h3>법인으로 시작하는 첫 달, 준비하신 것에 표시해 보세요</h3><fieldset class="n-chk one"><legend>첫 달 준비</legend>${FIRST.map(([t,g])=>`<div><label><input type="checkbox"><span>${t}</span></label><p>${g}</p></div>`).join('')}</fieldset></div></div></section>`)}
 ${faqSec('start')}
-${cta('비용부터 확인하고<br><em>시작하세요.</em>','기본 사항을 정하셨다면 신청서를 바로 작성하셔도 됩니다. 신청서에는 주주와 임원의 정보를 적는 칸이 있습니다.',ext('설립 비용 상담 신청',consult('setup','start'),'btn btn-primary',' data-loc="end"')+ext('설립 신청서 작성',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-end"'))}`},
+${cta('비용부터 확인하고<br><em>시작하세요.</em>',`${W.card[0]}${PO.on?`, ${W.card[1]}`:''}. ${W.card[2]}<br>기본 사항을 정하셨다면 신청서를 바로 작성하셔도 됩니다. 신청서에는 주주와 임원의 정보를 적는 칸이 있습니다.`,ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary',' data-loc="end"')+ext('설립 신청서 작성하기',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-end"'))}`},
 
 {dir:'conversion/',nav:'conversion/',pg:'next-conversion',title:'개인사업자 법인전환 세금 비교와 상담 | 여의도 한택스 NEXT',desc:'개인사업자로 남을 때와 법인으로 바꿀 때의 소득세와 법인세, 건강보험료, 대표자가 받는 돈을 바로 비교하고 전환 방법과 확인할 내용을 안내합니다.',crumb:'법인전환',
  faq:'conversion',svc:['개인사업자 법인전환 검토','개인사업자 유지와 법인전환의 세금 비교, 전환 방법 검토, 사업양수도와 사업자등록. 법인등기는 협력 법무법인이 진행'],bar:['법인전환 상담 신청',consult('conversion','conversion')],body:`<section class="hero n-split" id="calc"><div class="wrap"><div><span class="eyebrow">개인사업자 법인전환</span><h1>법인으로 바꾸면<br><em>정말 유리할까요?</em></h1><p class="lead">소득세와 법인세, 대표자 급여, 건강보험료, 회사에 남는 자금까지 함께 비교합니다.</p>
@@ -350,7 +392,7 @@ ${cta('비용부터 확인하고<br><em>시작하세요.</em>','기본 사항을
 <section class="sec soft" id="steps"><div class="wrap">${hd('진행 절차와 비용','비교부터 완료까지<br><em>여섯 단계입니다.</em>',HOLD)}${lane('conversion')}
   <p class="toolall"><a href="%R%progress/conversion/">가상 사업자로 보는 진행 예시</a></p>
   <details class="n-fold n-cost" data-wide><summary>비용은 이렇게 정해집니다</summary><dl class="n-dl"><div><dt>세무 검토 및 컨설팅</dt><dd>사업 규모, 살펴볼 자산과 감면, 맡기시는 범위</dd></div><div><dt>법인설립 등기</dt><dd>자본금과 주주·임원 수에 따른 협력 법무법인 보수</dd></div><div><dt>등록 관련 공과금</dt><dd>본점 지역과 자본금에 따라 정해지는 세금과 수수료</dd></div><div><dt>감정평가</dt><dd>부동산이나 영업권 평가가 필요한 경우에만, 감정평가법인 견적으로</dd></div><div><dt>자산 이전</dt><dd>부동산이나 차량 명의를 옮길 때 내는 세금, 자산의 종류와 금액</dd></div><div><dt>전환 이후 기장관리</dt><dd>매출 규모, 거래 건수, 직원 수, 맡기실 범위. 전환 비용과 별도입니다</dd></div></dl></details>
-  <p class="n-note">금액은 자료를 확인한 뒤 항목별로 나누어 견적으로 안내해 드립니다. 한택스의 법인전환은 전환한 뒤 세무기장까지 함께 맡기시는 분께 해 드립니다.</p></div></section>
+  <p class="n-note">금액은 자료를 확인한 뒤 항목별로 나누어 견적으로 안내해 드립니다. 한택스의 법인전환은 전환한 뒤 세무기장까지 함께 맡기시는 분께 해 드립니다.${PO.on?' 신규 법인설립의 기장료 할인 혜택은 법인전환에 적용되지 않습니다.':''}</p></div></section>
 ${prof('법인전환을 권하기 전에,<br>개인사업자로 남는 경우부터 비교합니다.',['법인전환은 사업이 성장하면서 한 번쯤 고민하게 되는 중요한 결정입니다.','현재의 세금 부담과 앞으로의 사업 계획, 대표님이 실제로 사용하실 자금까지 함께 살펴보고 전환 여부와 시기를 제안합니다.','법인으로 바꾸는 것이 유리하지 않다면 개인사업자를 유지하는 방향도 함께 안내해 드립니다.'])}
 ${hbRow('법인으로 전환한 이후에는<br><em>회사의 돈을 더 체계적으로</em><br>관리해야 합니다.','회사 통장의 돈은 대표님 개인 돈이 아닙니다. 낼 세금과 남은 이익, 쓸 수 있는 돈을 나누어 보셔야 합니다.',[['biz','대시보드'],['cash','자금현황']],[['매출과 지출, 이익','작년 같은 달과 비교하며 사업이 나아지고 있는지 봅니다.'],['예상 세금','부가세와 법인세로 준비할 금액을 계산 근거와 함께 봅니다.'],['쓸 수 있는 돈','지금 가진 돈으로 매달 나가는 비용을 몇 달 낼 수 있는지 봅니다.',1],['미수금','거래처별로 받지 못한 금액과 오래된 외상을 봅니다.',1]],'conversion')}
 ${faqSec('conversion')}
@@ -378,7 +420,7 @@ ${a.body}
 
 {dir:'contact/',nav:'contact/',pg:'next',title:'법인설립·법인전환 상담 신청 | 여의도 한택스 NEXT',desc:'법인설립과 법인전환 가운데 필요한 상담을 고르시면 주제가 선택된 상담 신청서로 이어집니다.',crumb:'상담 신청',
  bar:['전화 상담','tel:'+TEL],body:`${head('상담 신청','어떤 상담이 필요하세요?','고르시면 주제가 선택된 한택스 상담 신청서가 열립니다. 신청서를 보내셔야 접수됩니다.')}
-<section class="sec n-top"><div class="wrap n-mid">${pick(consult('setup','contact'),consult('conversion','contact'),['처음 법인을 만들고 싶어요.','설립 비용과 절차를 함께 정리합니다. 설립 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],['법인으로 바꿀지 고민이에요.','개인으로 남을 때와 비교부터 해 드립니다. 전환 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],'설립 상담 신청','전환 상담 신청')}
+<section class="sec n-top"><div class="wrap n-mid">${pick(consult('setup','contact'),consult('conversion','contact'),['처음 법인을 만들고 싶어요.','설립 비용과 절차를 함께 정리합니다. 설립 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],['법인으로 바꿀지 고민이에요.','개인으로 남을 때와 비교부터 해 드립니다. 전환 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],'설립 상담 신청','전환 상담 신청',CARD)}
   <p class="toolall"><a href="${consult('setup,conversion','contact')}" data-loc="contact">어느 쪽인지 잘 모르겠어요</a></p>
   <p class="n-note">급하시면 전화 <a href="tel:${TEL}" data-loc="contact">${TEL}</a> 또는 <a href="${KAKAO}" target="_blank" rel="noopener" data-loc="contact">카카오톡</a>으로 연락 주세요. 주민등록번호나 통장 사본은 상담 신청서에 적지 마세요.</p>
 </div></section>`},
@@ -433,11 +475,12 @@ ${p.body}
 
 ${FOOT}
 <div class="n-mbar"><a class="btn btn-primary" href="${bh}" data-loc="bar">${bt}</a></div>
-${p.body.includes('id="calc-box"')?`<script src="%M%assets/incorporation-core.js?v=${CORE}"></script>\n`:''}<script src="%R%next.js?v=${VER}"></script>
+${p.body.includes('id="calc-box"')?`<script src="%M%assets/incorporation-core.js?v=${CORE}"></script>\n`:''}${p.body.includes('id="setup-box"')?`<script src="%M%assets/setup-core.js?v=${SB.VER}"></script>\n`:''}<script src="%R%next.js?v=${VER}"></script>
 </body>
 </html>
 `.replace(/href="%R%"/g,`href="${R||'./'}"`).replace(/%R%/g,R).replace(/%M%/g,M);}
 
+if(!process.env.NEXT_OUT) SB.stamp();
 for(const p of P){const f=path.join(OUT,p.dir,'index.html'),s=page(p);fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')!==s) fs.writeFileSync(f,s);}
 const sm=path.join(OUT,'sitemap.xml'),day=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 if(OPEN) fs.writeFileSync(sm,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${P.filter(p=>!p.draft).map(p=>`  <url><loc>${BASE+p.dir}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);

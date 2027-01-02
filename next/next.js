@@ -86,6 +86,26 @@ else (function(){
     if(f('undo')) f('undo-b').addEventListener('click',function(){write(before);store();f('undo').hidden=true;f('income').focus({preventScroll:true});});
   }
 
+  // 법인설립 간편 계산기. 가격 정책과 계산식은 assets/setup-core.js
+  if(id('setup-box')&&window.HXSetup){
+    var H=window.HXSetup,s1=function(n){return id('s-'+n);},w=function(n){return (n<0?'-':'')+Math.abs(n).toLocaleString('ko-KR')+'원';},set=function(k,v){if(s1(k)) s1(k).textContent=v;},cap=function(){return Number(s1('cap').value.replace(/[^0-9]/g,''))||0;},told2=false;
+    var draw=function(){
+      var c=cap(),m=s1('area').value==='1'; s1('ex-row').hidden=!m;
+      s1('err').textContent=c?'':'자본금을 넣어 주세요.'; s1('out').hidden=!c; set('cap-kr',!c?'':c<1e4?w(c):(c>=1e8?Math.floor(c/1e8).toLocaleString('ko-KR')+'억 ':'')+(Math.floor(c%1e8/1e4)?Math.floor(c%1e8/1e4).toLocaleString('ko-KR')+'만 ':'')+'원'); if(!c) return;
+      var r=H.pub(c,m,s1('ex').checked),b=H.bill(r.pub);
+      set('reg',w(r.reg)); set('edu',w(r.edu)); set('fees',w(r.fees)); set('fee',w(b.fee)); set('first',w(b.first)); set('off',w(-b.off)); set('net',w(b.net)); s1('note').hidden=c<1e9;
+    },touch=function(){draw();keep('next-setup',{cap:cap(),metro:s1('area').value==='1',ex:s1('ex').checked});if(!told2){told2=true;if(window.gtag)gtag('event','calc_run',{loc:'next-start'});}};
+    s1('cap').addEventListener('input',function(){var v=cap();s1('cap').value=v?v.toLocaleString('ko-KR'):'';touch();});
+    s1('area').addEventListener('change',function(){s1('judge').hidden=true;touch();}); s1('ex').addEventListener('change',touch);
+    s1('find').addEventListener('click',function(){
+      var p=s1('pop'),on=function(v){p.hidden=!v;s1('find').setAttribute('aria-expanded',v);}; if(!p.hidden) return on(false);
+      H.loadPostcode().then(function(){on(true);p.textContent='';new daum.Postcode({width:'100%',height:'100%',oncomplete:function(d){
+        var j=H.judgeArea(d),t=s1('judge'); on(false); s1('area').value=j.area==='metro'?'1':'0'; t.hidden=false; t.textContent=(d.sigungu?d.sido+' '+d.sigungu+' '+(d.bname||''):d.address)+': '+j.why+(j.check?' 정확한 위치는 확인이 필요합니다.':'')+(j.hint?' '+j.hint:''); touch();
+      }}).embed(p);}).catch(function(){var t=s1('judge');t.hidden=false;t.textContent='주소 검색을 불러오지 못했습니다. 위에서 지역을 직접 골라 주세요.';});
+    });
+    var o=got('next-setup'); if(o&&o.cap>0){s1('cap').value=o.cap.toLocaleString('ko-KR');s1('area').value=o.metro?'1':'0';s1('ex').checked=!!o.ex;} draw();
+  }
+
   // 전환 전 체크리스트: 고른 항목을 모아 보여 주고 이 탭에 적어 둡니다. 이 페이지의 상담 단추로 가면 신청서에 보이고, 거기서 동의해야 실제로 전달됩니다
   var ck=id('check-form');
   if(ck){var out=id('check-out'),go=id('check-go'),low=document.querySelector('.n-mbar .btn'),lowT=low.textContent,told=false,sum=function(){
