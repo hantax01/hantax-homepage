@@ -12,6 +12,9 @@
 - **상담 신청서 항목**(`consult/`)은 서비스 구성과 맞춤. 서비스 페이지의 전화 상담 링크는 `consult/?service=키`(bookkeeping, setup, conversion, one, view, link, review, audit, explanation, transfer, inheritance, gift)로 걸면 항목이 미리 골라짐. 항목 이름을 모두 합쳐 200자를 넘기면 저장할 때 잘리니 주의
 - **전문 세무서비스 3개**(`tax-review/`, `tax-audit/`, `property-tax/`): html을 직접 고치지 말고 `assets/pro-build.js`의 문구를 고친 뒤 `node assets/pro-build.js`. 공개 여부는 `assets/menu-build.js`의 `PRO` 하나로 정함. `false`면 검색 제외이고 공개 중인 메뉴·메인·계산기에 안 나오며 `home-preview/`에 공개했을 때의 첫 화면이 만들어짐. `true`로 바꾸고 `node assets/menu-build.js`를 실행하면 메뉴(3칸), 바닥글, 메인, 세무기장, 계산기, 사이트맵, llms.txt에 한꺼번에 연결되고 `home-preview/`는 지워짐
 - 계산기 결과 아래 서비스 안내(`<!--svc-->`)와 `<!--pro:home-->`, `<!--pro:book-->` 안쪽은 `menu-build.js`가 채우므로 직접 고치지 말 것. 어느 계산기에 무엇을 붙일지는 같은 파일의 `CALC`, 칼럼 맨 아래 서비스 카드는 `COL`(새 칼럼을 쓰면 여기에도 한 줄 추가)
+- **계산기 5개·상담 신청·설립 신청서의 화면 동작**은 `assets/page/*.js`에 있고 공식 페이지와 한택스 NEXT가 같은 파일을 쓴다. 이 파일이나 `tools/`(company-setup, incorporation, startup-tax-credit, business-transfer, goodwill)·`consult/`·`company-setup/apply.html`을 고치면 **`node next/build.js` 실행 후 `next/`도 함께 커밋**(NEXT에는 내용이 복사되어 들어감)
+- **한택스 NEXT**(`next/`, 공개 전 미리보기): html을 직접 고치지 말고 `next/build.js`를 고친다. 메뉴 `MENU`, 바닥글 `FOOT`, 공식 홈페이지로 나가도 되는 링크 `OUT_OK`. 기본 주소와 공개 스위치는 같은 파일 맨 위
+- **법인설립 수수료·기장료 할인·부가세 표시**: `assets/setup-core.js`의 `POLICY` 한 곳. 고친 뒤 `node assets/menu-build.js`
 - 메뉴용 모양 규칙은 `style.css`에서 꼭 `.has-sub` 안으로 한정할 것. `sub` 같은 짧은 이름은 본문과 계산기에서도 쓰여, 2027-01-02에 본문 설명 글이 통째로 숨은 적이 있음
 - `column/` — 세무 칼럼 (index.html 목록 + _template.html 글 템플릿)
 - `faq/` — 자주 묻는 질문 (아코디언 + FAQPage JSON-LD)

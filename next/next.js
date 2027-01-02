@@ -1,4 +1,4 @@
-/* 한택스 NEXT 공용: 메뉴, 간편 계산기, 체크리스트 요약, 예시 전환, 휴대폰 아래 버튼.
+/* 한택스 NEXT 공용: 메뉴, 간편 계산기, 체크리스트 요약, 예시 전환, 휴대폰 아래 버튼, 계산기에 넣은 값 기억, 돌아갈 곳.
    넣은 금액과 고른 항목은 이 브라우저 탭(sessionStorage)에만 두고, 주소나 방문 통계에는 넣지 않습니다 */
 
 // 이익이 어디로 가는지: 세금 / 보험료 / 대표자가 받는 돈 / 회사에 남는 돈
@@ -76,6 +76,7 @@ else (function(){
     f('see').addEventListener('click',function(){(f('out').hidden?f('err'):f('out')).scrollIntoView({block:'start',behavior:'smooth'});});
     var s=got('next-calc');
     if(s&&s.income>0) write(s); else {f('income-s').value=num(f('income').value); limit(); run();}
+    addEventListener('pageshow',function(e){var v=e.persisted&&got('next-calc');if(v&&v.income>0)write(v);});   // 상세 계산기에서 바꾸고 뒤로 오신 경우
     // 가상 사례의 조건 넣기. 원래 값은 적어 두었다가 되돌릴 수 있게 합니다
     $('[data-case]').forEach(function(a){a.addEventListener('click',function(){
       var v=a.getAttribute('data-case').split(',');
@@ -92,18 +93,22 @@ else (function(){
     var draw=function(){
       var c=cap(),m=s1('area').value==='1'; s1('ex-row').hidden=!m;
       s1('err').textContent=c?'':'자본금을 넣어 주세요.'; s1('out').hidden=!c; set('cap-kr',!c?'':c<1e4?w(c):(c>=1e8?Math.floor(c/1e8).toLocaleString('ko-KR')+'억 ':'')+(Math.floor(c%1e8/1e4)?Math.floor(c%1e8/1e4).toLocaleString('ko-KR')+'만 ':'')+'원'); if(!c) return;
-      var r=H.pub(c,m,s1('ex').checked),b=H.bill(r.pub);
-      set('reg',w(r.reg)); set('edu',w(r.edu)); set('fees',w(r.fees)); set('fee',w(b.fee)); set('first',w(b.first)); set('off',w(-b.off)); set('net',w(b.net)); s1('note').hidden=c<1e9;
+      var sep=H.apart(c),r=H.pub(c,m,s1('ex').checked),b=H.bill(r.pub,sep),go=s1('go');   // sep: 별도 견적 대상이면 수수료와 합계를 보여 주지 않습니다
+      set('reg',w(r.reg)); set('edu',w(r.edu)); set('fees',w(r.fees)); set('pub',w(b.pub));
+      set('fee',sep?'별도 견적':w(b.fee)); set('off',sep?'상담 후 안내':w(-b.off)); if(!sep){set('first',w(b.first)); set('net',w(b.net));}
+      $('[data-ap]',s1('out')).forEach(function(x){x.hidden=!sep;}); $('[data-nm]',s1('out')).forEach(function(x){x.hidden=sep;}); s1('note').hidden=!sep;
+      go.textContent=sep?'별도 견적 상담 신청하기':'법인설립 상담 신청하기';
     },touch=function(){draw();keep('next-setup',{cap:cap(),metro:s1('area').value==='1',ex:s1('ex').checked});if(!told2){told2=true;if(window.gtag)gtag('event','calc_run',{loc:'next-start'});}};
     s1('cap').addEventListener('input',function(){var v=cap();s1('cap').value=v?v.toLocaleString('ko-KR'):'';touch();});
-    s1('area').addEventListener('change',function(){s1('judge').hidden=true;touch();}); s1('ex').addEventListener('change',touch);
+    s1('area').addEventListener('change',function(){s1('judge').hidden=true;s1('ex').checked=false;touch();}); s1('ex').addEventListener('change',touch);
     s1('find').addEventListener('click',function(){
       var p=s1('pop'),on=function(v){p.hidden=!v;s1('find').setAttribute('aria-expanded',v);}; if(!p.hidden) return on(false);
       H.loadPostcode().then(function(){on(true);p.textContent='';new daum.Postcode({width:'100%',height:'100%',oncomplete:function(d){
-        var j=H.judgeArea(d),t=s1('judge'); on(false); s1('area').value=j.area==='metro'?'1':'0'; t.hidden=false; t.textContent=(d.sigungu?d.sido+' '+d.sigungu+' '+(d.bname||''):d.address)+': '+j.why+(j.check?' 정확한 위치는 확인이 필요합니다.':'')+(j.hint?' '+j.hint:''); touch();
+        var j=H.judgeArea(d),t=s1('judge'); on(false); s1('area').value=j.area==='metro'?'1':'0'; s1('ex').checked=false; t.hidden=false; t.textContent=(d.sigungu?d.sido+' '+d.sigungu+' '+(d.bname||''):d.address)+': '+j.why+(j.check?' 정확한 위치는 확인이 필요합니다.':'')+(j.hint?' '+j.hint:''); touch();
       }}).embed(p);}).catch(function(){var t=s1('judge');t.hidden=false;t.textContent='주소 검색을 불러오지 못했습니다. 위에서 지역을 직접 골라 주세요.';});
     });
-    var o=got('next-setup'); if(o&&o.cap>0){s1('cap').value=o.cap.toLocaleString('ko-KR');s1('area').value=o.metro?'1':'0';s1('ex').checked=!!o.ex;} draw();
+    var back1=function(){var o=got('next-setup'); if(o&&o.cap>0){s1('cap').value=o.cap.toLocaleString('ko-KR');s1('area').value=o.metro?'1':'0';s1('ex').checked=!!(o.metro&&o.ex);} draw();};
+    back1(); addEventListener('pageshow',function(e){if(e.persisted)back1();});
   }
 
   // 전환 전 체크리스트: 고른 항목을 모아 보여 주고 이 탭에 적어 둡니다. 이 페이지의 상담 단추로 가면 신청서에 보이고, 거기서 동의해야 실제로 전달됩니다
@@ -122,6 +127,47 @@ else (function(){
   });
   back(); addEventListener('pageshow',function(e){if(e.persisted)back();});}
 
+  // 계산기(공식 계산기와 같은 화면 동작, assets/page/): 넣은 값을 이 탭에 적어 두어 새로고침하거나 다른 페이지에 다녀와도 이어집니다
+  var tool=document.body.getAttribute('data-tool');
+  if(tool){
+    var wn=function(x){return x?(+x).toLocaleString('ko-KR'):'';},V=function(i,x){if(x===undefined)return id(i).value;id(i).value=x;},key='next-tool-'+tool,n0=function(x){return Number(String(x).replace(/[^0-9]/g,''))||0;};
+    var KEEP={
+      setup:{load:function(){var v=got('next-setup');if(!v||!(v.cap>0))return;V('i-cap',wn(v.cap));if(v.addr){V('i-addr',v.addr);id('addr-judge').textContent=v.why||'';id('addr-judge').hidden=!v.why;}else id('area-row').hidden=false;V('i-area',v.metro?'metro':'other');syncArea();id('i-exempt').checked=!!(v.metro&&v.ex);id('i-notary-need').checked=!!v.open;render();},
+        save:function(){var c=n0(V('i-cap'));if(c&&areaKnown())keep('next-setup',{cap:c,metro:V('i-area')==='metro',ex:id('i-exempt').checked,open:id('i-notary-need').checked,addr:id('addr-judge').hidden?'':V('i-addr'),why:id('addr-judge').textContent});}},
+      conversion:{load:function(){var v=got('next-calc');if(!v||!(v.income>0))return;V('i-income',wn(v.income));V('i-salary',wn(v.salary));V('i-reduce',String(+v.red||0));V('i-redc',v.mode||'unknown');V('i-redo',String(+v.rate||0));showRed();
+          if(v.card>0){id('i-hascard').checked=true;id('w-card').hidden=id('w-over').hidden=false;V('i-card',wn(v.card));V('i-over',v.over?'1':'0');}
+          if(v.salary>0&&v.salary<=v.income){var y=scrollY;id('calc').click();scrollTo({top:y,behavior:'instant'});}},
+        save:function(){var c=n0(V('i-income')),h=id('i-hascard').checked;if(c)keep('next-calc',{income:c,salary:n0(V('i-salary')),red:+V('i-reduce'),mode:V('i-redc'),rate:+V('i-redo'),card:h?n0(V('i-card')):0,over:h&&V('i-over')==='1'});}},
+      goodwill:{load:function(){var v=got(key);if(!v)return;$('.sim-in [id^=i-]').forEach(function(e){if(v[e.id]!==undefined){e.value=v[e.id];if(e.tagName==='SELECT')e.dispatchEvent(new Event('change'));}});if(v.on){var y=scrollY;id('calc').click();scrollTo({top:y,behavior:'instant'});}},
+        save:function(){if(!n0(V('i-ni1')))return;var v={on:id('res').style.display==='block'};$('.sim-in [id^=i-]').forEach(function(e){v[e.id]=e.value;});keep(key,v);}}
+    };
+    // 질문에 답하는 자가진단 두 개는 답과 순서를 그대로 둡니다 (answers, idx, show 는 assets/page/ 의 것)
+    KEEP.startup=KEEP['business-transfer']={load:function(){var v=got(key);if(v&&v.i>0){answers=v.a;idx=v.i;show();}},save:function(){if(idx)keep(key,{a:answers,i:idx});else try{sessionStorage.removeItem(key);}catch(e){}}};
+    try{KEEP[tool].load();}catch(e){if(window.console)console.error(e);}
+    addEventListener('pagehide',KEEP[tool].save); $('main .sim').forEach(function(m){['input','change','click'].forEach(function(t){m.addEventListener(t,function(){setTimeout(KEEP[tool].save,0);});});});
+    // 자본금 10억 원 이상 같은 별도 견적 대상은 상담 단추 글도 바꿉니다
+    if(tool==='setup'){var sep1=function(){id('n-ask').textContent=HXSetup.apart(n0(V('i-cap')),id('i-notary-need').checked)?'별도 견적 상담 신청하기':'법인설립 상담 신청하기';};document.querySelector('.sim-in').addEventListener('input',sep1);document.querySelector('.sim-in').addEventListener('change',sep1);sep1();}
+  }
+
+  // 상담 신청서와 설립 신청서: 보시던 곳으로 돌아가기. 주소의 from 은 아래 정해 둔 곳을 고르는 데만 씁니다
+  var nb=id('n-back'),FROM={start:['start/','법인설립 안내'],conversion:['conversion/','법인전환 안내'],guide:['guide/','법인 가이드'],progress:['progress/','진행현황 예시'],'progress/conversion':['progress/conversion/','진행현황 예시'],tools:['tools/','계산기 모음'],
+    'tools/setup':['tools/setup/','법인설립 비용 계산기'],'tools/startup':['tools/startup/','창업감면 자가진단'],'tools/conversion':['tools/conversion/','법인전환 계산기'],'tools/business-transfer':['tools/business-transfer/','포괄양수도 자가진단'],'tools/goodwill':['tools/goodwill/','영업권 계산기']};
+  if(nb&&id('n-done')){
+    var w0=FROM[(/[?&]from=next\/([a-z\/-]+)/.exec(location.search)||[])[1]];
+    if(w0){var home=document.querySelector('.logo').href; nb.href=home+w0[0]; nb.querySelector('span').textContent=w0[1]+(/[단음]$/.test(w0[1])?'으로':'로')+' 돌아가기';
+      var d=document.createElement('a'); d.className='btn btn-ghost'; d.href=nb.href; d.textContent='보시던 페이지로 돌아가기'; id('n-done').parentNode.insertBefore(d,id('n-done').nextSibling);}
+  }
+  // 상담 신청서: 전환 전 체크리스트에서 고른 항목. 동의에 표시하신 경우에만 상세 내용 칸에 적혀 함께 접수됩니다
+  var area=id('cform')&&id('f-detail'),list=area&&got('next-check'),conv=area&&document.querySelector('input[data-key=conversion]');
+  if(list&&list.length&&conv.checked){
+    list=list.slice(0,11).map(function(x){return String(x).slice(0,30);});
+    var text='[전환 전에 확인할 항목] '+list.join(', '),box2=document.createElement('div'),t2=document.createElement('p'),lb=document.createElement('label'),ck2=document.createElement('input'),sp=document.createElement('span');
+    box2.id='next-check'; box2.className='n-ckbox'; t2.textContent='법인전환 페이지에서 고르신 항목: '+list.join(', ');
+    ck2.type='checkbox'; sp.textContent='이 내용을 상담 신청에 함께 보내는 데 동의합니다 (선택)'; lb.appendChild(ck2); lb.appendChild(sp); box2.appendChild(t2); box2.appendChild(lb);
+    ck2.addEventListener('change',function(){var rest=area.value.split(text).join('').trim();area.value=ck2.checked?text+(rest?'\n'+rest:''):rest;});
+    area.closest('.fld').parentNode.insertBefore(box2,area.closest('.fld'));
+  }
+
   // 어디까지 정하셨나요?
   var rf=id('ready'),ro=id('ready-out');
   if(rf){var say=function(){
@@ -131,13 +177,13 @@ else (function(){
       :'아직 정하지 않은 항목: '+left.join(', ')+'. 이대로 상담을 신청하셔도 됩니다.';
   };rf.addEventListener('change',say);say();}
 
-  // 휴대폰 아래 버튼: 본문의 주요 버튼이 화면에 있거나 입력하는 동안에는 숨깁니다
-  var bar=document.querySelector('.n-mbar'),mains=$('main .btn-primary,main .n-pick a,.foot'),seen=[],first=mains[0];
-  if(bar&&first&&window.IntersectionObserver){
-    var typing=false,show=function(){var on=!seen.length&&!typing&&first.getBoundingClientRect().bottom<80;bar.classList.toggle('on',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');};
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting&&i<0)seen.push(e.target);if(!e.isIntersecting&&i>=0)seen.splice(i,1);});show();},{rootMargin:'-70px 0px 0px'});
+  // 휴대폰 아래 버튼: 본문의 주요 버튼이 화면에 있거나 입력하는 동안에는 숨깁니다. 첫 화면에 본문 버튼이 없으면 처음부터 보입니다
+  var bar=document.querySelector('.n-mbar'),mains=$('main .btn-primary,main .n-pick a,.foot'),seen=[];
+  if(bar&&mains.length&&window.IntersectionObserver){
+    var typing=false,showBar=function(){var on=!seen.length&&!typing;bar.classList.toggle('on',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');};
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=seen.indexOf(e.target);if(e.isIntersecting&&i<0)seen.push(e.target);if(!e.isIntersecting&&i>=0)seen.splice(i,1);});showBar();},{rootMargin:'-70px 0px 0px'});
     mains.forEach(function(m){io.observe(m);});
-    addEventListener('focusin',function(e){typing=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&!/checkbox|range/.test(e.target.type);show();});
-    addEventListener('focusout',function(){typing=false;setTimeout(show,150);});
+    addEventListener('focusin',function(e){typing=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&!/checkbox|range/.test(e.target.type);showBar();});
+    addEventListener('focusout',function(){typing=false;setTimeout(showBar,150);});
   }
 })();

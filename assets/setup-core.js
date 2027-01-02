@@ -11,7 +11,7 @@ var HXSetup=(function(){
     months:4,              // 할인 개월 수
     cap:200000,            // 할인 한도
     start:'기장 시작 후',   // 할인을 시작하는 때
-    vat:'',                // 수수료와 할인금액의 부가세. '' 아직 정하지 않음 / 'excluded' 별도 / 'included' 포함
+    vat:'',                // 수수료와 할인금액의 부가세. '' 아직 정하지 않음 / 'excluded' 별도(계산기 합계에는 10%를 더해 보여 줍니다) / 'included' 포함
     needBook:true,         // 세무기장 계약 필수
     keep:0,                // 기장 의무 유지기간(개월). needBook 이나 keep 을 바꾸면 문장도 달라져야 해서, 만들 때 멈추고 알려 줍니다
     sample:150000          // 할인 그래프에 쓰는 가상의 월 기장료
@@ -19,12 +19,21 @@ var HXSetup=(function(){
   // m 번째 달 할인, m 달까지 받은 할인
   function offAt(m){ return POLICY.on&&m<=POLICY.months?Math.max(0,Math.min(POLICY.off,POLICY.cap-POLICY.off*(m-1))):0; }
   function offSum(m){ var s=0; for(var i=1;i<=Math.min(m,POLICY.months);i++) s+=offAt(i); return s; }
-  // 처음 내는 돈과 할인까지 받은 뒤의 돈 (pub: 세금과 공과금)
-  function bill(pub){ var off=offSum(POLICY.months); return {pub:pub,fee:POLICY.fee,first:pub+POLICY.fee,off:off,net:pub+POLICY.fee-off}; }
+  // 별도 견적 대상: 자본금 10억 원 이상이거나(정관 공증 필요) 주주를 모집해 세우는 경우
+  var BIG=1e9;
+  function apart(capital,open){ return capital>=BIG||!!open; }
+  // 처음 내는 돈과 할인까지 받은 뒤의 돈 (pub: 세금과 공과금). 별도 견적 대상이면 수수료와 할인, 합계를 내지 않습니다
+  function bill(pub,sep){
+    if(sep) return {pub:pub,apart:true};
+    var v=function(n){ return POLICY.vat==='excluded'?n+f10(n*VAT):n; },fee=v(POLICY.fee),off=v(offSum(POLICY.months));
+    return {pub:pub,fee:fee,first:pub+fee,off:off,net:pub+fee-off};
+  }
+  // 부가세 안내. 카드와 표에 붙이는 짧은 말(tag), 계산기 금액 옆(sum), 문장(text)
+  var VATS={'':['','','부가세 적용 기준은 견적에서 안내해 드립니다.'],excluded:['부가세 별도','부가세 포함','수수료'+(POLICY.on?'와 할인금액은':'는')+' 부가세를 뺀 금액이며 부가세는 별도입니다.'],included:['부가세 포함','부가세 포함','수수료'+(POLICY.on?'와 할인금액은':'는')+' 부가세를 포함한 금액입니다.']},vat=VATS[POLICY.vat]||VATS[''];
   // 20만 원처럼 읽는 금액
   function man(n){ return n%1e4?n.toLocaleString('ko-KR')+'원':(n/1e4).toLocaleString('ko-KR')+'만 원'; }
   // 신청서에 함께 남기는 조건 한 줄
-  function terms(){ return '정책 '+POLICY.id+', 설립 수수료 '+man(POLICY.fee)+' 선납'+(POLICY.on?', 기장료 할인 월 '+man(POLICY.off)+'씩 '+POLICY.months+'개월(최대 '+man(offSum(POLICY.months))+')':'')+', 기장 의무기간 없음'; }
+  function terms(){ return '정책 '+POLICY.id+', 설립 수수료 '+man(POLICY.fee)+' 선납'+(POLICY.on?', 기장료 할인 월 '+man(POLICY.off)+'씩 '+POLICY.months+'개월(최대 '+man(offSum(POLICY.months))+')':'')+(vat[0]?', '+vat[0]:'')+', 기장 의무기간 없음'; }
 
   // 등록면허세: 자본금의 0.4%(최저 112,500원), 과밀억제권역(산업단지·중과 제외 업종 빼고) 3배, 지방교육세 20% (지방세법 제28조)
   var REG_RATE=0.004, REG_MIN=112500, HEAVY=3, EDU=0.2, VAT=0.1;
@@ -90,7 +99,7 @@ var HXSetup=(function(){
     return pcReady;
   }
 
-  return {POLICY:POLICY,offAt:offAt,offSum:offSum,bill:bill,man:man,terms:terms,EDU:EDU,FEES:FEES,f10:f10,calcSetup:calcSetup,judgeArea:judgeArea,loadPostcode:loadPostcode,
+  return {POLICY:POLICY,offAt:offAt,offSum:offSum,bill:bill,apart:apart,vat:{tag:vat[0],sum:vat[1],text:vat[2]},man:man,terms:terms,EDU:EDU,FEES:FEES,f10:f10,calcSetup:calcSetup,judgeArea:judgeArea,loadPostcode:loadPostcode,
     // 고객 화면용: 세금과 공과금만
     pub:function(capital,metro,exempt){ return calcSetup({capital:capital,metro:metro,exempt:exempt,notary:0,stamp:0,fee:0,dc:0}); }};
 })();

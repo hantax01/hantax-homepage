@@ -187,7 +187,24 @@
   /* 법인설립 첫 화면: 제목, 설명, 혜택 카드, 버튼 순서 */
   .n-mix .wrap{display:flex;flex-direction:column;gap:0}.n-mix .wrap>div:first-child{display:contents}.n-mix .n-deal{order:1;margin-top:26px}.n-mix .btns{order:2}.n-mix .n-by{order:3}
 }
-/* 휴대폰 아래 버튼: 본문의 주요 버튼이 화면 밖으로 나갔을 때만 */
+/* 머리말: 로고는 원본 그대로, 오른쪽에 NEXT 표시만 */
+.n-next .logo{display:flex;align-items:center;gap:9px}.n-logo{padding:2px 9px 1px;border-radius:99px;background:var(--navy);font-size:11.5px;font-style:normal;font-weight:800;letter-spacing:.08em;line-height:1.7;color:#fff}
+.n-next .has-sub.on>button{color:var(--blue)}.n-next .nav-links .btn[aria-current]{color:#fff}.n-ex{margin-left:3px;padding:1px 7px;border-radius:99px;background:var(--blue-soft);font-size:11.5px;font-style:normal;font-weight:700;color:var(--blue)}
+/* 공식 홈페이지로 나가는 링크 */
+.n-out{margin-left:3px;font-size:.85em;line-height:0;vertical-align:baseline;position:relative;top:-.25em}.more .n-out{display:none}.more a[target=_blank] span::after{content:" · 새 창 ↗"}
+/* 계산기와 신청서 (공식 페이지의 모양 위에) */
+.n-back{margin:-18px 0 16px}.n-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;color:var(--blue)}
+.n-after{margin-top:32px;border:2px solid var(--blue-line);border-radius:14px;padding:22px 24px;text-align:center}.n-after p{margin-bottom:14px;font-size:16px;font-weight:800;color:var(--ink)}
+.n-after .btns,.n-next .ask .btns,.n-next .done .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.n-next .done .btns{flex-direction:column;max-width:360px;margin:0 auto}
+.n-terms{margin-bottom:30px;padding:18px 20px;border:1px solid var(--blue-line);border-radius:14px;background:var(--blue-soft);font-size:15px;line-height:1.75;color:var(--char)}.n-terms b{display:block;font-size:17px;color:var(--ink)}.n-terms p+p{margin-top:8px}
+.n-next .topics.n-one-col{grid-template-columns:1fr}.n-next .topics.n-one-col label{min-height:48px;font-size:15.5px}
+.n-ckbox{margin:0 0 20px;padding:16px 18px;border:1px solid var(--blue-line);border-radius:12px;background:var(--blue-soft)}.n-ckbox p{font-size:15px;line-height:1.7;color:var(--ink)}.n-next .n-ckbox label{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;cursor:pointer}.n-ckbox input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.n-w2{margin-top:10px}.n-eg{margin:-4px 0 16px}.n-eg b{color:var(--ink)}
+/* 기장서비스 목록: 휴대폰에서는 제목을 누르면 설명 */
+.n-li{flex:1}.n-li summary{list-style:none;font-size:17.5px;font-weight:800;color:var(--ink)}.n-li summary::-webkit-details-marker{display:none}
+@media(min-width:881px){.n-js .n-li summary{pointer-events:none}}
+/* 휴대폰 아래 버튼: 본문의 주요 버튼이 화면에 없을 때만 */
 .n-mbar{display:none}
 @media(max-width:880px){
   .n-mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:block;padding:10px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,255,255,.96);transform:translateY(100%);visibility:hidden;transition:transform .2s,visibility .2s}
@@ -202,6 +219,8 @@
   .n-js .n-cases article:not(.on){display:none}.n-js .n-cases article.on{border-top:0}
   .n-fold>summary{min-height:56px;padding:0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}.n-fold>summary::after{content:"+";font-size:22px;font-weight:500;color:var(--blue)}.n-fold[open]>summary::after{content:"\2212"}.n-fold .n-dl{border-top:0}.n-cost{margin-top:32px}.n-cost>summary{margin-bottom:0;font-size:17px}
   .n-see{display:flex;width:100%;margin-top:18px}
+  .n-li summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer}.n-li summary::after{content:"+";font-size:22px;font-weight:500;color:var(--blue)}.n-li[open] summary::after{content:"\2212"}.n-next .n-why li:has(.n-li){padding:10px 0;align-items:flex-start}.n-why li:has(.n-li) svg{margin-top:9px}
+  .n-give .n-fold>summary,.n-pf>summary{border-bottom:0}.n-give .n-fold[open]>summary{margin-bottom:8px}.n-pf{margin-bottom:16px;border-bottom:1px solid var(--line)}
   /* 표를 묶음으로 쌓기 */
   .n-lane,.n-lane tbody,.n-lane tr,.n-lane th,.n-lane td,.n-ways,.n-ways tbody,.n-ways tr,.n-ways th,.n-ways td{display:block}
   .n-lane thead,.n-ways thead{position:absolute;left:-9999px}
@@ -216,29 +235,33 @@
 }
 @media(max-width:780px){.n-hb{grid-template-columns:1fr;gap:34px}.n-hbp{position:static;width:240px;margin:0 auto}.n-duo{grid-template-columns:1fr}.n-ag{grid-template-columns:1fr;gap:12px}}
 @media(max-width:660px){
-  .n-next .sec{padding:60px 0}.n-next .cta{padding:72px 0}.n-next .foot{padding-top:48px}
+  .n-next .sec{padding:52px 0}.n-next .cta{padding:72px 0}.n-next .foot{padding-top:48px}
   /* 담당 세무사: 사진과 이름을 나란히, 약력은 핵심 한 줄만 (나머지는 자세히 보기) */
   .n-prof{gap:24px}.n-prof figure{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;max-width:none;text-align:left}.n-prof img{height:100%;object-fit:cover;border:0;border-right:1px solid var(--line)}
   .n-cv{margin:16px 0 20px;padding-top:12px}.n-cv li:nth-child(2){display:none}
-  /* 한택스북: 대표 화면 하나만 */
-  .n-duo .shot+.shot{display:none}.n-duo+.shot-note{margin-bottom:22px}
+  /* 한택스북: 옆으로 넘겨 보기 */
+  .n-duo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}.n-duo .shot{flex:0 0 88%;scroll-snap-align:start}.n-duo+.shot-note{margin-bottom:22px}
   .n-dl>div{padding:14px 0}.n-h3{margin-top:48px}.n-chk{gap:6px}#check-form .n-chk{grid-template-columns:1fr 1fr}#check-form label{padding:8px 12px;gap:9px;font-size:14.5px}
   .n-read{gap:18px}.n-read li{padding-top:14px}.n-fit li{padding:5px 0 5px 26px}.n-fit li::before{top:12px}
-  .n-hd{margin-bottom:30px}.n-gap2{margin-top:44px}.n-top{padding-top:40px}
+  .n-hd{margin-bottom:26px}.n-gap2{margin-top:30px}.n-back{margin-top:-8px}.n-after{padding:20px 16px}.n-next .ask .btn,.n-after .btn{width:100%}.n-top{padding-top:40px}
   .n-hero{padding:104px 0 64px}.n-hero h1{margin-top:8px;font-size:35px}.n-hero .lead{margin-top:12px;font-size:16px}
   .n-hero .eyebrow,.n-split .eyebrow{margin-bottom:4px;letter-spacing:.06em}
   .n-pick{grid-template-columns:1fr;gap:12px;margin-top:26px}
-  .n-pick a{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:18px 18px 16px}.n-pick i{grid-row:1/6}.n-pick .n-off{margin:4px 0 8px;padding:12px 14px;font-size:14px}.n-give>div{padding:24px 18px}.n-ct{font-size:15px}.n-off6 tbody th{width:66px}.n-off6 th:last-child,.n-off6 td:last-child{width:66px}.n-off6 div span{display:none}.n-mix h1{font-size:35px}.n-brand{margin-top:30px;padding:30px 18px}.n-deal li{font-size:16px}.n-pick span{margin:0}.n-pick b{margin:0;font-size:19px}.n-pick small{margin:2px 0 6px;font-size:14.5px}
+  .n-pick a{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:18px 18px 16px}.n-pick i{grid-row:1/6}.n-pick .n-off{margin:4px 0 8px;padding:12px 14px;font-size:14px}.n-give>div{padding:24px 18px}.n-ct{font-size:15px}.n-off6 tbody th{width:66px}.n-off6 th:last-child,.n-off6 td:last-child{width:66px}.n-off6 div span{display:none}.n-mix h1{font-size:35px}.n-brand{margin-top:30px;padding:30px 18px}.n-pick span{margin:0}.n-pick b{margin:0;font-size:19px}.n-pick small{margin:2px 0 6px;font-size:14.5px}
   .n-split{padding:104px 0 64px}.n-split h1{margin-top:8px;font-size:35px}.n-split .lead{margin-top:12px;font-size:16px}
   .n-split .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.n-split .btns .btn{width:auto;min-height:52px;padding:8px 10px;font-size:14.5px;line-height:1.35}
   .n-split .wrap{gap:28px}.n-calc{padding:22px 18px 20px}
+  .n-mix{padding-top:86px}.n-mix .wrap{gap:0}.n-brand p{font-size:21px}.n-give .n-fold,.n-pf{margin-top:14px}.n-mix .eyebrow{margin-bottom:0}.n-mix h1{margin-top:4px;font-size:31px}.n-mix .lead{margin:8px 0 0;font-size:15.5px;line-height:1.65}
+  .n-mix .n-deal{margin-top:16px;padding:14px 16px 12px}.n-deal .n-badge{padding:2px 12px;font-size:13px}.n-deal h2{margin:8px 0 8px;font-size:22px;line-height:1.4}.n-deal ul{margin-bottom:8px;padding:8px 0}.n-deal li{padding:2px 0 2px 26px;font-size:15.5px;line-height:1.6}.n-deal li::before{top:9px}
+  .n-deal .how{display:none}.n-deal p+p{margin-top:0;font-size:14px}.n-deal .n-w{min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--blue);font-size:14.5px}.n-split.n-mix .btns{margin-top:14px}
   .n-dl{grid-template-columns:1fr}.n-fit{grid-template-columns:1fr}.n-fit>div{padding:26px 22px}.n-fit>div+div{border-left:0;border-top:1px solid var(--line)}
   #ready .n-chk{grid-template-columns:1fr 1fr}.n-ab{padding:22px 18px 24px}.n-sum{padding:26px 20px}.n-mid>.btns .btn,.n-hbn .btn,.n-note+.btns .btn{width:100%}
   .n-tabs{display:flex}.n-tabs button,.n-tabs a{flex:1;justify-content:center;padding:0 8px}
 }
 /* 접는 휴대폰 바깥 화면 */
 @media(max-width:345px){
-  .n-next .wrap{padding:0 18px}.n-prof figure{grid-template-columns:104px minmax(0,1fr)}.n-prof figcaption{padding:12px}.n-prof figcaption b{font-size:19px}.n-hero h1,.n-split h1{font-size:30px}.n-next h2{font-size:24px}
+  .n-next .wrap{padding:0 18px}.n-duo{margin-right:-18px;padding-right:18px}.n-prof figure{grid-template-columns:104px minmax(0,1fr)}.n-prof figcaption{padding:12px}.n-prof figcaption b{font-size:19px}.n-hero h1,.n-split h1{font-size:30px}.n-next h2{font-size:24px}
   .n-split .btns{grid-template-columns:1fr}#ready .n-chk,#check-form .n-chk{grid-template-columns:1fr}.n-pick a{grid-template-columns:1fr}.n-pick i{grid-row:auto}.n-pick svg{width:26px;height:26px}
   .n-res{font-size:13.5px}.n-app .shot-bar span{font-size:11.5px}.n-tabs button,.n-tabs a{font-size:14px}.n-two p{display:block}
 }
+.n-off6 div span{margin-left:4px}

@@ -1,12 +1,14 @@
 // 한택스 NEXT 페이지를 만듭니다. 내용을 고치고 저장소 맨 위에서 `node next/build.js` (`node assets/menu-build.js` 를 실행해도 함께 만들어집니다)
-// 디자인은 공식 홈페이지의 style.css 를 그대로 씁니다. 머리말 틀·글꼴은 같은 모양으로, 바닥글은 company-setup/index.html 것을 그대로 가져옵니다.
-// next.css 에는 공식 홈페이지에 없는 것(간편 계산기, 진행현황 화면, 비교표)만 있습니다.
-const fs=require('fs'),path=require('path'),C=require('../assets/incorporation-core.js'),{view}=C,{bars}=require('./next.js');
+// 디자인은 공식 홈페이지의 style.css 를 그대로 쓰고, 메뉴와 바닥글은 NEXT 것을 따로 둡니다(아래 MENU, FOOT). next.css 에는 공식 홈페이지에 없는 것만 있습니다.
+// 계산기 5개(tools/)와 상담 신청서(consult/), 설립 신청서(apply/)는 공식 페이지의 입력 칸과 글을 가져와 메뉴와 단추만 바꿔 만듭니다(아래 BORROW).
+//   계산식과 화면 동작은 assets/page/ 의 같은 파일을 두 곳이 함께 씁니다. 공식 페이지의 글이나 입력 칸을 고쳤으면 이 파일을 한 번 실행해야 NEXT 에도 들어갑니다.
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),C=require('../assets/incorporation-core.js'),{view}=C,{bars}=require('./next.js');
 // 법인설립 가격 정책: 금액은 assets/setup-core.js, 문장과 자주 묻는 질문은 assets/setup-build.js
 const SB=require('../assets/setup-build.js'),{S,W,QA,qa}=SB,PO=S.POLICY;
 
-// ★ 기본 주소. 도메인을 따로 연결하면 여기와 assets/site.js 의 NEXT 두 곳을 바꿉니다 (예: https://next.hantax47.com/)
-//   주소가 달라지면 계산기 금액과 고른 항목을 넘기는 방식(sessionStorage, 같은 주소에서만 보임)도 다시 만들어야 합니다
+// ★ 기본 주소. 도메인을 따로 연결하면 여기만 바꿉니다 (예: https://next.hantax47.com/)
+//   계산기와 신청서가 모두 NEXT 안에 있어 넣은 값을 넘기는 방식(sessionStorage, 같은 주소에서만 보임)은 그대로 됩니다.
+//   그때 함께 볼 것: 포털 로그인과 진행현황, 접수 서버(GAS)의 들어온 곳 기록, 방문 통계(ga.js 의 도메인)와 광고 전환, 서치콘솔 등록과 sitemap, 공식 홈페이지에서 오는 링크
 const BASE=process.env.NEXT_BASE||'https://www.hantax47.com/next/';
 // ★ 공개 스위치. false: 검색 제외, 방문 통계 끔, 맨 아래에 미리보기 표시 / true: 모두 켜고 sitemap.xml 생성
 const OPEN=process.env.NEXT_OPEN==='1'||false;
@@ -15,16 +17,17 @@ const LAW_REVIEW=null;
 // ★ 계산기와 본문을 세무사가 모두 검토한 날. 적으면(예: '2027-01-20') 첫 화면의 세무사 이름 옆에 검토 기준일이 나옵니다. 실제로 검토를 마친 뒤에만 적습니다
 const REVIEWED='';
 const OUT=process.env.NEXT_OUT||__dirname;
-const VER=5;   // next.css, next.js 를 고치면 1 올립니다
+const VER=6;   // next.css, next.js 를 고치면 1 올립니다
 const CORE=2;  // assets/incorporation-core.js, incorporation-result.css 를 고치면 1 올립니다 (tools/incorporation.html 도 같이)
 
 const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8').replace(/\r\n/g,'\n');
 const V=Object.fromEntries([...read('assets/menu-build.js').match(/const V=\{([^}]+)\}/)[1].matchAll(/(\w+):(\d+)/g)].map(m=>[m[1],m[2]]));
 const MAIN='https://www.hantax47.com/',KAKAO='http://pf.kakao.com/_xmsaxmV/chat',TEL='0507-1361-6622';
-// 본문의 %M% 는 공식 홈페이지, %R% 는 NEXT 첫 화면까지의 주소로 바뀝니다. from 은 어느 페이지에서 넘어왔는지이며, 돌아오는 주소는 홈페이지 쪽에 정해 둔 것만 씁니다
-const consult=(svc,from)=>`%M%consult/?service=${svc}&amp;from=next/${from}`;
-const calc=from=>`%M%tools/incorporation.html?from=next/${from}`;
-const apply=from=>`%M%company-setup/apply.html?from=next/${from}`;
+// 본문의 %M% 는 공식 홈페이지, %R% 는 NEXT 첫 화면까지의 주소로 바뀝니다. 공식 홈페이지로 가는 링크는 아래 OUT_OK 에 적은 곳만 되고, 새 창으로 열리며 ↗ 표시가 붙습니다.
+// from 은 어느 페이지에서 넘어왔는지이며, 돌아가는 주소는 next.js 의 FROM 에 정해 둔 것만 씁니다
+const consult=(svc,from)=>`%R%consult/?${svc?`service=${svc}&amp;`:''}from=next/${from}`;
+const calc=()=>'%R%tools/conversion/';
+const apply=from=>`%R%apply/?from=next/${from}`;
 const col=s=>`%M%column/${s}.html`;
 const ext=(t,h,c='',a='')=>`<a${c?` class="${c}"`:''} href="${h}"${a}>${t}</a>`;
 const svg=p=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -131,8 +134,9 @@ const SOON='가상 회사로 만든 예시 화면입니다. 고객별 진행현�
 /* ---------- 담당 세무사 ---------- */
 const prof=(h,ps)=>`<section class="sec" id="tax-accountant"><div class="wrap row n-prof">
   <figure><img src="%M%assets/photo1.png" alt="한진식 세무사" width="446" height="441" loading="lazy"><figcaption><b>한진식 세무사</b><span>나이스원세무법인 스마트지점 대표</span></figcaption></figure>
-  <div><span class="eyebrow">담당 세무사</span><h2>${h}</h2>${ps.map(p=>`<p>${p}</p>`).join('')}
-    <ul class="n-cv"><li>2010년 제47회 세무사시험 합격</li><li>연세대학교 법무대학원 조세전공 수료</li><li>서울 여의도에서 500여 회사의 세무를 맡고 있습니다</li></ul>
+  <div><span class="eyebrow">담당 세무사</span><h2>${h}</h2><p>${ps[0]}</p>
+    <details class="n-fold n-pf" data-wide><summary>담당 세무사 소개 더 보기</summary>${ps.slice(1).map(p=>`<p>${p}</p>`).join('')}
+    <ul class="n-cv"><li>2010년 제47회 세무사시험 합격</li><li>연세대학교 법무대학원 조세전공 수료</li><li>서울 여의도에서 500여 회사의 세무를 맡고 있습니다</li></ul></details>
     ${ext('담당 세무사 자세히 보기','%M%about/','btn btn-ghost',' data-loc="next-profile"')}</div></div></section>`;
 
 /* ---------- 한택스북 (실제 화면, 가상 업체 자료) ---------- */
@@ -177,7 +181,7 @@ const LAW=[['포괄적 사업양수도','사업장별로 그 사업에 관한 �
   ['취득세 감면','위 이월과세 대상인 사업용 고정자산은 2027년 말까지 취득세를 줄여 주는 규정이 있습니다. 부동산 임대업과 공급업은 빠지고, 5년 안에 사업을 그만두거나 자산이나 주식을 처분하면 다시 냅니다.','지방세특례제한법 제57조의2 제4항'],
   ['영업권 대가의 세금','영업권만 넘기고 받은 대가는 기타소득이며 받은 금액의 60%를 경비로 빼 줍니다. 사업용 부동산과 함께 넘기면 양도소득세로 봅니다.','소득세법 제21조·제94조, 시행령 제87조']];
 const ways=()=>`<table class="n-ways"><thead><tr><th scope="col">방법</th><th scope="col">특징</th><th scope="col">검토 대상</th><th scope="col">주의사항</th></tr></thead>${WAY.map(([g,s,l],i)=>`<tbody><tr class="g"><th colspan="4" scope="colgroup"><b>${i+1}. ${g}</b><span>${s}</span></th></tr>${l.map(([t,a,b,c])=>`<tr><th scope="row">${acc(...t.split('|'))}</th><td data-w="특징">${a}</td><td data-w="검토 대상">${b}</td><td data-w="주의사항">${c}</td></tr>`).join('')}</tbody>`).join('')}</table>
-  <div class="n-tools">${ext('포괄양수도 점검하기','%M%tools/business-transfer.html?from=next/conversion','',' data-svc="calc-transfer" data-loc="next-ways"')}${ext('영업권 계산하기','%M%tools/goodwill.html?from=next/conversion','',' data-svc="calc-goodwill" data-loc="next-ways"')}</div>${LAW_REVIEW||!OPEN?`
+  <div class="n-tools">${ext('포괄양수도 점검하기','%R%tools/business-transfer/','',' data-svc="calc-transfer" data-loc="next-ways"')}${ext('영업권 계산하기','%R%tools/goodwill/','',' data-svc="calc-goodwill" data-loc="next-ways"')}</div>${LAW_REVIEW||!OPEN?`
   <details class="n-law"><summary>요건과 근거 법령 보기${LAW_REVIEW?'':' <em>세무사 검토 전 초안, 공개판에는 나오지 않음</em>'}</summary><dl>${LAW.map(([t,d,s])=>`<div><dt>${t}</dt><dd>${d}<small>${s}</small></dd></div>`).join('')}</dl><p>${LAW_REVIEW?`${LAW_REVIEW[0]} 검토 · ${LAW_REVIEW[1]}`:'2027년 1월 시행 법령을 기준으로 정리했습니다.'}</p></details>`:''}`;
 // 가상 사례. 금액은 페이지를 만들 때 계산기와 같은 계산식으로 냅니다 (r2: 법인에 적용하는 감면)
 const won=C.manwon;
@@ -197,7 +201,7 @@ const sample=()=>`<div class="n-tabs n-only" data-pick="case-list" role="group" 
 const CAP=30000000,w0=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원',mw=n=>n%1e4?n.toLocaleString('ko-KR')+'원':n/1e4+'만 원';
 function costTable(){
   const a=[0,1].map(h=>S.bill(S.pub(CAP,!!h,false).pub)),tr=(t,f,c='')=>`<tr${c?` class="${c}"`:''}><th scope="row">${t}</th>${a.map(x=>`<td>${w0(f(x))}</td>`).join('')}</tr>`;
-  return `<table class="n-res n-ct"><caption>자본금 ${won(CAP)}으로 세울 때 · 2027년 기준</caption><thead><tr><th scope="col">구분</th><th scope="col">과밀억제권역 밖</th><th scope="col">과밀억제권역 안</th></tr></thead><tbody>${tr('세금과 공과금',x=>x.pub)}${tr('법인설립 수수료',x=>x.fee)}${tr('최초 부담액',x=>x.first,'k')}${PO.on?tr('기장료 할인 혜택',x=>-x.off,'m')+tr('할인 적용 후 설립 관련 순부담',x=>x.net,'k'):''}</tbody></table>`;
+  return `<table class="n-res n-ct"><caption>자본금 ${won(CAP)}으로 세울 때 · 2027년 기준</caption><thead><tr><th scope="col">구분</th><th scope="col">과밀억제권역 밖</th><th scope="col">과밀억제권역 안</th></tr></thead><tbody>${tr('세금과 공과금',x=>x.pub)}${tr('법인설립 수수료'+(S.vat.sum?` <small>${S.vat.sum}</small>`:''),x=>x.fee)}${tr('최초 부담액',x=>x.first,'k')}${PO.on?tr('기장료 할인 혜택',x=>-x.off,'m')+tr('할인 적용 후 설립 관련 순부담',x=>x.net,'k'):''}</tbody></table>`;
 }
 // 간편 계산기 (계산은 next.js, 계산식은 assets/setup-core.js)
 const setupBox=()=>`<div class="n-calc" id="setup-box"><div class="n-ch"><h3>우리 회사는 얼마일까요?</h3><p>처음 금액은 예시입니다</p></div>
@@ -207,10 +211,12 @@ const setupBox=()=>`<div class="n-calc" id="setup-box"><div class="n-ch"><h3>우
     <label class="n-one" id="s-ex-row"><input type="checkbox" id="s-ex"><span>산업단지 안이거나 중과 제외 업종입니다<small>해당하는지 애매하면 표시하지 마세요. 상담에서 확인해 드립니다</small></span></label>
     <p class="n-err" id="s-err" role="alert"></p>
     <div id="s-out" aria-live="polite"><table class="n-res"><tbody>
-      <tr><th scope="row">등록면허세</th><td id="s-reg"></td></tr><tr><th scope="row">지방교육세</th><td id="s-edu"></td></tr><tr><th scope="row">등기신청·증명서 공과금</th><td id="s-fees"></td></tr><tr><th scope="row">법인설립 수수료</th><td id="s-fee"></td></tr>
-      <tr class="k"><th scope="row">최초 예상 부담액</th><td id="s-first"></td></tr>${PO.on?'<tr class="m"><th scope="row">기장료 할인 예정액</th><td id="s-off"></td></tr><tr class="k"><th scope="row">할인 적용 후 설립 관련 순부담</th><td id="s-net"></td></tr>':''}</tbody></table>
-      <p class="n-tiny" id="s-note" hidden>자본금이 10억 원 이상이면 정관 공증료가 따로 들고, 설립 수수료도 따로 견적을 드립니다.</p></div>
-    ${ext('우리 회사 설립비용 계산하기','%M%tools/company-setup.html?from=next/start','btn btn-ghost n-w',' data-svc="calc-setup" data-loc="next-start"')}<p class="n-tiny">넣으신 금액은 서버로 전송되지 않습니다.</p></div>`;
+      <tr><th scope="row">등록면허세</th><td id="s-reg"></td></tr><tr><th scope="row">지방교육세</th><td id="s-edu"></td></tr><tr><th scope="row">등기신청·증명서 공과금</th><td id="s-fees"></td></tr>
+      <tr class="k" data-ap hidden><th scope="row">세금과 공과금 소계</th><td id="s-pub"></td></tr><tr data-ap hidden><th scope="row">정관 공증료</th><td>별도 안내</td></tr>
+      <tr><th scope="row">법인설립 수수료${S.vat.sum?` <small>${S.vat.sum}</small>`:''}</th><td id="s-fee"></td></tr>
+      <tr class="k" data-nm><th scope="row">최초 예상 부담액</th><td id="s-first"></td></tr>${PO.on?'<tr class="m"><th scope="row">기장료 할인 예정액</th><td id="s-off"></td></tr><tr class="k" data-nm><th scope="row">할인 적용 후 설립 관련 순부담</th><td id="s-net"></td></tr>':''}</tbody></table>
+      <p class="n-tiny" id="s-note" hidden>자본금이 10억 원 이상이면 정관 공증을 받아야 하고 설립 수수료도 따로 견적을 드립니다. 정해지지 않은 금액이 있어 전체 합계는 보여 드리지 않습니다.</p></div>
+    ${ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary n-w',' id="s-go" data-loc="setup-box"')}${ext('설립비용 산출 내역 자세히 보기','%R%tools/setup/','btn btn-ghost n-w n-w2',' data-svc="calc-setup" data-loc="next-start"')}<p class="n-tiny">${S.vat.text} 넣으신 금액은 서버로 전송되지 않고, 상담 신청서에도 자동으로 들어가지 않습니다.</p></div>`;
 // 기장료 할인 그래프. 할인 뒤 두 달을 더 보여 줍니다
 function offChart(){
   const n=PO.months+2,f=PO.sample;
@@ -300,10 +306,27 @@ const hd=(eb,h,l='')=>`<div class="n-hd"><span class="eyebrow">${eb}</span><h2>$
 const steps=l=>`<ol class="n-read">${l.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>`;
 const FIRST=[['대표자 급여를 정했어요','급여를 시작하면 4대보험 가입과 다음 달 10일 원천세 신고가 이어집니다. 첫 급여 날짜를 담당자에게 알려 주세요.'],['법인 통장과 카드를 만들었어요','매출과 회사 비용은 법인 통장과 카드로만 쓰세요. 개인 돈과 섞이면 나중에 이유를 설명해야 합니다.'],['첫 신고 일정을 적어 두었어요','원천세는 급여 다음 달 10일, 부가세는 설립한 달에 따라 첫 신고 달이 다릅니다.']];
 
+/* ---------- 계산기 (공식 홈페이지와 함께 쓰는 다섯 개) ---------- */
+// src: 공식 페이지, conv: 0 설립 1 전환, go: 결과 아래 단추 (상담 신청과 돌아가기는 모두 붙습니다)
+// 공식 페이지를 빌려 오기 전에 법인설립 가격부터 맞춥니다 (순서가 바뀌면 NEXT 신청서와 계산기에 예전 금액이 남습니다)
+if(!process.env.NEXT_OUT) SB.stamp();
+const TOOL=[
+  {src:'company-setup',dir:'tools/setup/',svc:'calc-setup',conv:0,name:'법인설립 비용 계산기',say:'자본금과 주소로 처음 내실 금액 계산하기',go:[['설립 신청서 작성하기',apply('tools/setup')]],
+   title:'법인설립 비용 계산기: 세금, 공과금과 수수료',desc:'자본금과 본점 주소로 등록면허세와 지방교육세, 등기 공과금, 한택스 설립 수수료와 기장료 할인까지 계산합니다.'},
+  {src:'startup-tax-credit',dir:'tools/startup/',svc:'calc-startup',conv:0,name:'창업감면 자가진단',say:'창업중소기업 세액감면을 받을 수 있는지 확인하기',go:[],
+   title:'창업감면 자가진단: 법인을 세우기 전에 확인하기',desc:'업종과 지역, 대표자 나이 같은 질문에 답하면 창업중소기업 세액감면을 받을 수 있는지와 막힐 수 있는 부분을 알려 드립니다.'},
+  {src:'incorporation',dir:'tools/conversion/',svc:'calc-incorporation',conv:1,name:'법인전환 계산기',say:'개인사업자와 법인의 세금, 보험료, 받는 돈 비교하기',go:[['계산 결과 해석하기','%R%conversion/#read']],
+   title:'법인전환 계산기: 개인사업자와 법인 비교',desc:'개인사업자로 남을 때와 법인으로 바꿔 대표 연봉을 정할 때의 세금과 4대보험, 실수령액을 계산 과정까지 보여 드립니다.'},
+  {src:'business-transfer',dir:'tools/business-transfer/',svc:'calc-transfer',conv:1,name:'포괄양수도 자가진단',say:'사업을 통째로 넘길 때 놓친 것이 없는지 점검하기',go:[],
+   title:'포괄양수도 자가진단: 법인으로 사업을 넘길 때',desc:'개인사업을 법인으로 넘길 때 부가세 없이 넘길 수 있는지, 직원과 영업권은 어떻게 처리할지 질문에 답하며 점검합니다.'},
+  {src:'goodwill',dir:'tools/goodwill/',svc:'calc-goodwill',conv:1,name:'영업권 계산기',say:'사업의 영업권 가치와 넘길 때의 세금 계산하기',go:[],
+   title:'영업권 계산기: 법인전환 전에 가치와 세금 보기',desc:'최근 3년 이익과 재산으로 영업권 평가액을 계산하고, 법인에 넘길 때 대표자 소득세와 법인세 절감액을 함께 봅니다.'},
+];
+
 // dir, 메뉴 표시(nav), 통계 이름(pg), 제목, 설명, 휴대폰 아래 버튼(bar), 본문
 const P=[
 {dir:'',pg:'next',title:'한택스 NEXT | 여의도 한택스의 법인설립·법인전환',desc:'법인을 만들기 전 세금 검토부터 설립과 전환, 이후 세무관리까지. 여의도 한택스의 법인설립·개인사업자 법인전환 안내입니다.',
- faq:'home',bar:['상담 신청하기','%R%contact/'],body:`<section class="hero n-hero"><div class="wrap"><span class="eyebrow">여의도 한택스 · 법인설립 및 법인전환</span><h1>사업의 다음 단계,<br><em>한택스 NEXT</em></h1><p class="lead">법인을 만들기 전 세금 검토부터<br>설립과 전환, 이후 세무관리까지 함께합니다.</p>${BY}
+ faq:'home',bar:['상담 신청하기',consult('','home')],body:`<section class="hero n-hero"><div class="wrap"><span class="eyebrow">여의도 한택스 · 법인설립 및 법인전환</span><h1>사업의 다음 단계,<br><em>한택스 NEXT</em></h1><p class="lead">법인을 만들기 전 세금 검토부터<br>설립과 전환, 이후 세무관리까지 함께합니다.</p>${BY}
   ${pick('%R%start/','%R%conversion/',['처음 법인을 만들고 싶어요.','설립 비용과 절차, 준비사항을 확인해 보세요.'],['법인으로 바꾸면 유리할까요?','개인사업자와 법인사업자의 세금을 비교해 보세요. 전환 비용은 사업 내용을 확인한 뒤 따로 견적을 드립니다.'],'법인설립 알아보기','법인전환 진단하기',CARD)}
 </div></section>
 <section class="sec" id="why"><div class="wrap n-why"><div>${hd('왜 한택스 NEXT인가요','법인을 만드는 과정부터<br><em>법인을 운영하는 과정까지</em> 생각합니다.')}</div>
@@ -330,31 +353,31 @@ ${cta('아직 정하지 못하셨어도<br><em>괜찮습니다.</em>','상담에
   <div class="btns">${ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary',' data-loc="hero"')}${ext('설립 신청서 작성하기',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-hero"')}</div>${BY}</div>
   <div class="n-calc n-deal"><p class="n-badge">한택스 기장계약 고객${PO.on?' 혜택':''}</p><h2>${W.slogan.join('<br>')}</h2>
     <ul>${W.list.map(x=>`<li>${x}</li>`).join('')}</ul>
-    <p>${PO.on?`설립 수수료 ${W.FEE}을 먼저 납부하시면 기장계약 유지기간에 따라 매월 기장료에서 ${W.ONE}씩 할인해 드립니다.`:W.how}</p><p><b>등록면허세 등 공과금과 월 기장료는 별도입니다.</b></p>
+    <p class="how">${PO.on?`설립 수수료 ${W.FEE}을 먼저 납부하시면 기장계약 유지기간에 따라 매월 기장료에서 ${W.ONE}씩 할인해 드립니다.`:W.how}</p><p><b>등록면허세 등 공과금과 월 기장료는 별도입니다.</b></p>
     ${PO.on?ext('할인 혜택 자세히 보기','#discount','btn btn-ghost n-w',' data-loc="next-start-deal"'):ext('설립 비용 보기','#cost','btn btn-ghost n-w',' data-loc="next-start-deal"')}</div>
 </div></section>
 <section class="sec" id="cost"><div class="wrap">${hd('예상 비용','법인설립,<br><em>얼마가 필요할까요?</em>','법인설립 비용은 국가에 납부하는 세금과 공과금, 설립 업무 수수료로 나뉩니다. 자본금과 본점 주소에 따라 달라지는 비용을 미리 확인해 보세요.')}
   <div class="n-try"><div>${costTable()}
-    <p class="n-note">${{'':'부가세와 추가 업무비용은 넣지 않은 구성 예시입니다.',excluded:'부가세와 추가 업무비용은 넣지 않은 구성 예시입니다.',included:'수수료와 할인금액은 부가세를 포함한 금액이며, 추가 업무비용은 넣지 않은 구성 예시입니다.'}[PO.vat]} <b>월 기장료와 세무조정료는 들어 있지 않습니다.</b>${PO.on?` 순부담은 기장을 ${PO.months}개월 이어 가며 할인을 모두 받으셨을 때의 금액입니다.`:''}</p>
+    <p class="n-note">${{'':'부가세와 추가 업무비용은 넣지 않은 구성 예시입니다.',excluded:'수수료와 할인금액에 부가세 10%를 더한 금액이며, 추가 업무비용은 넣지 않은 구성 예시입니다.',included:'수수료와 할인금액은 부가세를 포함한 금액이며, 추가 업무비용은 넣지 않은 구성 예시입니다.'}[PO.vat]} <b>월 기장료와 세무조정료는 들어 있지 않습니다.</b>${PO.on?` 순부담은 기장을 ${PO.months}개월 이어 가며 할인을 모두 받으셨을 때의 금액입니다.`:''}</p>
     <details class="n-fold n-kind" data-wide><summary>비용 항목 설명 보기</summary><dl class="n-dl one"><div><dt>세금과 공과금</dt><dd>등록면허세, 지방교육세, 등기신청과 증명서 발급 비용. 서울 전역 같은 과밀억제권역 안에 세우면 등록면허세가 3배입니다. 산업단지나 정해진 업종은 예외입니다.</dd></div><div><dt>법인설립 수수료</dt><dd>일반적인 신규 법인설립 기준 ${W.FEE}이며, 설립을 진행하실 때 먼저 납부하십니다.</dd></div><div><dt>따로 드는 비용</dt><dd>월 기장료와 세무조정료, 그리고 인허가나 특수한 지분구조처럼 추가 업무가 있을 때의 비용입니다. 시작하기 전에 견적으로 안내해 드립니다.</dd></div></dl></details></div>
   ${setupBox()}</div></div></section>
 ${PO.on?`<section class="sec soft" id="discount"><div class="wrap">${hd('기장료 할인',`${S.offSum(PO.months)===PO.fee?'설립 수수료만큼':`최대 ${W.ALL}까지`}<br><em>기장료를 할인해 드립니다.</em>`,`법인설립 수수료 ${W.FEE}을 먼저 납부하시면, ${PO.start} 매월 ${W.ONE}씩 최대 ${PO.months}개월간 기장료에서 할인해 드립니다.`)}
-  <div class="n-give"><div><h3>${PO.months}개월 동안 모두 <em>${W.ALL}</em>을 할인받습니다</h3>${offChart()}<p class="n-tiny">월 ${mw(PO.sample)}은 설명을 위한 가상의 금액입니다. 실제 기장료는 업종과 업무 범위에 따라 달라집니다.</p></div>
-  <div><h3>중간에 기장을 해지하면 어떻게 되나요?</h3><p>이미 적용받은 할인금액은 반환하지 않습니다. 아직 적용되지 않은 할인 혜택만 종료되며, 별도의 중도해지 위약금은 없습니다.</p>${quitTable()}</div></div>
+  <div class="n-give"><div><h3>${PO.months}개월 동안 모두 <em>${W.ALL}</em>을 할인받습니다</h3><p class="n-eg">월 기장료를 ${mw(PO.sample)}으로 가정하면 처음 ${PO.months}개월은 매월 <b>${mw(PO.sample-S.offAt(1))}</b>, 그다음 달부터 <b>${mw(PO.sample)}</b>을 내십니다.</p><details class="n-fold" data-wide><summary>월별 할인 그래프 보기</summary>${offChart()}</details><p class="n-tiny">월 ${mw(PO.sample)}은 설명을 위한 가상의 금액입니다. 실제 기장료는 업종과 업무 범위에 따라 달라집니다.${S.vat.tag?` 할인금액은 ${S.vat.tag}입니다.`:''}</p></div>
+  <div><h3>중간에 기장을 해지하면 어떻게 되나요?</h3><p>이미 적용받은 할인금액은 반환하지 않습니다. 아직 적용되지 않은 할인 혜택만 종료되며, 별도의 중도해지 위약금은 없습니다.</p><details class="n-fold" data-wide><summary>유지기간별 할인금액 보기</summary>${quitTable()}</details></div></div>
   <div class="n-brand"><p>의무기간 없이,<br><em>한택스의 세무관리를 경험해 보세요.</em></p><span>기장계약은 필요하지만 6개월, 12개월처럼 정해 둔 유지기간은 없습니다. 직접 경험해 보시고 계속 함께할지 결정하세요.</span></div>
   <p class="n-note">${W.note} 일반적인 신규 법인설립에 적용하며, 법인전환은 따로 견적을 드립니다.</p></div></section>
 `:''}<section class="sec" id="service"><div class="wrap"><div class="n-why"><div>${hd('한택스 세무기장','법인을 설립한 이후가<br><em>더 중요하니까요.</em>','법인을 설립하면 매출과 비용을 관리하고, 대표자 급여를 정하고, 각종 세금을 신고해야 합니다. 한택스는 직접 개발한 세무관리 시스템으로 대표님이 회사의 경영상황을 이해하고 미리 준비하실 수 있도록 돕습니다.')}
     <div class="n-pic">${wide('biz','경영 대시보드')}<p class="shot-note">실제 한택스북 화면이며 가상 업체의 예시 자료입니다</p></div></div>
-  <ul><li>${I.chart}<div><b>한택스북을 통한 경영관리</b><p>매출과 매입, 손익, 예상 세금, 미수금을 대표님이 직접 확인하실 수 있습니다.</p></div></li>
-  <li>${I.scale}<div><b>신고 전 예상 세금 안내</b><p>각종 신고에 앞서 예상 세금과 확인할 사항을 안내합니다.</p></div></li>
-  <li>${I.doc}<div><b>체계적인 고객기록 관리</b><p>상담 내용과 신고 이력, 회사의 주요 변경사항을 이어서 기록하고 관리합니다.</p></div></li>
-  <li>${I.build}<div><b>대표자 급여와 초기 세무관리</b><p>설립 초기부터 대표자 급여, 법인카드, 사업용 계좌 등 필요한 사항을 안내합니다.</p></div></li>
-  <li>${I.check}<div><b>세액공제와 감면 검토</b><p>업종과 사업장 소재지, 고용 현황에 따라 검토할 수 있는 공제와 감면을 확인합니다.</p></div></li></ul></div>
+  <ul><li>${I.chart}<details class="n-li" data-wide><summary>한택스북을 통한 경영관리</summary><p>매출과 매입, 손익, 예상 세금, 미수금을 대표님이 직접 확인하실 수 있습니다.</p></details></li>
+  <li>${I.scale}<details class="n-li" data-wide><summary>신고 전 예상 세금 안내</summary><p>각종 신고에 앞서 예상 세금과 확인할 사항을 안내합니다.</p></details></li>
+  <li>${I.doc}<details class="n-li" data-wide><summary>체계적인 고객기록 관리</summary><p>상담 내용과 신고 이력, 회사의 주요 변경사항을 이어서 기록하고 관리합니다.</p></details></li>
+  <li>${I.build}<details class="n-li" data-wide><summary>대표자 급여와 초기 세무관리</summary><p>설립 초기부터 대표자 급여, 법인카드, 사업용 계좌 등 필요한 사항을 안내합니다.</p></details></li>
+  <li>${I.check}<details class="n-li" data-wide><summary>세액공제와 감면 검토</summary><p>업종과 사업장 소재지, 고용 현황에 따라 검토할 수 있는 공제와 감면을 확인합니다.</p></details></li></ul></div>
   <p class="n-note">월별 손익과 미수금은 통장과 카드를 연결해 <b>매달 결산</b>까지 맡기신 회사가 보실 수 있습니다. 맡기시는 범위에 따라 기장료가 달라집니다.</p>
   <div class="btns">${ext('한택스 기장서비스 자세히 보기','%M%bookkeeping/','btn btn-primary',' data-svc="book" data-loc="next-start-service"')}${ext('한택스북 실제 화면 체험하기','https://book.hantax47.com/demo','btn btn-ghost',' target="_blank" rel="noopener" data-svc="hb" data-loc="next-start-demo"')}</div></div></section>
 <section class="sec soft" id="review"><div class="wrap">${hd('설립 전 세무 검토','등기한 뒤에 바꾸면<br><em>늦는 것들이 있습니다.</em>','주소와 대표자는 등기한 뒤에도 바꿀 수 있지만, 그때 놓친 감면은 되돌리기 어렵습니다. 그래서 등기보다 먼저 봅니다.')}
   <dl class="n-dl"><div><dt>본점 주소</dt><dd>그 주소로 사업자등록이 되는지, 과밀억제권역 안인지에 따라 설립 세금과 창업감면이 달라집니다.</dd></div><div><dt>업종과 목적사업</dt><dd>등기부의 목적사업에 있어야 사업자등록에 업종을 넣을 수 있고, 업종에 따라 감면 대상인지가 갈립니다.</dd></div><div><dt>대표자와 지분</dt><dd>청년 창업감면은 대표자의 나이와 지분을 함께 봅니다. 가족 지분까지 더해 50%를 넘는 주주가 질 수 있는 책임도 확인합니다.</dd></div><div><dt>인허가</dt><dd>허가증이 있어야 사업자등록이 되는 업종인지, 정해진 자본금 요건이 있는지 확인합니다.</dd></div></dl>
-  <div class="qa"><p><b>창업감면도 함께 검토합니다</b></p><p>창업중소기업에 해당하면 법인세를 5년 동안 감면받을 수 있습니다. 받을 수 있는지와 감면율은 설립할 때 정한 업종과 주소, 대표자에 따라 달라집니다. 하시던 개인사업을 법인으로 바꾸거나 다른 사업을 이어받는 경우는 창업으로 보지 않을 수 있습니다. <a href="%M%tools/startup-tax-credit.html?from=next/start" data-svc="calc-startup" data-loc="next-start">창업감면 자가진단 해 보기</a></p></div></div></section>
+  <div class="qa"><p><b>창업감면도 함께 검토합니다</b></p><p>창업중소기업에 해당하면 법인세를 5년 동안 감면받을 수 있습니다. 받을 수 있는지와 감면율은 설립할 때 정한 업종과 주소, 대표자에 따라 달라집니다. 하시던 개인사업을 법인으로 바꾸거나 다른 사업을 이어받는 경우는 창업으로 보지 않을 수 있습니다. <a href="%R%tools/startup/" data-svc="calc-startup" data-loc="next-start">창업감면 자가진단 해 보기</a></p></div></div></section>
 <section class="sec" id="decide"><div class="wrap n-mid">${hd('설립 전에 정할 것','자본금, 지분, 임원은<br><em>이렇게 정하세요.</em>')}
   <div class="faq"><details open><summary>자본금은 얼마로 할까요?</summary><p>법으로 정한 최저 금액은 없지만, 건설업이나 여행업처럼 인허가에 자본금 기준이 있는 업종은 그 금액을 맞춰야 합니다. 보통 2천만~3천만 원으로 설립하고, 1천만 원 미만이면 은행에 따라 법인계좌를 만들기 어려울 수 있습니다. 나중에 늘리면 수수료와 세금이 다시 들어 처음에 필요한 만큼 정하시는 것이 좋습니다.</p></details>
   <details><summary>지분은 어떻게 나눌까요?</summary><p>한 명이 모두 가져도 됩니다. 회사에 이익이 쌓인 뒤 지분을 넘기면 증여세나 양도소득세가 붙을 수 있어, 나중에 나눌 계획이 있으시면 설립할 때 함께 정하세요. 가족 등 특수관계인의 지분까지 더해 50%를 넘으면, 회사가 내지 못한 세금을 대신 낼 책임이 주주에게 생길 수 있습니다.</p></details>
@@ -365,7 +388,7 @@ ${PO.on?`<section class="sec soft" id="discount"><div class="wrap">${hd('기장�
   <p class="n-says" id="ready-out" role="status">정하지 않은 항목이 있어도 상담을 신청하실 수 있습니다.</p>
   <div class="btns">${ext('법인설립 상담 신청하기',consult('setup','start'),'btn btn-primary',' data-loc="ready"')}${ext('설립 신청서 작성하기',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-ready"')}</div></div></section>
 <section class="sec" id="steps"><div class="wrap">${hd('진행 절차','상담부터 사업자등록증까지<br><em>일곱 단계입니다.</em>',DAYS)}${lane('setup')}
-  <div class="n-gap2">${app('setup')}<p class="shot-note">${SOON}</p></div>
+  <details class="n-fold n-gap2" data-wide><summary>진행현황 예시 화면 보기</summary>${app('setup')}<p class="shot-note">${SOON}</p></details>
   <p class="toolall"><a href="%R%progress/">진행 예시 자세히 보기</a></p></div></section>
 ${prof('만들고 나서가 아니라<br>만들기 전에 함께 정합니다.',['법인은 세우는 날 정한 것들이 오래 갑니다. 주소와 지분, 대표자를 어떻게 정하느냐에 따라 받을 수 있는 감면과 앞으로 낼 세금이 달라집니다.','서둘러 등기부터 하시기 전에, 지금 생각하시는 사업 이야기를 먼저 들려 주세요.'])}
 ${hbRow('설립한 다음 달부터<br><em>신고와 관리가 시작됩니다.</em>','법인은 첫 급여를 준 다음 달부터 신고할 일이 생깁니다. 낼 세금과 회사 숫자를 한 화면에서 확인하실 수 있습니다.',[['paid','세금납부'],['home','홈']],[['세금 납부','낼 세금과 납부 날짜, 이미 낸 세금을 한곳에서 봅니다.'],['할 일','담당자가 물어본 거래와 준비할 내용이 첫 화면에 나옵니다.'],['급여 관리','직원 명부와 이달 급여, 급여대장을 확인합니다.'],['서류와 자료 요청','신고서와 접수증을 내려받고, 요청받은 자료를 올립니다.']],'start').replace('</div></section>',`<div class="n-first"><h3>법인으로 시작하는 첫 달, 준비하신 것에 표시해 보세요</h3><fieldset class="n-chk one"><legend>첫 달 준비</legend>${FIRST.map(([t,g])=>`<div><label><input type="checkbox"><span>${t}</span></label><p>${g}</p></div>`).join('')}</fieldset></div></div></section>`)}
@@ -399,9 +422,9 @@ ${faqSec('conversion')}
 ${cta('바꾸는 게 나은지부터<br><em>확인하세요.</em>','상담 결과 개인으로 남으시는 것이 나으면 그렇게 말씀드립니다.',ext('법인전환 상담 신청하기',consult('conversion','conversion'),'btn btn-primary',' data-loc="end"')+ext('세금 다시 비교하기','#calc-box','btn btn-ghost',' data-loc="end"'))}`},
 
 {dir:'guide/',nav:'guide/',pg:'next',title:'법인 가이드: 설립 전, 법인전환, 설립 후 | 한택스 NEXT',desc:'법인을 만들기 전에 정할 것, 개인사업자가 법인으로 바꿀 때 볼 것, 설립한 첫 달에 챙길 것을 나누어 정리했습니다.',crumb:'법인 가이드',
- bar:['상담 신청하기','%R%contact/'],body:`${head('법인 가이드','지금 단계에 맞는 글부터<br>읽어 보세요.','한택스 칼럼은 공식 홈페이지에서 열립니다.')}
+ bar:['상담 신청하기',consult('','guide')],body:`${head('법인 가이드','지금 단계에 맞는 글부터<br>읽어 보세요.','한택스 칼럼은 공식 홈페이지에서 새 창으로 열립니다.')}
 <section class="sec n-top"><div class="wrap">${CATS.map((c,i)=>`<h2 class="n-cat">${c}</h2><div class="more">${live.filter(a=>a.cat===i).map(a=>`<a href="${a.slug}/"><span>${a.review?'NEXT 가이드':'NEXT 가이드 · 검토 전 초안'}</span><b>${a.title}</b></a>`).join('')}${COLS[i].map(([t,s])=>`<a href="${col(s)}"><span>한택스 칼럼</span><b>${t}</b></a>`).join('')}</div>`).join('\n')}
-  <div class="btns n-mt">${ext('상담 신청하기','%R%contact/','btn btn-primary',' data-loc="guide"')}</div></div></section>`},
+  <div class="btns n-mt">${ext('상담 신청하기',consult('','guide'),'btn btn-primary',' data-loc="guide"')}</div></div></section>`},
 
 ...live.map(a=>({dir:`guide/${a.slug}/`,nav:'guide/',pg:'next',title:`${a.title} | 한택스 NEXT`,desc:a.desc,crumb:a.title,up:['법인 가이드','guide/'],draft:!a.review,bar:[a.act[0],a.act[1]],
  body:`<article class="article"><p class="crumb"><a href="%R%guide/">법인 가이드</a> › ${CATS[a.cat]}</p><h1>${a.title}</h1>
@@ -418,24 +441,92 @@ ${a.body}
 <section class="sec"><div class="wrap n-mid"><h2>하실 일이 없을 때는 이렇게 보입니다</h2><div class="n-me calm"><h3>현재 담당자가 검토 중입니다</h3><p>지금 제출하실 자료는 없습니다.</p></div>
   <div class="btns n-mt">${ext(s?'설립 비용 상담 신청':'법인전환 상담 신청',consult(k,'progress'),'btn btn-primary',' data-loc="progress"')}</div></div></section>`};}),
 
-{dir:'contact/',nav:'contact/',pg:'next',title:'법인설립·법인전환 상담 신청 | 여의도 한택스 NEXT',desc:'법인설립과 법인전환 가운데 필요한 상담을 고르시면 주제가 선택된 상담 신청서로 이어집니다.',crumb:'상담 신청',
- bar:['전화 상담','tel:'+TEL],body:`${head('상담 신청','어떤 상담이 필요하세요?','고르시면 주제가 선택된 한택스 상담 신청서가 열립니다. 신청서를 보내셔야 접수됩니다.')}
-<section class="sec n-top"><div class="wrap n-mid">${pick(consult('setup','contact'),consult('conversion','contact'),['처음 법인을 만들고 싶어요.','설립 비용과 절차를 함께 정리합니다. 설립 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],['법인으로 바꿀지 고민이에요.','개인으로 남을 때와 비교부터 해 드립니다. 전환 뒤 세무기장까지 맡기시는 분께 해 드립니다.'],'설립 상담 신청','전환 상담 신청',CARD)}
-  <p class="toolall"><a href="${consult('setup,conversion','contact')}" data-loc="contact">어느 쪽인지 잘 모르겠어요</a></p>
-  <p class="n-note">급하시면 전화 <a href="tel:${TEL}" data-loc="contact">${TEL}</a> 또는 <a href="${KAKAO}" target="_blank" rel="noopener" data-loc="contact">카카오톡</a>으로 연락 주세요. 주민등록번호나 통장 사본은 상담 신청서에 적지 마세요.</p>
-</div></section>`},
+{dir:'tools/',nav:'tools/',pg:'calc',title:'법인설립·법인전환 계산기와 자가진단 | 한택스 NEXT',desc:'법인설립 비용과 법인전환 세금을 계산하고 창업감면, 포괄양수도, 영업권을 직접 점검하는 한택스 NEXT의 계산기 모음입니다.',crumb:'계산기·자가진단',
+ bar:['상담 신청하기',consult('','tools')],body:`${head('계산기·자가진단','먼저 계산해 보시고<br>상담하셔도 됩니다.','넣으신 금액과 답은 서버로 전송되지 않고 이 브라우저 안에서만 계산합니다.')}
+<section class="sec n-top"><div class="wrap">${[['법인설립을 준비하신다면',0],['법인전환을 고민하신다면',1]].map(([t,g])=>`<h2 class="n-cat">${t}</h2><div class="more">${TOOL.filter(x=>x.conv===g).map(x=>`<a href="%R%${x.dir}" data-svc="${x.svc}" data-loc="tools"><span>${x.name}</span><b>${x.say}</b></a>`).join('')}</div>`).join('\n')}
+  <div class="btns n-mt">${ext('상담 신청하기',consult('','tools'),'btn btn-primary',' data-loc="tools"')}</div></div></section>`},
 ];
 
 /* ---------- 공통 틀 (공식 홈페이지와 같은 머리말·바닥글) ---------- */
-const NAV=[['법인설립','start/'],['법인전환','conversion/'],['법인 가이드','guide/'],['진행현황','progress/']];
+// NEXT 안에서만 움직입니다. 공식 홈페이지는 바닥글에만 둡니다. 계산기 이름과 주소는 위 TOOL 을 따릅니다
+const MENU=[
+  ['법인설립',[['법인설립 안내','start/','비용부터 설립 이후까지'],PO.on?['설립비용 및 할인 혜택','start/#cost','수수료와 기장료 할인']:['설립비용','start/#cost','수수료와 세금, 공과금'],['법인설립 신청','apply/','정하신 내용으로 신청서 쓰기']]],
+  ['법인전환',[['법인전환 안내','conversion/','개인으로 남을 때와 비교'],['법인전환 방법','conversion/#ways','사업을 옮기는 방법과 특례'],['법인전환 분석 사례','conversion/#cases','가상 사례로 보는 차이']]],
+  ['계산기·자가진단',[0,1].flatMap(g=>TOOL.filter(x=>x.conv===g)).map(x=>[x.name,x.dir])],
+  ['법인 가이드','guide/'],
+  ['진행현황 <em class="n-ex">예시</em>','progress/'],
+];
+const navHtml=p=>MENU.map(([t,l],i)=>typeof l==='string'?`<a href="%R%${l}" data-loc="menu"${p.nav===l?' aria-current="page"':''}>${t}</a>`
+  :`<div class="has-sub${l.some(x=>x[1]===p.nav)||(i===2&&p.nav==='tools/')?' on':''}"><button type="button" aria-expanded="false" aria-controls="sub-${i}">${t}</button>
+        <div class="sub" id="sub-${i}">${l.map(([n,h,d])=>`<a href="%R%${h}" data-loc="menu"${p.dir===h?' aria-current="page"':''}><b>${n}</b>${d?`<small>${d}</small>`:''}</a>`).join('')}</div></div>`).join('\n      ');
 const ld=o=>`<script type="application/ld+json">${JSON.stringify(o)}</script>\n`;
 const base=read('company-setup/index.html');
-const FOOT=base.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0].replace(/(href|src)="\.\.\//g,'$1="%M%').replace('<div class="copy">','<div class="copy">'+(OPEN?'':'공개 전 미리보기입니다. ')+'일반적인 안내이며, 실제 세금과 절차는 사실관계에 따라 달라질 수 있습니다.<br>');
+// 바닥글: 운영 주체와 사업자 정보는 공식 홈페이지 것을 그대로 가져오고 메뉴만 NEXT 것으로 바꿉니다
+const FOOT=base.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0].replace(/(href|src)="\.\.\//g,'$1="%M%')
+  .replace(/(<div class="foot-cols">)[\s\S]*?<\/div>\n    <\/div>/,()=>`<div class="foot-cols">
+      ${[['서비스',[['법인설립','%R%start/'],['법인전환','%R%conversion/'],['진행현황 예시','%R%progress/']]],['알아보기',[['계산기·자가진단','%R%tools/'],['법인 가이드','%R%guide/'],['한택스 공식 홈페이지','%M%']]],['문의',[['상담 신청',consult('','home')],['법인설립 신청',apply('home')],['카카오톡 상담',KAKAO],['전화 상담','tel:'+TEL],['개인정보처리방침','%M%privacy/']]]].map(([t,l])=>`<div><b>${t}</b>${l.map(([a,h])=>`<a href="${h}"${h===KAKAO?' target="_blank" rel="noopener"':''} data-loc="footer">${a}</a>`).join('')}</div>`).join('\n      ')}
+    </div>`)
+  .replace(/(사업자등록번호[^<]*)<\/p>/,'$1<br>등기 전 세무 검토와 사업자등록은 한택스가, 법인등기는 협력 법무법인이 맡습니다.</p>')
+  .replace('<div class="copy">','<div class="copy">'+(OPEN?'':'공개 전 미리보기입니다. ')+'일반적인 안내이며, 실제 세금과 절차는 사실관계에 따라 달라질 수 있습니다.<br>');
+if(!FOOT.includes('협력 법무법인')||FOOT.includes('%M%tools')) throw new Error('공식 홈페이지 바닥글 모양이 바뀌었습니다. next/build.js 의 FOOT 을 맞춰 주세요');
 const FONTS=base.match(/<link rel="preconnect"[\s\S]*?pretendard[^>]*>/)[0];
 const FIRM={'@type':'AccountingService',name:'나이스원세무법인 스마트지점 (한택스)',url:MAIN,telephone:TEL,address:{'@type':'PostalAddress',addressCountry:'KR',addressRegion:'서울특별시',addressLocality:'영등포구',streetAddress:'63로 32, 1211호 (여의도동, 라이프콤비빌딩)'}};
+
+/* ---------- 공식 페이지에서 가져오는 것: 계산기 5개, 상담 신청서, 설립 신청서 ---------- */
+// 공식 페이지의 <main> 과 모양, 스크립트를 가져와 아래 링크만 NEXT 것으로 바꿉니다. 모르는 링크가 남으면 만들지 않고 멈춥니다
+const verOf=n=>crypto.createHash('md5').update(read(`assets/page/${n}.js`)).digest('hex').slice(0,8);
+// 짝이 맞는 </div> 까지 잘라 냅니다
+function cutDiv(h,open,to=''){const a=h.indexOf(open);if(a<0||h.indexOf(open,a+1)>=0) throw new Error('잘라 낼 자리가 하나가 아닙니다: '+open);
+  let n=0;for(const m of h.slice(a).matchAll(/<div\b|<\/div>/g)){n+=m[0]==='</div>'?-1:1;if(!n) return h.slice(0,a)+to+h.slice(a+m.index+6);}throw new Error('</div> 가 모자랍니다: '+open);}
+function borrow(file,edit,to){
+  const h=read(file),fix=x=>x.replace(/(href|src)="\.\.\/(assets|column|privacy)\//g,'$1="%M%$2/');
+  const main=edit(h.match(/<main>([\s\S]*?)<\/main>/)[1].trim()),tail=h.slice(h.indexOf('</footer>')+9,h.indexOf('</body>')).replace(/<script>\nconst mb=[\s\S]*?<\/script>\n/,'').replace(/<script>\n\/\* ── 견적서 \(직원용\)[\s\S]*?<\/script>\n/,'').replace(/<div id="print-area"><\/div>\n?/,'').trim();
+  // 직원용 견적서의 모양과 인쇄 규칙은 가져오지 않습니다
+  const css=[...h.slice(0,h.indexOf('</head>')).matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('').replace(/@media print\{\n[\s\S]*?\n\}\n/,'').replace(/^(\.rpt|\.qform|\.qsec|\.qreset|\.qacct|#print-area|\.pst|\.qt-)[^\n]*\n(?:  [^\n]*\n)*/gm,'');
+  const more=[...h.matchAll(/<link rel="stylesheet" href="(\.\.\/assets\/[^"]+)">/g)].map(m=>`<link rel="stylesheet" href="${m[1]}">\n`).join('');
+  const out={body:fix(main),css:fix(more)+'<style>'+css+'</style>\n',tail:`<script>window.NEXT_TO=${JSON.stringify(to||{})};</script>\n`+fix(tail).replace(/page\/([\w-]+)\.js\?v=\w+/g,(_,n)=>`page/${n}.js?v=${verOf(n)}`).replace(/setup-core\.js\?v=\w+/,'setup-core.js?v='+SB.VER)};
+  const all=out.body+out.css+out.tail,bad=all.match(/직원용|법무사 보수|SEALED|(?:href|src)="\.\.?\/[^"]*"|href="[\w-]+\.html[^"]*"/);
+  if(bad) throw new Error(`${file}: NEXT 로 가져올 수 없는 내용이 남았습니다: ${bad[0]}`);
+  return out;
+}
+const backLink=(h,t)=>`<p class="n-back"><a href="%R%${h}" id="n-back">← <span>${t}</span></a></p>`;
+const HOMES=[['start/','법인설립 안내'],['conversion/','법인전환 안내']];
+for(const t of TOOL){
+  const [back,bn]=HOMES[t.conv],from=t.dir.slice(0,-1),svc=t.conv?'conversion':'setup',say=t.conv?'법인전환 상담 신청하기':'법인설립 상담 신청하기';
+  const btns=`<a href="${consult(svc,from)}" class="btn btn-primary" id="n-ask" data-loc="${from.replace('/','-')}">${say}</a>${t.go.map(([a,u])=>`<a href="${u}" class="btn btn-ghost" data-loc="${from.replace('/','-')}">${a}</a>`).join('')}<a href="%R%${back}" class="btn btn-ghost" data-loc="${from.replace('/','-')}">${bn}로 돌아가기</a>`;
+  P.push({dir:t.dir,nav:t.dir,pg:'calc',tool:from.slice(6),canon:MAIN+`tools/${t.src}.html`,title:`${t.title} | 한택스 NEXT`,desc:t.desc,up:['계산기·자가진단','tools/'],crumb:t.name,bar:[say,consult(svc,from)],
+    ...borrow(`tools/${t.src}.html`,h=>{
+      h=h.replace(/ *<!--svc-->[\s\S]*?<!--\/svc-->\n\n?/,'').replace('<span class="eyebrow">',m=>backLink(back,bn+'로 돌아가기')+m);
+      if(t.src==='company-setup') h=cutDiv(h,'<div class="rpt" id="rpt">');
+      if(h.includes('<div class="ask">')) h=h.replace(/(<div class="ask">[\s\S]*?<div class="btns">)[\s\S]*?<\/div>/,(_,a)=>a+btns+'</div>');
+      else h=cutDiv(h,'<div class="art-cta" style="margin-top:34px">').replace('<div class="faq">',m=>`<div class="n-after"><p>결과를 보신 다음에는</p><div class="btns">${btns}</div></div>\n\n      ${m}`);
+      return h.replace(/<div class="morelinks">[\s\S]*?<\/div>/,`<div class="morelinks">${TOOL.filter(x=>x!==t).map(x=>`<a href="%R%${x.dir}">${x.name}</a>`).join('')}<a href="%R%tools/" class="all">계산기 모두 보기</a></div>`);
+    },{startup:'../startup/',goodwill:'../goodwill/'})});
+}
+const DONE=`<div class="btns"><a href="%R%" class="btn btn-primary" id="n-done">한택스 NEXT 첫 화면으로</a><a href="${KAKAO}" target="_blank" rel="noopener" class="btn btn-ghost" data-loc="done">카카오톡으로 문의하기</a></div>`;
+const swap=(h,...l)=>{for(const [a,b] of l){if(h.split(a).length!==2) throw new Error('공식 신청서의 모양이 바뀌었습니다: '+a);h=h.replace(a,()=>b);}return h;};
+const KA='<a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-primary">카카오톡으로 문의하기</a>';
+P.push({dir:'consult/',nav:'consult/',pg:'next',hide:1,title:'법인설립·법인전환 상담 신청 | 여의도 한택스 NEXT',desc:'신규 법인설립과 개인사업자 법인전환 상담 신청서. 통화 가능한 시간을 남겨 주시면 담당자가 연락드립니다.',crumb:'상담 신청',
+  ...borrow('consult/index.html',h=>{
+    const lab=(k,v,t)=>`          <label><input type="checkbox" name="topics" data-key="${k}" value="${v}"><span>${t}</span></label>\n`;
+    for(const k of ['setup" value="법인설립"','conversion" value="개인사업자 법인전환"']) if(!h.includes(`data-key="${k}`)) throw new Error('공식 상담 신청서의 항목 이름이 바뀌었습니다: '+k);
+    h=h.replace(/<div class="tg" id="tg-0">[\s\S]*?<div class="fld">\s*<label for="f-detail">/,`<div class="topics n-one-col" role="group" aria-label="문의하실 항목">\n${lab('setup','법인설립','신규 법인설립')}${lab('conversion','개인사업자 법인전환','개인사업자 법인전환')}${lab('other','기타 법인설립·전환 상담','기타 법인설립·전환 관련 상담')}        </div>\n      </div>\n      <div class="fld">\n        <label for="f-detail">`);
+    return swap(h,['<span class="eyebrow">상담 신청</span>',backLink('','한택스 NEXT 첫 화면으로 돌아가기')+'<span class="eyebrow">상담 신청</span>'],['<h1>세무상담 신청서</h1>','<h1>법인설립·법인전환<br>상담 신청</h1>'],
+      ['<form class="cform" id="cform" novalidate>',`<form class="cform" id="cform" novalidate>\n      <div class="n-terms"><p><b>${W.card[0]}</b>${W.card[1]}. ${W.card[2]}</p><p>법인설립과 법인전환은 이후 세무기장까지 함께 맡기시는 분께 해 드립니다. 법인전환 비용은 사업 내용을 확인한 뒤 따로 견적을 드리며, 상담을 신청하셔도 계약이 맺어지는 것은 아닙니다.</p></div>`],
+      ['<textarea id="f-detail"','<p class="hint">계산기에 넣으신 금액은 자동으로 들어가지 않습니다. 필요하시면 직접 적어 주세요. 주민등록번호나 통장 사본은 적지 마세요.</p>\n        <textarea id="f-detail"'],[KA,DONE]);
+  })},
+ {dir:'apply/',nav:'apply/',pg:'next-setup',hide:1,title:'법인설립 신청서 | 여의도 한택스 NEXT',desc:'상호와 자본금, 본점 주소, 주주와 임원, 목적사업을 남겨 주시면 담당자가 확인한 뒤 견적과 함께 연락드립니다.',crumb:'법인설립 신청',up:['법인설립','start/'],
+  ...borrow('company-setup/apply.html',h=>swap(h,['<span class="eyebrow">법인설립</span>',backLink('start/','법인설립 안내로 돌아가기')+'<span class="eyebrow">법인설립</span>'],['<a href="./" style=','<a href="%R%start/" style='],['<a href="./#conversion" id="solo-go"','<a href="%R%conversion/" id="solo-go"'],[KA,DONE]))});
+// 옛 상담 고르기 주소로 들어오셔도 신청서로 이어지게 합니다
+const MOVED={'contact/':'consult/'};
+// 공식 홈페이지로 나가는 링크는 여기 적은 곳만. 새 창으로 열고 ↗ 를 붙입니다
+const OUT_OK=/^(about\/|bookkeeping\/|hantaxbook\/|privacy\/|column\/[\w-]+\.html)?$/;
+const outLinks=h=>h.replace(/<a\b([^>]*?) href="(%M%|https:\/\/book\.hantax47\.com\/)([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,(m,a,root,u,b,t)=>{
+  if(root==='%M%'&&!OUT_OK.test(u)) throw new Error('공식 홈페이지로 나가는 링크가 허용 목록에 없습니다: '+u);
+  const at=a+b;return `<a${a} href="${root+u}"${b}${/target=/.test(at)?'':' target="_blank" rel="noopener"'}>${t}<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>`;});
 function page(p){
-  const R='../'.repeat(p.dir.split('/').length-1),M=BASE.startsWith(MAIN)?R+'../'.repeat(BASE.slice(MAIN.length).split('/').length-1):MAIN,url=BASE+p.dir,hide=!OPEN||p.draft,[bt,bh]=p.bar;
-  return `<!DOCTYPE html>
+  const R='../'.repeat(p.dir.split('/').length-1),M=BASE.startsWith(MAIN)?R+'../'.repeat(BASE.slice(MAIN.length).split('/').length-1):MAIN,url=BASE+p.dir,hide=!OPEN||p.draft||p.hide,svcOf={'next-setup':'setup','next-conversion':'conversion'}[p.pg]||(p.tool?(TOOL.find(t=>t.dir===p.dir).conv?'conversion':'setup'):''),key=p.nav==='guide/'?'guide':p.dir.slice(0,-1)||'home';
+  return outLinks(`<!DOCTYPE html>
 <!-- next/build.js 가 만든 파일입니다. 직접 고치지 마세요 -->
 <html lang="ko" data-page="${p.pg}" data-nobanner>
 <head>
@@ -443,7 +534,7 @@ function page(p){
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
-${hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}
+${hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${p.canon||url}">`}
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.desc}">
 <meta property="og:type" content="website">
@@ -454,18 +545,17 @@ ${hide?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${u
 ${FONTS}
 <link rel="stylesheet" href="%M%style.css?v=${V.css}">
 <link rel="stylesheet" href="%R%next.css?v=${VER}">
-${p.body.includes('id="calc-box"')?`<link rel="stylesheet" href="%M%assets/incorporation-result.css?v=${CORE}">\n`:''}${OPEN?`<script src="%M%assets/ga.js?v=${V.ga}" async></script>\n`:''}${p.dir?ld({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['한택스 NEXT',''],...(p.up?[p.up]:[]),[p.crumb,p.dir]].map(([n,d],i)=>({'@type':'ListItem',position:i+1,name:n,item:BASE+d}))}):ld({'@context':'https://schema.org','@type':'WebSite',name:'한택스 NEXT',url:BASE,publisher:FIRM})}${p.svc?ld({'@context':'https://schema.org','@type':'Service',name:'한택스 NEXT '+p.svc[0],serviceType:p.svc[0],description:p.svc[1],url,areaServed:{'@type':'Country',name:'대한민국'},provider:FIRM}):''}${p.faq?ld({'@context':'https://schema.org','@type':'FAQPage',mainEntity:Q[p.faq].map(([q,a])=>({'@type':'Question',name:strip(q),acceptedAnswer:{'@type':'Answer',text:strip(a)}}))}):''}</head>
-<body class="n-next">
+${p.body.includes('id="calc-box"')?`<link rel="stylesheet" href="%M%assets/incorporation-result.css?v=${CORE}">\n`:''}${p.css||''}${OPEN?`<script src="%M%assets/ga.js?v=${V.ga}" async></script>\n`:''}${p.dir?ld({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['한택스 NEXT',''],...(p.up?[p.up]:[]),[p.crumb,p.dir]].map(([n,d],i)=>({'@type':'ListItem',position:i+1,name:n,item:BASE+d}))}):ld({'@context':'https://schema.org','@type':'WebSite',name:'한택스 NEXT',url:BASE,publisher:FIRM})}${p.svc?ld({'@context':'https://schema.org','@type':'Service',name:'한택스 NEXT '+p.svc[0],serviceType:p.svc[0],description:p.svc[1],url,areaServed:{'@type':'Country',name:'대한민국'},provider:FIRM}):''}${p.faq?ld({'@context':'https://schema.org','@type':'FAQPage',mainEntity:Q[p.faq].map(([q,a])=>({'@type':'Question',name:strip(q),acceptedAnswer:{'@type':'Answer',text:strip(a)}}))}):''}</head>
+<body class="n-next"${p.tool?` data-tool="${p.tool}"`:''}>
 <a class="n-skip" href="#main">본문으로 바로가기</a>
 <script src="%M%assets/site.js?v=${V.site}"></script>
 <header class="nav">
   <div class="wrap">
-    <a href="${R||'./'}" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="%M%assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"></a>
+    <a href="${R||'./'}" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="%M%assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"><i class="n-logo">NEXT</i></a>
     <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
-      ${NAV.map(([t,h])=>`<a href="%R%${h}" data-loc="menu"${p.nav===h?' aria-current="page"':''}>${t}</a>`).join('\n      ')}
-      <a href="%M%" data-loc="menu">한택스 홈페이지</a>
-      <a href="%R%contact/" class="btn btn-primary" data-loc="menu">상담 신청</a>
+      ${navHtml(p)}
+      <a href="${p.dir==='consult/'?'%R%consult/':consult(svcOf,key)}" class="btn btn-primary" data-loc="menu"${p.dir==='consult/'?' aria-current="page"':''}>상담 신청</a>
     </nav>
   </div>
 </header>
@@ -474,15 +564,17 @@ ${p.body}
 </main>
 
 ${FOOT}
-<div class="n-mbar"><a class="btn btn-primary" href="${bh}" data-loc="bar">${bt}</a></div>
-${p.body.includes('id="calc-box"')?`<script src="%M%assets/incorporation-core.js?v=${CORE}"></script>\n`:''}${p.body.includes('id="setup-box"')?`<script src="%M%assets/setup-core.js?v=${SB.VER}"></script>\n`:''}<script src="%R%next.js?v=${VER}"></script>
+${p.bar?`<div class="n-mbar"><a class="btn btn-primary" href="${p.bar[1]}" data-loc="bar">${p.bar[0]}</a></div>\n`:''}${p.tail?p.tail+'\n':''}${p.body.includes('id="calc-box"')?`<script src="%M%assets/incorporation-core.js?v=${CORE}"></script>\n`:''}${p.body.includes('id="setup-box"')?`<script src="%M%assets/setup-core.js?v=${SB.VER}"></script>\n`:''}<script src="%R%next.js?v=${VER}"></script>
 </body>
 </html>
-`.replace(/href="%R%"/g,`href="${R||'./'}"`).replace(/%R%/g,R).replace(/%M%/g,M);}
+`).replace(/href="%R%"/g,`href="${R||'./'}"`).replace(/%R%/g,R).replace(/%M%/g,M);}
 
-if(!process.env.NEXT_OUT) SB.stamp();
+if(!process.env.NEXT_OUT){
+  for(const f of [...TOOL.map(t=>`tools/${t.src}.html`),'consult/index.html','company-setup/apply.html']){const o=read(f),n=o.replace(/page\/([\w-]+)\.js\?v=\w+/g,(_,k)=>`page/${k}.js?v=${verOf(k)}`);if(n!==o) fs.writeFileSync(path.join(ROOT,f),n);}
+}
+for(const [a,b] of Object.entries(MOVED)){const f=path.join(OUT,a,'index.html');fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,`<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../${b}"><title>상담 신청서로 이동합니다</title></head><body><a href="../${b}">상담 신청서로 이동</a></body></html>\n`);}
 for(const p of P){const f=path.join(OUT,p.dir,'index.html'),s=page(p);fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')!==s) fs.writeFileSync(f,s);}
 const sm=path.join(OUT,'sitemap.xml'),day=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-if(OPEN) fs.writeFileSync(sm,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${P.filter(p=>!p.draft).map(p=>`  <url><loc>${BASE+p.dir}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+if(OPEN) fs.writeFileSync(sm,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${P.filter(p=>!p.draft&&!p.hide&&!p.canon).map(p=>`  <url><loc>${BASE+p.dir}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 else fs.rmSync(sm,{force:true});
 console.log(`한택스 NEXT ${OPEN?'공개판':'미리보기'} ${P.length}쪽 → ${OUT} (${BASE})`);

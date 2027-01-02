@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- next/build.js 가 만든 파일입니다. 직접 고치지 마세요 -->
+<html lang="ko" data-page="calc" data-nobanner>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포괄양수도 자가진단: 법인으로 사업을 넘길 때 | 한택스 NEXT</title>
+<meta name="description" content="개인사업을 법인으로 넘길 때 부가세 없이 넘길 수 있는지, 직원과 영업권은 어떻게 처리할지 질문에 답하며 점검합니다.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="포괄양수도 자가진단: 법인으로 사업을 넘길 때 | 한택스 NEXT">
+<meta property="og:description" content="개인사업을 법인으로 넘길 때 부가세 없이 넘길 수 있는지, 직원과 영업권은 어떻게 처리할지 질문에 답하며 점검합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hantax47.com/next/tools/business-transfer/">
+<meta property="og:image" content="https://www.hantax47.com/next/og.png?v=6">
+<meta property="og:site_name" content="한택스">
+<link rel="icon" href="../../../assets/favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../../style.css?v=37">
+<link rel="stylesheet" href="../../next.css?v=6">
+<style>
+.sim{max-width:720px;margin:0 auto}
+.qbox{background:var(--soft);border-radius:14px;padding:26px 28px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.qtop .step{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+.qtop .back{border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--mute);cursor:pointer;padding:4px}
+.qtop .back:hover{color:var(--blue)}
+.qbar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.qbox h2{font-size:20px;font-weight:800;line-height:1.5;margin:0 0 8px;font-family:var(--sans);letter-spacing:-.01em}
+.qbox .qhelp{font-size:13.5px;line-height:1.75;color:var(--mute);margin-bottom:18px}
+.opts{display:grid;gap:9px}
+.opt{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:14px 16px;
+  font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.res{display:none}
+.verdict{background:var(--navy);color:#fff;border-radius:14px;padding:26px 28px;text-align:center}
+.verdict .lbl{font-size:14px;opacity:.85}
+.verdict .val{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:8px 0 6px;line-height:1.3}
+.verdict .val small{font-size:18px;font-weight:700;opacity:.9}
+.verdict .sub{font-size:14px;opacity:.85;line-height:1.7}
+.verdict.warn{background:#8E2B24}
+.verdict .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.verdict .chips span{font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 12px;background:rgba(255,255,255,.16)}
+.checks .lv{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;margin-left:10px}
+.lv.risk{background:var(--seal-soft);color:var(--seal)}
+.lv.ask{background:var(--soft);color:var(--mute)}
+.checks li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.checks li>div{flex:1}
+.box{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.box h3{font-size:15.5px;color:var(--ink);margin-bottom:10px}
+.box ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.85;color:var(--char)}
+.box li b{color:var(--ink)}
+.box li+li{margin-top:8px}
+.needs li{list-style:none;margin-left:-18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--soft)}
+.needs li:last-child{border-bottom:0}
+.needs .tag{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag.ok{background:var(--blue-soft);color:var(--blue)}
+.tag.no{background:#FDEBEA;color:var(--seal)}
+.tag.ask{background:var(--soft);color:var(--mute)}
+.box .lead2{font-size:13.5px;line-height:1.75;color:var(--mute);margin:-4px 0 12px}
+.checks li{list-style:none;margin-left:-18px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.checks li:last-child{border-bottom:0;padding-bottom:0}
+.checks b{display:block;color:var(--ink);margin-bottom:3px}
+.checks em{font-style:normal;font-size:12px;font-weight:800;color:var(--blue);margin-right:7px}
+.todo li{font-size:14.5px;line-height:1.8}
+.checks span{display:block;font-size:13.5px;color:var(--mute);line-height:1.7;margin-top:4px}
+.restop{display:flex;justify-content:flex-end;margin-bottom:12px}
+.savebtn{border:1px solid var(--blue-line);background:#fff;color:var(--blue);font-family:inherit;
+  font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer}
+.savebtn:hover{background:var(--blue-soft)}
+.savebtn:disabled{opacity:.55;cursor:default}
+.again{margin-top:18px;text-align:center}
+.again button{border:1px solid var(--blue-line);background:#fff;color:var(--blue);font-family:inherit;
+  font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer}
+.again button:hover{background:var(--blue-soft)}
+.ask{margin-top:18px;border:2px solid var(--blue-line);border-radius:14px;padding:22px 24px;text-align:center}
+.ask p{font-size:15.5px;line-height:1.75;color:var(--ink);margin-bottom:14px}
+.ask .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.disc{font-size:13px;color:var(--mute);line-height:1.75;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.disc a{color:var(--blue)}
+.backlink{margin-top:30px;text-align:center;font-size:14px}
+.backlink a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid var(--blue-line);padding-bottom:3px}
+.backlink a:hover{border-color:var(--blue)}
+@media(max-width:660px){
+.qbox{padding:20px 16px}.qbox h2{font-size:18px}
+.verdict{padding:22px 16px}.verdict .val{font-size:25px}
+.box{padding:16px}
+}
+.faq{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
+.faq h3{font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);margin:14px 0 4px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 34px 16px 2px;
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--blue)}
+.faq summary::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;
+  border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);
+  transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.faq details[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+.faq .a{padding:0 10px 18px 2px;font-size:14px;line-height:1.85;color:var(--char)}
+.morelinks{margin-top:30px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.morelinks a{border:1px solid var(--blue-line);border-radius:999px;padding:10px 17px;background:#fff;
+  font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}
+.morelinks a:hover{background:var(--blue-soft)}
+.morelinks a.all{border-color:var(--line);color:var(--mute)}
+.morelinks a.all:hover{background:var(--soft)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한택스 NEXT","item":"https://www.hantax47.com/next/"},{"@type":"ListItem","position":2,"name":"계산기·자가진단","item":"https://www.hantax47.com/next/tools/"},{"@type":"ListItem","position":3,"name":"포괄양수도 자가진단","item":"https://www.hantax47.com/next/tools/business-transfer/"}]}</script>
+</head>
+<body class="n-next" data-tool="business-transfer">
+<a class="n-skip" href="#main">본문으로 바로가기</a>
+<script src="../../../assets/site.js?v=7"></script>
+<header class="nav">
+  <div class="wrap">
+    <a href="../../" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="../../../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"><i class="n-logo">NEXT</i></a>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-0">법인설립</button>
+        <div class="sub" id="sub-0"><a href="../../start/" data-loc="menu"><b>법인설립 안내</b><small>비용부터 설립 이후까지</small></a><a href="../../start/#cost" data-loc="menu"><b>설립비용 및 할인 혜택</b><small>수수료와 기장료 할인</small></a><a href="../../apply/" data-loc="menu"><b>법인설립 신청</b><small>정하신 내용으로 신청서 쓰기</small></a></div></div>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-1">법인전환</button>
+        <div class="sub" id="sub-1"><a href="../../conversion/" data-loc="menu"><b>법인전환 안내</b><small>개인으로 남을 때와 비교</small></a><a href="../../conversion/#ways" data-loc="menu"><b>법인전환 방법</b><small>사업을 옮기는 방법과 특례</small></a><a href="../../conversion/#cases" data-loc="menu"><b>법인전환 분석 사례</b><small>가상 사례로 보는 차이</small></a></div></div>
+      <div class="has-sub on"><button type="button" aria-expanded="false" aria-controls="sub-2">계산기·자가진단</button>
+        <div class="sub" id="sub-2"><a href="../../tools/setup/" data-loc="menu"><b>법인설립 비용 계산기</b></a><a href="../../tools/startup/" data-loc="menu"><b>창업감면 자가진단</b></a><a href="../../tools/conversion/" data-loc="menu"><b>법인전환 계산기</b></a><a href="../../tools/business-transfer/" data-loc="menu" aria-current="page"><b>포괄양수도 자가진단</b></a><a href="../../tools/goodwill/" data-loc="menu"><b>영업권 계산기</b></a></div></div>
+      <a href="../../guide/" data-loc="menu">법인 가이드</a>
+      <a href="../../progress/" data-loc="menu">진행현황 <em class="n-ex">예시</em></a>
+      <a href="../../consult/?service=conversion&amp;from=next/tools/business-transfer" class="btn btn-primary" data-loc="menu">상담 신청</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="n-back"><a href="../../conversion/" id="n-back">← <span>법인전환 안내로 돌아가기</span></a></p><span class="eyebrow">포괄양수도</span>
+    <h1>사업 포괄양수도,<br>놓친 것은 없을까요?</h1>
+    <p class="lead">사업을 통째로 넘기거나 넘겨받을 때 놓치기 쉬운 것을 질문 몇 개로 점검합니다. 부가가치세 포괄양수도 요건과 세금계산서, 직원 퇴직금·연차 승계, 영업권 세무처리까지 확인할 항목과 해야 할 일을 정리해 드립니다. 사업을 파는 사람은 양도자, 사는 사람은 양수자로 적었습니다.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sim">
+      <div class="qbox" id="qbox">
+        <div class="qtop"><span class="step" id="q-step"></span><button type="button" class="back" id="q-back">이전 질문</button></div>
+        <div class="qbar"><i id="q-bar"></i></div>
+        <h2 id="q-title"></h2>
+        <p class="qhelp" id="q-help"></p>
+        <div class="opts" id="q-opts"></div>
+      </div>
+
+      <div class="res" id="res">
+        <div class="restop"><button type="button" class="savebtn" id="save-img">이미지 복사·저장</button></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="box">
+          <h3>부가가치세 포괄양수도 판단</h3>
+          <p class="lead2">사업장별로 사업에 관한 모든 권리와 의무를 넘겨야 포괄양수도로 보고, 그때는 세금계산서를 발급하지 않습니다.</p>
+          <ul class="needs" id="vat"></ul>
+        </div>
+        <div class="box" id="check-box">
+          <h3 id="check-title">확인할 항목</h3>
+          <p class="lead2"><b>위험</b>은 그대로 두면 세금이나 분쟁이 생길 수 있는 항목이고, <b>확인</b>은 자료를 보고 판단해야 하는 항목입니다.</p>
+          <ul class="checks" id="checks"></ul>
+        </div>
+        <div class="box">
+          <h3>해야 할 일</h3>
+          <ul class="todo" id="todo"></ul>
+        </div>
+        <div class="again"><button type="button" id="restart">처음부터 다시 하기</button></div>
+        <div class="ask">
+          <p><b>포괄양수도는 계약서를 쓰기 전에 점검해야 합니다.</b><br>세금계산서 처리, 직원 퇴직금 정산, 영업권 금액과 원천징수까지 계약서에 맞게 정리해 드립니다.</p>
+          <div class="btns"><a href="../../consult/?service=conversion&amp;from=next/tools/business-transfer" class="btn btn-primary" id="n-ask" data-loc="tools-business-transfer">법인전환 상담 신청하기</a><a href="../../conversion/" class="btn btn-ghost" data-loc="tools-business-transfer">법인전환 안내로 돌아가기</a></div>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>포괄양수도면 왜 세금계산서를 발급하지 않나요?</summary>
+          <div class="a">부가가치세법은 사업장별로 그 사업에 관한 모든 권리와 의무를 넘기는 것을 재화의 공급으로 보지 않습니다. 그래서 양도자는 부가세를 내지 않고, 양수자도 큰 부가세를 미리 냈다가 돌려받을 필요가 없습니다. 계약서 이름보다 실제로 무엇을 넘겼는지로 판단합니다.</div>
+        </details>
+        <details>
+          <summary>포괄양수도인지 애매하면 어떻게 하나요?</summary>
+          <div class="a">양수자가 대가를 줄 때 부가세를 떼어 직접 세무서에 내는 대리납부를 쓰면 됩니다. 이때는 세금계산서를 발급하고, 양수자는 낸 부가세를 매입세액으로 공제받습니다. 포괄양수도로 인정되지 않을 때 양도자에게 부가세와 가산세가 나오는 위험을 막을 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>미수금이나 미지급금은 빼고 넘겨도 되나요?</summary>
+          <div class="a">됩니다. 다만 빼도 되는 미수금·미지급금은 일반 거래 밖에서 생긴 채권·채무를 말하고, 사업과 관계없는 토지·건물도 뺄 수 있습니다. 외상매출금이나 외상매입금처럼 거래처와의 채권·채무까지 빼면 포괄 승계로 보지 않을 수 있으니, 빼는 항목은 계약서 별지에 정확히 적어 두세요.</div>
+        </details>
+        <details>
+          <summary>면세사업자가 사업을 넘길 때도 포괄양수도를 따지나요?</summary>
+          <div class="a">따지지 않아도 됩니다. 학원, 병·의원처럼 부가세가 면제되는 사업은 그 사업에 쓰던 자산을 넘길 때도 부가세가 없어 세금계산서를 발급하지 않습니다. 과세와 면세를 함께 하는 사업이면 과세사업 부분만 포괄양수도 요건을 봅니다. 다만 직원 승계, 영업권, 법인전환 이월과세는 똑같이 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>사업 대출도 넘길 수 있나요?</summary>
+          <div class="a">넘길 수 있지만 은행(채권자)이 동의해야 합니다. 계약서에만 적고 은행 동의가 없으면 양도자가 계속 갚아야 하고, 법인으로 넘기면 은행 심사를 다시 받으며 대표님 연대보증을 요구하는 경우가 많습니다. 정책자금은 승계가 안 될 수도 있습니다. 대출을 넘기지 않고 양도자가 떠안으면 포괄양수도로 볼지 해석이 갈리고, 사업을 넘긴 뒤의 이자는 비용으로 인정받기 어렵습니다. 승계하는 대출은 잔액만큼 양수 대가에서 뺍니다.</div>
+        </details>
+        <details>
+          <summary>직원 퇴직금은 어떻게 넘기나요?</summary>
+          <div class="a">두 가지 방법이 있습니다. 넘기기 전에 퇴직금을 정산하려면 직원이 스스로 사직하고 다시 입사하는 데 동의해야 근속기간이 끊깁니다. 근속기간을 이어서 넘기면 양수자가 나중에 전체 기간 퇴직금을 주므로, 그동안 쌓인 퇴직금만큼 양수 대가에서 빼거나 부채로 넘겨받습니다. 남은 연차도 같은 원리라, 퇴사 처리를 하면서 수당으로 정산하면 양수자에게는 새로 입사한 것으로 보아 근속기간과 연차가 처음부터 다시 시작됩니다.</div>
+        </details>
+        <details>
+          <summary>영업권(권리금)은 세금이 어떻게 되나요?</summary>
+          <div class="a">개인이 영업권만 넘기고 받은 돈은 기타소득으로, 받은 금액의 60%를 경비로 빼 줍니다. 대가를 주는 사업자는 받는 금액의 8.8%를 원천징수합니다. 사업용 토지나 건물과 함께 넘기면 양도소득세로 계산합니다. 양수자는 영업권을 무형자산으로 올려 5년 동안 나눠 비용으로 처리하고, 포괄양수도가 아니면 영업권 대가에도 부가세가 붙습니다.</div>
+        </details>
+        <details>
+          <summary>시설권리금과 영업권리금은 어떻게 다른가요?</summary>
+          <div class="a">시설권리금은 인테리어, 시설, 집기처럼 눈에 보이는 시설을 넘기는 대가이고, 영업권리금은 단골과 거래처, 노하우, 상권과 입지(바닥권리금)처럼 보이지 않는 가치의 대가입니다. 시설권리금은 사업용 자산을 판 것이라 기타소득 원천징수 대상이 아니고, 양도자가 복식부기의무자면 사업소득에 들어갑니다. 양수자는 시설장치나 비품으로 올려 감가상각합니다. 영업권리금은 기타소득(받은 금액의 60% 경비)이라 받을 때 8.8%를 원천징수하고, 양수자는 영업권으로 올려 5년 동안 나눠 비용으로 처리합니다. 포괄양수도가 아니면 둘 다 부가세가 붙으니 계약서에 금액을 나눠 적어 두세요.</div>
+        </details>
+        <details>
+          <summary>법인전환 때 양도소득세를 미룰 수 있나요?</summary>
+          <div class="a">사업용 부동산이 있으면 양도소득세 이월과세를 받을 수 있습니다. 개인사업자가 발기인이 되어 개인사업의 순자산가액(시가 기준, 영업권 제외) 이상을 자본금으로 내 법인을 세우고, 설립일부터 3개월 안에 사업을 포괄적으로 넘겨야 합니다. 주택과 주점 같은 소비성서비스업은 제외되고, 5년 안에 사업을 그만두거나 주식을 절반 이상 처분하면 미룬 세금을 냅니다.</div>
+        </details>
+        <details>
+          <summary>양도자의 밀린 세금을 양수자가 내야 하나요?</summary>
+          <div class="a">가족이나 대표님 법인처럼 특수관계인이 넘겨받거나, 세금을 피하려고 넘겨받은 경우에는 양도자의 사업 관련 체납 세금을 넘겨받은 재산 한도에서 대신 낼 수 있습니다(제2차 납세의무). 거래 전에 양도자의 납세증명서를 받아 두시는 것이 안전합니다.</div>
+        </details>
+        <details>
+          <summary>넘겨받은 직원으로 고용 세액공제를 받을 수 있나요?</summary>
+          <div class="a">받지 못합니다. 사업을 넘겨받으면서 승계한 직원은 직전 연도부터 있던 인원으로 계산해 증가 인원에서 빠집니다. 개인사업자를 법인으로 전환한 경우도 같고, 넘겨받은 뒤 새로 뽑은 인원만 통합고용세액공제 대상이 됩니다.</div>
+        </details>
+      </div>
+
+      <p class="disc">
+        · 답해 주신 내용으로 짚어 본 간이 점검입니다. 실제 판단은 계약서와 장부, 직원 현황을 보고 합니다.<br>
+        · 부가가치세법 제10조와 시행령 제23조, 제52조(대리납부), 국세기본법 제41조(사업양수인의 제2차 납세의무), 조세특례제한법 제32조(법인전환 이월과세) 등 2027년 기준으로 만들었습니다.<br>
+        · 직원 승계와 퇴직금, 연차는 근로기준법과 판례의 일반 원칙입니다. 개별 사안은 노무 검토가 필요합니다.
+      </p>
+
+      <div class="more">
+        <a href="../../../column/business-transfer-staff.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>사업 포괄양수도, 직원은 어떻게 넘기나요?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+        <a href="../../../column/company-setup-check.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>법인 설립 전에 세무사랑 먼저 상담해야 하는 이유는?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+        <a href="../../../column/restaurant-incorporation.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>매출 5억 음식점, 법인으로 바꾸면 세금이 얼마나 달라지나요?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+      </div>
+
+      <div class="morelinks"><a href="../../tools/setup/">법인설립 비용 계산기</a><a href="../../tools/startup/">창업감면 자가진단</a><a href="../../tools/conversion/">법인전환 계산기</a><a href="../../tools/goodwill/">영업권 계산기</a><a href="../../tools/" class="all">계산기 모두 보기</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-info">
+      <img src="../../../assets/logo.png?v=2" alt="HanTax Story" width="130" height="40">
+      <p><b>한택스는 나이스원세무법인 스마트지점의 브랜드명입니다.</b><br>대표 한진식 세무사 · 서울특별시 영등포구 63로 32(여의도동 61-4), 1211호 라이프콤비빌딩<br>사업자등록번호 394-85-01876 · 전화 0507-1361-6622<br>등기 전 세무 검토와 사업자등록은 한택스가, 법인등기는 협력 법무법인이 맡습니다.</p>
+    </div>
+    <div class="foot-cols">
+      <div><b>서비스</b><a href="../../start/" data-loc="footer">법인설립</a><a href="../../conversion/" data-loc="footer">법인전환</a><a href="../../progress/" data-loc="footer">진행현황 예시</a></div>
+      <div><b>알아보기</b><a href="../../tools/" data-loc="footer">계산기·자가진단</a><a href="../../guide/" data-loc="footer">법인 가이드</a><a href="../../../" data-loc="footer" target="_blank" rel="noopener">한택스 공식 홈페이지<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
+      <div><b>문의</b><a href="../../consult/?from=next/home" data-loc="footer">상담 신청</a><a href="../../apply/?from=next/home" data-loc="footer">법인설립 신청</a><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="footer">카카오톡 상담</a><a href="tel:0507-1361-6622" data-loc="footer">전화 상담</a><a href="../../../privacy/" data-loc="footer" target="_blank" rel="noopener">개인정보처리방침<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
+    </div>
+  </div>
+  <div class="copy">공개 전 미리보기입니다. 일반적인 안내이며, 실제 세금과 절차는 사실관계에 따라 달라질 수 있습니다.<br>© 2027 HanTax</div>
+</footer>
+<div class="n-mbar"><a class="btn btn-primary" href="../../consult/?service=conversion&amp;from=next/tools/business-transfer" data-loc="bar">법인전환 상담 신청하기</a></div>
+<script>window.NEXT_TO={"startup":"../startup/","goodwill":"../goodwill/"};</script>
+<script src="../../../assets/page/business-transfer.js?v=a0ced6cb"></script>
+<script src="../../../assets/save-image.js?v=3"></script>
+<script>
+HantaxImage.attach(
+  document.getElementById('save-img'),
+  ()=>document.getElementById('res'),
+  ()=>({ title:'사업 포괄양수도 점검 결과', sub:({conv:'개인사업자를 대표님 법인으로 넘기는 법인전환',family:'가족·친척에게 넘기는 사업양도',third:'관계없는 사람과의 사업양수도'}[answers.type]||'')+' · 간이 점검', filename:'한택스_포괄양수도점검' })
+);
+</script>
+<script src="../../next.js?v=6"></script>
+</body>
+</html>

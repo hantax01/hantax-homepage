@@ -11,7 +11,7 @@
 <meta property="og:description" content="법인을 만들기 전 세금 검토부터 설립과 전환, 이후 세무관리까지. 여의도 한택스의 법인설립·개인사업자 법인전환 안내입니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.hantax47.com/next/">
-<meta property="og:image" content="https://www.hantax47.com/next/og.png?v=5">
+<meta property="og:image" content="https://www.hantax47.com/next/og.png?v=6">
 <meta property="og:site_name" content="한택스">
 <link rel="icon" href="../assets/favicon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css?v=37">
-<link rel="stylesheet" href="next.css?v=5">
+<link rel="stylesheet" href="next.css?v=6">
 <link rel="stylesheet" href="../assets/incorporation-result.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"한택스 NEXT","url":"https://www.hantax47.com/next/","publisher":{"@type":"AccountingService","name":"나이스원세무법인 스마트지점 (한택스)","url":"https://www.hantax47.com/","telephone":"0507-1361-6622","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울특별시","addressLocality":"영등포구","streetAddress":"63로 32, 1211호 (여의도동, 라이프콤비빌딩)"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"법인 이름만 정했는데 상담할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 하시려는 사업과 생각하시는 지역만 알려 주셔도 됩니다. 상호나 자본금을 정하지 않으셨다면 상담에서 함께 정리합니다."}},{"@type":"Question","name":"등기와 사업자등록은 누가 맡나요?","acceptedAnswer":{"@type":"Answer","text":"법인등기는 협력 법무법인이 맡고, 한택스는 등기 전 세무 검토와 사업자등록을 맡습니다. 맡기실 범위와 비용은 시작하기 전에 견적으로 확인하십니다."}},{"@type":"Question","name":"개인사업자인데 새로 법인을 세우는 것과 법인전환은 다른가요?","acceptedAnswer":{"@type":"Answer","text":"다릅니다. 지금 하시는 사업을 법인으로 옮기면 거래처 계약, 직원, 차량과 대출까지 함께 옮길지 정해야 합니다. 지금 사업은 그대로 두고 다른 사업을 법인으로 시작하시면 법인설립 쪽을 보시면 됩니다."}},{"@type":"Question","name":"법인에 남는 돈도 제가 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"회사 돈과 대표님 개인 돈은 나누어 보셔야 합니다. 대표님은 급여나 배당으로 받으셔야 하고, 그때 세금이 붙습니다. 생활비로 필요한 금액부터 정하시면 비교하기 쉽습니다."}}]}</script>
@@ -29,15 +29,18 @@
 <script src="../assets/site.js?v=7"></script>
 <header class="nav">
   <div class="wrap">
-    <a href="./" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"></a>
+    <a href="./" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"><i class="n-logo">NEXT</i></a>
     <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
-      <a href="start/" data-loc="menu">법인설립</a>
-      <a href="conversion/" data-loc="menu">법인전환</a>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-0">법인설립</button>
+        <div class="sub" id="sub-0"><a href="start/" data-loc="menu"><b>법인설립 안내</b><small>비용부터 설립 이후까지</small></a><a href="start/#cost" data-loc="menu"><b>설립비용 및 할인 혜택</b><small>수수료와 기장료 할인</small></a><a href="apply/" data-loc="menu"><b>법인설립 신청</b><small>정하신 내용으로 신청서 쓰기</small></a></div></div>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-1">법인전환</button>
+        <div class="sub" id="sub-1"><a href="conversion/" data-loc="menu"><b>법인전환 안내</b><small>개인으로 남을 때와 비교</small></a><a href="conversion/#ways" data-loc="menu"><b>법인전환 방법</b><small>사업을 옮기는 방법과 특례</small></a><a href="conversion/#cases" data-loc="menu"><b>법인전환 분석 사례</b><small>가상 사례로 보는 차이</small></a></div></div>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-2">계산기·자가진단</button>
+        <div class="sub" id="sub-2"><a href="tools/setup/" data-loc="menu"><b>법인설립 비용 계산기</b></a><a href="tools/startup/" data-loc="menu"><b>창업감면 자가진단</b></a><a href="tools/conversion/" data-loc="menu"><b>법인전환 계산기</b></a><a href="tools/business-transfer/" data-loc="menu"><b>포괄양수도 자가진단</b></a><a href="tools/goodwill/" data-loc="menu"><b>영업권 계산기</b></a></div></div>
       <a href="guide/" data-loc="menu">법인 가이드</a>
-      <a href="progress/" data-loc="menu">진행현황</a>
-      <a href="../" data-loc="menu">한택스 홈페이지</a>
-      <a href="contact/" class="btn btn-primary" data-loc="menu">상담 신청</a>
+      <a href="progress/" data-loc="menu">진행현황 <em class="n-ex">예시</em></a>
+      <a href="consult/?from=next/home" class="btn btn-primary" data-loc="menu">상담 신청</a>
     </nav>
   </div>
 </header>
@@ -87,35 +90,36 @@
   <p class="toolall"><a href="progress/">진행 예시 자세히 보기</a></p></div></section>
 <section class="sec" id="after"><div class="wrap n-hb"><div><div class="n-hd"><span class="eyebrow">설립 이후 관리</span><h2>법인설립이 끝나면,<br><em>본격적인 세무관리가 시작됩니다.</em></h2></div>
   <div class="n-hbl" data-tabs role="group" aria-label="한택스북 화면 고르기"><button type="button" aria-pressed="true" data-for="hb-biz"><b>매출과 매입 관리</b><span>홈택스에서 조회되는 매출과 지출을 작년 같은 달과 비교합니다.</span></button><button type="button" aria-pressed="false" data-for="hb-pnl-detail"><b>월별 손익 확인 <em>매달 결산</em></b><span>매달 결산한 손익계산서로 그달에 남은 이익을 봅니다.</span></button><button type="button" aria-pressed="false" data-for="hb-tax"><b>예상 세금 확인</b><span>부가세와 법인세로 얼마를 준비해야 하는지 계산 근거와 함께 봅니다.</span></button><button type="button" aria-pressed="false" data-for="hb-ar"><b>미수금 관리 <em>매달 결산</em></b><span>거래처별로 받지 못한 금액과 오래된 외상을 봅니다.</span></button><button type="button" aria-pressed="false" data-for="hb-pay"><b>직원 및 급여 관리</b><span>직원 명부와 이달 급여, 급여대장을 확인합니다.</span></button><button type="button" aria-pressed="false" data-for="hb-home"><b>세무일정과 준비사항 안내</b><span>다가오는 신고와 담당자가 요청한 자료를 첫 화면에서 안내합니다.</span></button></div>
-  </div><div class="n-hbp"><figure class="n-ph" id="hb-biz"><img src="../assets/htb/biz.webp" alt="한택스북 대시보드 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-pnl-detail" hidden><img src="../assets/htb/pnl-detail.webp" alt="한택스북 재무제표 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-tax" hidden><img src="../assets/htb/tax.webp" alt="한택스북 예상세금 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-ar" hidden><img src="../assets/htb/ar.webp" alt="한택스북 외상잔액 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-pay" hidden><img src="../assets/htb/pay.webp" alt="한택스북 이달급여 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-home" hidden><img src="../assets/htb/home.webp" alt="한택스북 홈 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><p class="shot-note">실제 한택스북 화면 · 가상 업체 자료</p></div><div class="n-hbn"><p class="n-note">한택스에 기장을 맡기신 회사가 쓰는 화면입니다. <b>매달 결산</b> 표시가 있는 화면은 통장과 카드를 연결해 매달 결산까지 맡기신 회사가 보실 수 있습니다. 기장료는 설립·전환 비용과 별도입니다.</p><div class="btns"><a class="btn btn-primary" href="../hantaxbook/" data-svc="hb" data-loc="next-home">한택스북 자세히 보기</a><a class="btn btn-ghost" href="../bookkeeping/" data-svc="book" data-loc="next-home">세무기장 서비스 보기</a></div></div></div></section>
+  </div><div class="n-hbp"><figure class="n-ph" id="hb-biz"><img src="../assets/htb/biz.webp" alt="한택스북 대시보드 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-pnl-detail" hidden><img src="../assets/htb/pnl-detail.webp" alt="한택스북 재무제표 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-tax" hidden><img src="../assets/htb/tax.webp" alt="한택스북 예상세금 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-ar" hidden><img src="../assets/htb/ar.webp" alt="한택스북 외상잔액 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-pay" hidden><img src="../assets/htb/pay.webp" alt="한택스북 이달급여 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><figure class="n-ph" id="hb-home" hidden><img src="../assets/htb/home.webp" alt="한택스북 홈 화면, 가상 업체의 예시 자료" width="600" height="1298" loading="lazy"></figure><p class="shot-note">실제 한택스북 화면 · 가상 업체 자료</p></div><div class="n-hbn"><p class="n-note">한택스에 기장을 맡기신 회사가 쓰는 화면입니다. <b>매달 결산</b> 표시가 있는 화면은 통장과 카드를 연결해 매달 결산까지 맡기신 회사가 보실 수 있습니다. 기장료는 설립·전환 비용과 별도입니다.</p><div class="btns"><a class="btn btn-primary" href="../hantaxbook/" data-svc="hb" data-loc="next-home" target="_blank" rel="noopener">한택스북 자세히 보기<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a><a class="btn btn-ghost" href="../bookkeeping/" data-svc="book" data-loc="next-home" target="_blank" rel="noopener">세무기장 서비스 보기<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div></div></div></section>
 <section class="sec soft" id="tax-accountant"><div class="wrap row n-prof">
   <figure><img src="../assets/photo1.png" alt="한진식 세무사" width="446" height="441" loading="lazy"><figcaption><b>한진식 세무사</b><span>나이스원세무법인 스마트지점 대표</span></figcaption></figure>
-  <div><span class="eyebrow">담당 세무사</span><h2>대표님에게 실질적인<br>도움이 되고 싶습니다.</h2><p>세무사 일을 하며 오래 고민한 것은 하나였습니다. 어떻게 하면 사장님들에게 실질적인 도움이 될 수 있을까.</p><p>법인을 만드는 일도 마찬가지입니다. 등기를 마치는 것보다, 왜 법인이 필요한지와 만든 뒤에 회사를 어떻게 꾸려 가실지를 먼저 여쭤봅니다.</p>
-    <ul class="n-cv"><li>2010년 제47회 세무사시험 합격</li><li>연세대학교 법무대학원 조세전공 수료</li><li>서울 여의도에서 500여 회사의 세무를 맡고 있습니다</li></ul>
-    <a class="btn btn-ghost" href="../about/" data-loc="next-profile">담당 세무사 자세히 보기</a></div></div></section>
+  <div><span class="eyebrow">담당 세무사</span><h2>대표님에게 실질적인<br>도움이 되고 싶습니다.</h2><p>세무사 일을 하며 오래 고민한 것은 하나였습니다. 어떻게 하면 사장님들에게 실질적인 도움이 될 수 있을까.</p>
+    <details class="n-fold n-pf" data-wide><summary>담당 세무사 소개 더 보기</summary><p>법인을 만드는 일도 마찬가지입니다. 등기를 마치는 것보다, 왜 법인이 필요한지와 만든 뒤에 회사를 어떻게 꾸려 가실지를 먼저 여쭤봅니다.</p>
+    <ul class="n-cv"><li>2010년 제47회 세무사시험 합격</li><li>연세대학교 법무대학원 조세전공 수료</li><li>서울 여의도에서 500여 회사의 세무를 맡고 있습니다</li></ul></details>
+    <a class="btn btn-ghost" href="../about/" data-loc="next-profile" target="_blank" rel="noopener">담당 세무사 자세히 보기<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div></div></section>
 <section class="sec" id="faq"><div class="wrap n-mid"><h2>자주 묻는 질문</h2><div class="faq"><details><summary>법인 이름만 정했는데 상담할 수 있나요?</summary><p>네. 하시려는 사업과 생각하시는 지역만 알려 주셔도 됩니다. 상호나 자본금을 정하지 않으셨다면 상담에서 함께 정리합니다.</p></details>
 <details><summary>등기와 사업자등록은 누가 맡나요?</summary><p>법인등기는 협력 법무법인이 맡고, 한택스는 등기 전 세무 검토와 사업자등록을 맡습니다. 맡기실 범위와 비용은 시작하기 전에 견적으로 확인하십니다.</p></details>
 <details><summary>개인사업자인데 새로 법인을 세우는 것과 법인전환은 다른가요?</summary><p>다릅니다. 지금 하시는 사업을 법인으로 옮기면 거래처 계약, 직원, 차량과 대출까지 함께 옮길지 정해야 합니다. 지금 사업은 그대로 두고 다른 사업을 법인으로 시작하시면 법인설립 쪽을 보시면 됩니다.</p></details>
 <details><summary>법인에 남는 돈도 제가 쓸 수 있나요?</summary><p>회사 돈과 대표님 개인 돈은 나누어 보셔야 합니다. 대표님은 급여나 배당으로 받으셔야 하고, 그때 세금이 붙습니다. 생활비로 필요한 금액부터 정하시면 비교하기 쉽습니다.</p></details></div></div></section>
-<section class="cta"><div class="wrap"><h2>아직 정하지 못하셨어도<br><em>괜찮습니다.</em></h2><p>상담에서 지금 상황부터 함께 정리합니다. 회원가입은 필요 없습니다.</p><div class="btns"><a class="btn btn-primary" href="../consult/?service=setup&amp;from=next/home" data-loc="end">법인설립 상담 신청</a><a class="btn btn-ghost" href="../consult/?service=conversion&amp;from=next/home" data-loc="end">법인전환 상담 신청</a></div></div></section>
+<section class="cta"><div class="wrap"><h2>아직 정하지 못하셨어도<br><em>괜찮습니다.</em></h2><p>상담에서 지금 상황부터 함께 정리합니다. 회원가입은 필요 없습니다.</p><div class="btns"><a class="btn btn-primary" href="consult/?service=setup&amp;from=next/home" data-loc="end">법인설립 상담 신청</a><a class="btn btn-ghost" href="consult/?service=conversion&amp;from=next/home" data-loc="end">법인전환 상담 신청</a></div></div></section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div class="foot-info">
       <img src="../assets/logo.png?v=2" alt="HanTax Story" width="130" height="40">
-      <p><b>한택스는 나이스원세무법인 스마트지점의 브랜드명입니다.</b><br>대표 한진식 세무사 · 서울특별시 영등포구 63로 32(여의도동 61-4), 1211호 라이프콤비빌딩<br>사업자등록번호 394-85-01876 · 전화 0507-1361-6622</p>
+      <p><b>한택스는 나이스원세무법인 스마트지점의 브랜드명입니다.</b><br>대표 한진식 세무사 · 서울특별시 영등포구 63로 32(여의도동 61-4), 1211호 라이프콤비빌딩<br>사업자등록번호 394-85-01876 · 전화 0507-1361-6622<br>등기 전 세무 검토와 사업자등록은 한택스가, 법인등기는 협력 법무법인이 맡습니다.</p>
     </div>
     <div class="foot-cols">
-      <div><b>서비스</b><a href="../bookkeeping/" data-loc="footer">세무기장</a><a href="../company-setup/" data-loc="footer">법인설립·법인전환</a><a href="../hantaxbook/" data-loc="footer">한택스북</a><a href="../hantaxbook-one/" data-loc="footer">한택스북 ONE</a><a href="../hantaxbook-view/" data-loc="footer">한택스북 VIEW</a><a href="../year-end/" data-loc="footer">연말정산 대행 (LINK)</a><a href="../tax-review/" data-loc="footer">세무진단·경정청구</a><a href="../tax-audit/" data-loc="footer">세무조사·소명 대응</a><a href="../property-tax/" data-loc="footer">양도·상속·증여</a></div>
-      <div><b>알아보기</b><a href="../tools/" data-loc="footer">세금 계산기</a><a href="../column/" data-loc="footer">세무칼럼</a><a href="../faq/" data-loc="footer">자주 묻는 질문</a><a href="../about/" data-loc="footer">대표 세무사 소개</a><a href="http://blog.naver.com/hantax47" target="_blank" rel="noopener" data-loc="footer">네이버 블로그</a><a href="https://www.instagram.com/hantax47" target="_blank" rel="noopener" data-loc="footer">인스타그램</a></div>
-      <div><b>문의</b><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="footer">카카오톡 상담</a><a href="tel:0507-1361-6622" data-loc="footer">전화 상담</a><a href="../consult/" data-loc="footer">상담 신청서</a><a href="https://book.hantax47.com/login" target="_blank" rel="noopener" data-loc="footer">한택스북 로그인</a><a href="../privacy/" data-loc="footer">개인정보처리방침</a></div>
+      <div><b>서비스</b><a href="start/" data-loc="footer">법인설립</a><a href="conversion/" data-loc="footer">법인전환</a><a href="progress/" data-loc="footer">진행현황 예시</a></div>
+      <div><b>알아보기</b><a href="tools/" data-loc="footer">계산기·자가진단</a><a href="guide/" data-loc="footer">법인 가이드</a><a href="../" data-loc="footer" target="_blank" rel="noopener">한택스 공식 홈페이지<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
+      <div><b>문의</b><a href="consult/?from=next/home" data-loc="footer">상담 신청</a><a href="apply/?from=next/home" data-loc="footer">법인설립 신청</a><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="footer">카카오톡 상담</a><a href="tel:0507-1361-6622" data-loc="footer">전화 상담</a><a href="../privacy/" data-loc="footer" target="_blank" rel="noopener">개인정보처리방침<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
     </div>
   </div>
   <div class="copy">공개 전 미리보기입니다. 일반적인 안내이며, 실제 세금과 절차는 사실관계에 따라 달라질 수 있습니다.<br>© 2027 HanTax</div>
 </footer>
-<div class="n-mbar"><a class="btn btn-primary" href="contact/" data-loc="bar">상담 신청하기</a></div>
+<div class="n-mbar"><a class="btn btn-primary" href="consult/?from=next/home" data-loc="bar">상담 신청하기</a></div>
 <script src="../assets/incorporation-core.js?v=2"></script>
-<script src="next.js?v=5"></script>
+<script src="next.js?v=6"></script>
 </body>
 </html>

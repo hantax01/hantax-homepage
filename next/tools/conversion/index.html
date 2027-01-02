@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- next/build.js 가 만든 파일입니다. 직접 고치지 마세요 -->
+<html lang="ko" data-page="calc" data-nobanner>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법인전환 계산기: 개인사업자와 법인 비교 | 한택스 NEXT</title>
+<meta name="description" content="개인사업자로 남을 때와 법인으로 바꿔 대표 연봉을 정할 때의 세금과 4대보험, 실수령액을 계산 과정까지 보여 드립니다.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="법인전환 계산기: 개인사업자와 법인 비교 | 한택스 NEXT">
+<meta property="og:description" content="개인사업자로 남을 때와 법인으로 바꿔 대표 연봉을 정할 때의 세금과 4대보험, 실수령액을 계산 과정까지 보여 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hantax47.com/next/tools/conversion/">
+<meta property="og:image" content="https://www.hantax47.com/next/og.png?v=6">
+<meta property="og:site_name" content="한택스">
+<link rel="icon" href="../../../assets/favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../../style.css?v=37">
+<link rel="stylesheet" href="../../next.css?v=6">
+<link rel="stylesheet" href="../../../assets/incorporation-result.css?v=2">
+<style>
+#digest{margin-bottom:24px}.rednote{margin-top:7px;font-size:13px;line-height:1.7;color:var(--char)}.rtable .need{color:var(--seal);font-weight:700}.rtable .need small{display:block}#w-redc #w-redo:not([hidden]){margin-top:12px}
+.sim{max-width:900px;margin:0 auto}
+.sim-in{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;background:var(--soft);border-radius:14px;padding:26px 28px}
+.sim-in .fw{grid-column:1/-1}
+.sim label{display:block;font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:7px}
+.help{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;
+  border:1px solid var(--blue-line);border-radius:50%;background:#fff;color:var(--blue);
+  font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;cursor:pointer;vertical-align:1px}
+.help:hover{background:var(--blue-soft)}
+.helpbox{display:none;margin-top:9px;background:var(--blue-soft);border-radius:8px;padding:12px 14px;
+  font-size:12.5px;line-height:1.7;color:var(--char)}
+.helpbox.on{display:block}
+.helpbox b{display:block;color:var(--ink);margin-bottom:3px}
+.helpbox+.helpbox{margin-top:8px}
+.sim label small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:5px}
+.sim input,.sim select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.sim input:focus,.sim select:focus{outline:none;border-color:var(--blue)}
+.sim .chkline{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;margin:0;cursor:pointer}
+.sim .chkline input{width:18px;height:18px;padding:0;accent-color:var(--blue);flex:none}
+.unit{position:relative}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13.5px;color:var(--mute)}
+.unit input{padding-right:44px;text-align:right}
+.simbtn{width:100%;justify-content:center;margin-top:22px;font-size:16px;padding:16px}
+.res{display:none;margin-top:36px}
+.res h2{font-size:20px;margin-bottom:6px}
+.modetab{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:18px}
+.modetab button{border:0;background:none;padding:9px 18px;border-radius:99px;font-size:13.5px;font-weight:700;color:var(--mute);cursor:pointer;font-family:inherit}
+.modetab button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(11,30,63,.12)}
+.rtable .rate td{color:var(--char);font-weight:700}
+.rtable .rate small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px}
+.res .sub{font-size:14px;color:var(--mute);margin-bottom:18px}
+.rtable{width:100%;border-collapse:collapse;font-size:14.5px}
+.rtable th,.rtable td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:right}
+.rtable th:first-child,.rtable td:first-child{text-align:left;color:var(--char)}
+.rtable thead th{background:var(--soft);font-size:13.5px;color:var(--ink);border-bottom:2px solid var(--line)}
+.rtable .best{background:var(--blue-soft)}
+.rtable .tot td{font-weight:800;color:var(--ink);border-bottom:2px solid var(--line)}
+.rtable .diff td{color:var(--blue);font-weight:700}
+.rtable .diff small{display:block;font-size:11.5px;font-weight:600;margin-top:2px;opacity:.85}
+.rtable .diff td.neg{color:var(--seal)}
+.rtable .gap td{padding:0;height:14px;border:0}
+.rtable .cash td{font-weight:700;color:var(--ink)}
+.verdict{background:var(--soft);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 22px;margin-top:24px;font-size:15.5px;line-height:1.8;color:var(--ink)}
+.verdict b{color:var(--blue)}
+.slide{display:none;background:var(--soft);border-radius:14px;padding:24px 28px}
+.slnote{margin-top:16px;font-size:13px;color:var(--mute)}
+.slnote a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.slide .sl{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.slide .sl:last-child{margin-bottom:0}
+.slide .sl label{width:110px;margin:0;font-size:14px}
+.slide .sl input{flex:1;accent-color:var(--blue)}
+.slide .sl b{width:130px;text-align:right;font-size:15px;color:var(--blue)}
+.reshead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+.res .reshead h2{margin-bottom:4px}
+.res .reshead .sub{margin-bottom:0}
+.savebtn{border:1px solid var(--blue-line);background:#fff;color:var(--blue);font-family:inherit;
+  font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer}
+.savebtn:hover{background:var(--blue-soft)}
+.savebtn:disabled{opacity:.55;cursor:default}
+.backlink{margin-top:30px;text-align:center;font-size:14px}
+.backlink a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid var(--blue-line);padding-bottom:3px}
+.backlink a:hover{border-color:var(--blue)}
+.chartbox{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:22px 22px 16px}
+.chartbox h3{font-size:15.5px;margin-bottom:4px;color:var(--ink)}
+.chartbox .csub{font-size:13px;color:var(--mute);margin-bottom:14px}
+.chartbox svg{width:100%;height:auto;display:block}
+.clegend{display:flex;gap:18px;justify-content:center;margin-top:10px;font-size:13px;color:var(--char);flex-wrap:wrap}
+.clegend span{display:flex;align-items:center;gap:6px}
+.clegend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.cband{margin-top:10px;text-align:center;font-size:13.5px;color:var(--blue);font-weight:700}
+.steps{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps summary{cursor:pointer;padding:15px 20px;font-weight:700;font-size:14.5px;color:var(--ink);background:var(--soft);list-style:none}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary::after{content:"펼쳐 보기";float:right;font-weight:400;font-size:13px;color:var(--blue)}
+.steps[open] summary::after{content:"접기"}
+.steps .body{padding:20px 22px;font-size:14px;line-height:1.9;color:var(--char)}
+.steps .case{margin-bottom:26px}
+.steps .case:last-child{margin-bottom:0}
+.steps .case b.ttl{display:block;color:var(--ink);font-size:14.5px;margin-bottom:10px}
+.stable{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.stable td{padding:9px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+.stable td:first-child{width:150px;color:var(--mute);white-space:nowrap}
+.stable td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--ink)}
+.stable td.mid{color:var(--char);font-weight:400;text-align:left}
+.stable tr.key td{background:var(--blue-soft)}
+.stable tr.key td:last-child{color:var(--blue);font-weight:800}
+.snote{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;line-height:1.8}
+.disc{font-size:13px;color:var(--mute);line-height:1.75;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:660px){
+.sim-in{grid-template-columns:1fr;padding:22px}
+.rtable{font-size:13px}.rtable th,.rtable td{padding:10px 6px}
+.slide .sl{display:block;margin-bottom:22px}
+.slide .sl label{width:auto;margin-bottom:8px}
+.slide .sl input{width:100%;margin:6px 0}
+.slide .sl b{display:block;width:auto;text-align:left;margin-top:4px}
+.stable td:first-child{width:auto}
+.stable td.mid{font-size:12.5px}
+}
+.faq{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
+.faq h3{font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);margin:14px 0 4px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 34px 16px 2px;
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--blue)}
+.faq summary::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;
+  border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);
+  transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.faq details[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+.faq .a{padding:0 10px 18px 2px;font-size:14px;line-height:1.85;color:var(--char)}
+.morelinks{margin-top:30px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.morelinks a{border:1px solid var(--blue-line);border-radius:999px;padding:10px 17px;background:#fff;
+  font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}
+.morelinks a:hover{background:var(--blue-soft)}
+.morelinks a.all{border-color:var(--line);color:var(--mute)}
+.morelinks a.all:hover{background:var(--soft)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한택스 NEXT","item":"https://www.hantax47.com/next/"},{"@type":"ListItem","position":2,"name":"계산기·자가진단","item":"https://www.hantax47.com/next/tools/"},{"@type":"ListItem","position":3,"name":"법인전환 계산기","item":"https://www.hantax47.com/next/tools/conversion/"}]}</script>
+</head>
+<body class="n-next" data-tool="conversion">
+<a class="n-skip" href="#main">본문으로 바로가기</a>
+<script src="../../../assets/site.js?v=7"></script>
+<header class="nav">
+  <div class="wrap">
+    <a href="../../" class="logo" aria-label="한택스 NEXT 첫 화면"><img src="../../../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"><i class="n-logo">NEXT</i></a>
+    <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-0">법인설립</button>
+        <div class="sub" id="sub-0"><a href="../../start/" data-loc="menu"><b>법인설립 안내</b><small>비용부터 설립 이후까지</small></a><a href="../../start/#cost" data-loc="menu"><b>설립비용 및 할인 혜택</b><small>수수료와 기장료 할인</small></a><a href="../../apply/" data-loc="menu"><b>법인설립 신청</b><small>정하신 내용으로 신청서 쓰기</small></a></div></div>
+      <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-1">법인전환</button>
+        <div class="sub" id="sub-1"><a href="../../conversion/" data-loc="menu"><b>법인전환 안내</b><small>개인으로 남을 때와 비교</small></a><a href="../../conversion/#ways" data-loc="menu"><b>법인전환 방법</b><small>사업을 옮기는 방법과 특례</small></a><a href="../../conversion/#cases" data-loc="menu"><b>법인전환 분석 사례</b><small>가상 사례로 보는 차이</small></a></div></div>
+      <div class="has-sub on"><button type="button" aria-expanded="false" aria-controls="sub-2">계산기·자가진단</button>
+        <div class="sub" id="sub-2"><a href="../../tools/setup/" data-loc="menu"><b>법인설립 비용 계산기</b></a><a href="../../tools/startup/" data-loc="menu"><b>창업감면 자가진단</b></a><a href="../../tools/conversion/" data-loc="menu" aria-current="page"><b>법인전환 계산기</b></a><a href="../../tools/business-transfer/" data-loc="menu"><b>포괄양수도 자가진단</b></a><a href="../../tools/goodwill/" data-loc="menu"><b>영업권 계산기</b></a></div></div>
+      <a href="../../guide/" data-loc="menu">법인 가이드</a>
+      <a href="../../progress/" data-loc="menu">진행현황 <em class="n-ex">예시</em></a>
+      <a href="../../consult/?service=conversion&amp;from=next/tools/conversion" class="btn btn-primary" data-loc="menu">상담 신청</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="n-back"><a href="../../conversion/" id="n-back">← <span>법인전환 안내로 돌아가기</span></a></p><span class="eyebrow">세무설계</span>
+    <h1>법인전환, 세금이 얼마나 달라질까요?</h1>
+    <p class="lead">현재처럼 개인사업자로 두는 경우와, 법인으로 전환해 대표님 연봉을 정하는 경우를 나란히 비교해 봅니다.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sim">
+      <div class="sim-in" id="sim-box">
+        <div>
+          <label for="i-income">연 소득금액 <small>매출에서 비용을 뺀 이익</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="1년 매출에서 재료비, 인건비, 임차료 같은 비용을 모두 뺀 금액입니다. 종합소득세 신고서의 소득금액 또는 손익계산서의 당기순이익을 보시면 됩니다. 대표님이 가져가신 돈은 비용이 아니므로 빼지 마세요.">?</button></label>
+          <div class="unit"><input type="text" id="i-income" inputmode="numeric"><span>원</span></div>
+        </div>
+        <div>
+          <label for="i-reduce">현재 개인사업자 감면 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="중소기업이 업종과 지역, 규모에 따라 세금을 깎아 주는 제도입니다. 창업한 지 얼마 안 된 회사는 창업중소기업 감면으로 세금의 절반 또는 전액을 감면받기도 합니다. 작년 신고서에 감면세액이 있었다면 그 종류를 고르시고, 없으면 감면 없음으로 두세요.">?</button></label>
+          <select id="i-reduce">
+            <option value="0">감면 없음</option>
+            <option value="10">중소기업특별세액감면 10%</option>
+            <option value="20">중소기업특별세액감면 20%</option>
+            <option value="30">중소기업특별세액감면 30%</option>
+            <option value="25">창업중소기업 세액감면 25%</option>
+            <option value="50">창업중소기업 세액감면 50%</option>
+            <option value="60">창업중소기업 세액감면 60%</option>
+            <option value="70">창업중소기업 세액감면 70%</option>
+            <option value="75">창업중소기업 세액감면 75%</option>
+            <option value="100">창업중소기업 세액감면 100%</option>
+          </select>
+        </div>
+        <div class="fw" id="w-redc">
+          <div id="w-mode" hidden>
+            <label for="i-redc">법인전환 후 세액감면</label>
+            <select id="i-redc"><option value="unknown">잘 모르겠습니다 (두 경우 모두 보기)</option><option value="same">같은 감면율을 받는다고 가정</option><option value="none">감면을 받지 못한다고 가정</option><option value="other">다른 감면율을 받는다고 가정</option></select>
+          </div>
+          <div id="w-redo">
+            <label for="i-redo">법인전환 후 세액감면 <small>받을 수 있다고 가정할 때만</small></label>
+            <select id="i-redo">
+            <option value="0">감면 없음</option>
+            <option value="10">중소기업특별세액감면 10%</option>
+            <option value="20">중소기업특별세액감면 20%</option>
+            <option value="30">중소기업특별세액감면 30%</option>
+            <option value="25">창업중소기업 세액감면 25%</option>
+            <option value="50">창업중소기업 세액감면 50%</option>
+            <option value="60">창업중소기업 세액감면 60%</option>
+            <option value="70">창업중소기업 세액감면 70%</option>
+            <option value="75">창업중소기업 세액감면 75%</option>
+            <option value="100">창업중소기업 세액감면 100%</option>
+          </select>
+          </div>
+          <p class="rednote" id="red-note" hidden></p>
+        </div>
+        <div>
+          <label for="i-salary">대표님 연봉 <small>법인전환 시 정할 금액</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="법인으로 바꾸면 대표님도 회사에서 급여를 받게 됩니다. 그 급여는 회사의 비용이 되어 법인세를 줄이지만, 대표님 개인에게는 근로소득세가 붙습니다. 얼마로 정하느냐에 따라 전체 세금이 달라지므로 금액을 바꿔 가며 비교해 보세요.">?</button></label>
+          <div class="unit"><input type="text" id="i-salary" inputmode="numeric"><span>원</span></div>
+        </div>
+        <div class="fw">
+          <label class="chkline"><input type="checkbox" id="i-hascard"> 카드·현금영수증 매출이 있어요 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="소매업, 음식점, 숙박업, 미용실처럼 주로 소비자에게 파는 개인사업자는 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도)를 부가세에서 빼 줍니다. 2027년 말까지이고, 2028년부터는 1%, 연 500만 원 한도입니다. 법인과 작년 매출(부가세 제외)이 10억 원을 넘는 개인사업자는 받을 수 없어, 법인으로 바꾸면 없어지는 혜택입니다.">?</button></label>
+        </div>
+        <div id="w-card" hidden>
+          <label for="i-card">1년 카드·현금영수증 매출 <small>부가세 포함</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="1년 동안 카드, 현금영수증, 간편결제로 받은 매출 합계입니다. 부가세 신고서의 신용카드매출전표 등 발행금액을 두 기 합쳐 넣으시면 됩니다.">?</button></label>
+          <div class="unit"><input type="text" id="i-card" inputmode="numeric"><span>원</span></div>
+        </div>
+        <div id="w-over" hidden>
+          <label for="i-over">작년 전체 매출 <small>부가세 제외</small></label>
+          <select id="i-over"><option value="0">10억 원 이하</option><option value="1">10억 원 초과 (공제 대상 아님)</option></select>
+        </div>
+      </div>
+      <div class="slide" id="slide">
+        <div class="sl"><label for="s-income">연 소득금액</label><input type="range" id="s-income" min="10000000" max="1000000000" step="5000000"><b id="s-income-v"></b></div>
+        <div class="sl"><label for="s-salary">대표님 연봉</label><input type="range" id="s-salary" min="0" max="1000000000" step="5000000"><b id="s-salary-v"></b></div>
+        <p class="slnote">막대를 움직이면 아래 결과가 바로 다시 계산됩니다.</p>
+      </div>
+      <button class="btn btn-primary simbtn" id="calc">세금 비교하기</button>
+
+
+      <div class="res" id="res">
+        <div class="modetab" id="modetab">
+          <button type="button" data-ins="0">세금만 보기</button>
+          <button type="button" class="on" data-ins="1">4대보험까지 보기</button>
+        </div>
+        <div class="reshead">
+          <div><h2 id="res-title">세금 비교 결과</h2><p class="sub" id="res-sub"></p></div>
+          <button type="button" class="savebtn" id="save-img">이미지 저장</button>
+        </div>
+        <div id="digest" aria-live="polite"></div>
+        <div style="overflow-x:auto">
+          <table class="rtable">
+            <thead>
+              <tr><th>구분</th><th>개인사업자<br>유지</th><th>법인전환<br><span id="h-salary"></span></th><th>법인전환<br>이익 전부 연봉</th></tr>
+            </thead>
+            <tbody id="res-body"></tbody>
+          </table>
+        </div>
+        <div class="chartbox" id="chartbox">
+          <h3>대표님 연봉에 따라 세금이 어떻게 달라지나요?</h3>
+          <p class="csub">가로축은 대표님 연봉, 세로축은 총 세금(법인세 + 근로소득세)입니다.</p>
+          <svg id="chart" viewBox="0 0 720 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="대표님 연봉에 따른 총 세금과 실수령액 변화 그래프"></svg>
+          <div class="clegend">
+            <span><i style="background:#1B4A9B"></i>현재보다 세금이 적은 구간</span>
+            <span><i style="background:#C8423A"></i>현재보다 세금이 많은 구간</span>
+            <span><i style="background:#8b98a8"></i>개인사업자로 유지할 때</span>
+          </div>
+          <p class="cband" id="cband"></p>
+        </div>
+
+        <div class="verdict" id="verdict"></div>
+
+        <details class="steps" id="steps">
+          <summary>계산 과정 자세히 보기</summary>
+          <div class="body" id="steps-body"></div>
+        </details>
+
+      </div>
+
+      <div class="n-after"><p>결과를 보신 다음에는</p><div class="btns"><a href="../../consult/?service=conversion&amp;from=next/tools/conversion" class="btn btn-primary" id="n-ask" data-loc="tools-conversion">법인전환 상담 신청하기</a><a href="../../conversion/#read" class="btn btn-ghost" data-loc="tools-conversion">계산 결과 해석하기</a><a href="../../conversion/" class="btn btn-ghost" data-loc="tools-conversion">법인전환 안내로 돌아가기</a></div></div>
+
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>무엇과 무엇을 비교하나요?</summary>
+          <div class="a">지금처럼 개인사업자로 둘 때와 법인으로 바꿔 대표님이 연봉을 받을 때의 세금을 비교합니다. 다른 소득은 없는 것으로 보았습니다.</div>
+        </details>
+        <details>
+          <summary>세율은 어떻게 적용되나요?</summary>
+          <div class="a">법인세는 2027년 기준 과세표준 2억 원 이하 10%, 초과 20%에 지방소득세를 포함했고, 개인 종합소득세는 6~45% 누진세율에 지방소득세(세액의 10%)를 포함했습니다.</div>
+        </details>
+        <details>
+          <summary>건강보험료는 어떻게 달라지나요?</summary>
+          <div class="a">개인사업자는 지역가입자로 보아 소득분 보험료만 전액 본인부담으로 계산했습니다. 실제로는 재산과 자동차에 따라 더 나올 수 있습니다. 법인 대표님은 직장가입자로 보아 연봉 기준으로 계산했고, 회사부담분은 법인 비용으로 반영했습니다.</div>
+        </details>
+        <details>
+          <summary>대표 연봉은 어떻게 반영되나요?</summary>
+          <div class="a">연봉에 근로소득공제를 적용해 근로소득세를 계산하고, 법인세와 합산해 비교합니다. 연봉을 얼마로 잡느냐에 따라 결과가 크게 달라지니 여러 금액을 넣어 비교해 보세요.</div>
+        </details>
+        <details>
+          <summary>세액감면은 법인이 되어도 그대로 받나요?</summary>
+          <div class="a">감면의 종류와 전환 방식, 사업의 승계 요건에 따라 다릅니다. 그래서 이 계산기는 개인과 법인의 감면을 따로 고르게 하고, 잘 모르겠다고 하시면 받는 경우와 받지 못하는 경우를 함께 보여 드립니다. 고르신 감면율은 비교를 위한 가정이며, 실제로 받을 수 있는지는 따로 검토해야 합니다.</div>
+        </details>
+        <details>
+          <summary>법인으로 바꾸면 무조건 유리한가요?</summary>
+          <div class="a">아닙니다. 업종과 성실신고확인 대상 여부, 4대보험, 배당, 퇴직금, 가지급금에 따라 달라집니다. 전환 비용과 이후 운영 부담, 법인 돈은 개인 돈처럼 바로 꺼내 쓸 수 없는 것까지 함께 따져 보셔야 합니다.</div>
+        </details>
+      </div>
+
+      <p class="disc">
+        · 계산 결과는 참고용입니다. 실제 세금은 업종과 공제, 배당과 퇴직금 계획에 따라 달라집니다.<br>
+        · 법인에 남는 돈은 회사 돈이며, 대표님의 실수령액과 다릅니다. 배당이나 퇴직금으로 받으실 때의 세금은 따로 붙습니다.<br>
+        · 법인으로 바꿀 때 한 번 드는 비용은 들어 있지 않아 따로 검토해야 합니다.<br>
+        · 넣으신 금액은 서버로 전송되지 않고 이 브라우저 안에서만 계산합니다.<br>
+        · 세율과 보험료율은 2027년 1월 기준입니다.<br>
+        · 인적공제 같은 소득공제는 금액이 크지 않아 편의상 계산에서 뺐습니다.<br>
+        · 카드·현금영수증 매출 세액공제는 개인사업자만 받는 부가세 공제로, 2027년 기준(1.3%, 연 1,000만 원 한도)으로 계산했습니다. 공제액이 그 기간 낼 부가세보다 크면 넘는 부분은 없어집니다.
+      </p>
+
+      <div class="more">
+        <a href="../../../column/restaurant-incorporation.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>매출 5억 음식점, 법인으로 바꾸면 세금이 얼마나 달라지나요?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+        <a href="../../../column/sincere-filing.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>성실신고확인대상, 우리 사업장도 해당되나요?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+        <a href="../../../column/company-setup-check.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>법인 설립 전에 세무사랑 먼저 상담해야 하는 이유는?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+        <a href="../../../column/corporate-basics.html" target="_blank" rel="noopener"><span>세무 칼럼</span><b>법인사업자가 꼭 알아야 할 세무 관리, 개인사업자와 무엇이 다른가요?</b><sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a>
+      </div>
+
+      <div class="morelinks"><a href="../../tools/setup/">법인설립 비용 계산기</a><a href="../../tools/startup/">창업감면 자가진단</a><a href="../../tools/business-transfer/">포괄양수도 자가진단</a><a href="../../tools/goodwill/">영업권 계산기</a><a href="../../tools/" class="all">계산기 모두 보기</a></div>
+
+      
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-info">
+      <img src="../../../assets/logo.png?v=2" alt="HanTax Story" width="130" height="40">
+      <p><b>한택스는 나이스원세무법인 스마트지점의 브랜드명입니다.</b><br>대표 한진식 세무사 · 서울특별시 영등포구 63로 32(여의도동 61-4), 1211호 라이프콤비빌딩<br>사업자등록번호 394-85-01876 · 전화 0507-1361-6622<br>등기 전 세무 검토와 사업자등록은 한택스가, 법인등기는 협력 법무법인이 맡습니다.</p>
+    </div>
+    <div class="foot-cols">
+      <div><b>서비스</b><a href="../../start/" data-loc="footer">법인설립</a><a href="../../conversion/" data-loc="footer">법인전환</a><a href="../../progress/" data-loc="footer">진행현황 예시</a></div>
+      <div><b>알아보기</b><a href="../../tools/" data-loc="footer">계산기·자가진단</a><a href="../../guide/" data-loc="footer">법인 가이드</a><a href="../../../" data-loc="footer" target="_blank" rel="noopener">한택스 공식 홈페이지<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
+      <div><b>문의</b><a href="../../consult/?from=next/home" data-loc="footer">상담 신청</a><a href="../../apply/?from=next/home" data-loc="footer">법인설립 신청</a><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="footer">카카오톡 상담</a><a href="tel:0507-1361-6622" data-loc="footer">전화 상담</a><a href="../../../privacy/" data-loc="footer" target="_blank" rel="noopener">개인정보처리방침<sup class="n-out" role="img" aria-label="새 창으로 열림">↗</sup></a></div>
+    </div>
+  </div>
+  <div class="copy">공개 전 미리보기입니다. 일반적인 안내이며, 실제 세금과 절차는 사실관계에 따라 달라질 수 있습니다.<br>© 2027 HanTax</div>
+</footer>
+<div class="n-mbar"><a class="btn btn-primary" href="../../consult/?service=conversion&amp;from=next/tools/conversion" data-loc="bar">법인전환 상담 신청하기</a></div>
+<script>window.NEXT_TO={"startup":"../startup/","goodwill":"../goodwill/"};</script>
+<script src="../../../assets/incorporation-core.js?v=2"></script>
+<script src="../../../assets/page/incorporation.js?v=7c32e40f"></script>
+<script src="../../../assets/help.js?v=1"></script>
+<script src="../../../assets/save-image.js?v=2"></script>
+<script>
+HantaxImage.attach(
+  document.getElementById('save-img'),
+  ()=>document.querySelector('.rtable'),
+  ()=>({
+    title: (document.getElementById('res-title')||document.querySelector('.res h2')).textContent,
+    sub: (document.getElementById('res-sub')||{textContent:''}).textContent,
+    note: '참고용 계산입니다. 실제 신고 전에 세무사와 확인해 주세요.',
+    filename: '한택스_법인전환비교'
+  })
+);
+</script>
+<script src="../../next.js?v=6"></script>
+</body>
+</html>
