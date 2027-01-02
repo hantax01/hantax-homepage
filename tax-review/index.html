@@ -153,6 +153,11 @@
 .page-head .lead2{margin:12px 0 0;max-width:34em;font-size:16px;line-height:1.8;color:var(--char)}
 .page-head .btns{margin-top:26px}
 .oh{display:grid;grid-template-columns:1fr 390px;gap:56px;align-items:center}
+.urgent{margin-top:26px;padding:22px 24px;border:1px solid var(--blue-line);border-left:5px solid var(--blue);border-radius:6px 14px 14px 6px;background:#fff}
+.urgent>b{font-size:18px;color:var(--ink)}
+.urgent p{margin:6px 0 0;font-size:15.5px;line-height:1.75;color:var(--char)}
+.page-head .urgent .btns{margin-top:16px}
+.urgent .tel{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
 .hint{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
 .in{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .cs{max-width:900px;margin:0 auto}
@@ -252,9 +257,13 @@
 .three a{display:grid;grid-template-columns:38px 1fr;padding:16px 18px}
 .three svg{grid-row:1/3;margin:4px 0 0}
 .go .btn{width:100%;justify-content:center}
+.oh h1{font-size:min(27px,6.8vw)}
+.urgent{padding:20px 18px}
+.page-head .urgent .btns{flex-wrap:nowrap;gap:8px}
+.urgent .btn{flex:1;justify-content:center;padding:14px 8px;white-space:nowrap}
 }
 </style>
-<script src="../assets/ga.js?v=4" async></script>
+<script src="../assets/ga.js?v=5" async></script>
 </head>
 <body>
 
@@ -318,7 +327,7 @@
       <span class="eyebrow">여의도 한택스 · 세무진단 및 경정청구</span>
       <h1>지난 신고서까지<br>다시 살펴봅니다.</h1>
       <p class="lead">그동안 납부한 세금에서 놓친 공제와 감면은 없는지, 앞으로 주의해야 할 세무상 위험은 없는지 확인합니다.</p>
-      <p class="lead2">한택스는 새롭게 기장을 맡기신 회사의 과거 신고내용부터 검토합니다.</p>
+      <p class="lead2">한택스에 새로 기장을 맡기시면 지난 신고내용도 함께 검토합니다. 지금 이용하시는 세무사무소를 그대로 두고 세무진단만 따로 받아보실 수도 있습니다.</p>
       <div class="btns">
         <a href="../consult/?service=review" class="btn btn-primary" data-loc="review-top">세무진단 상담하기</a>
         <a href="#items" class="btn btn-ghost">검토 항목 살펴보기</a>

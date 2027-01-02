@@ -36,7 +36,7 @@ const PAGES={
       <span class="eyebrow">여의도 한택스 · 세무진단 및 경정청구</span>
       <h1>지난 신고서까지<br>다시 살펴봅니다.</h1>
       <p class="lead">그동안 납부한 세금에서 놓친 공제와 감면은 없는지, 앞으로 주의해야 할 세무상 위험은 없는지 확인합니다.</p>
-      <p class="lead2">한택스는 새롭게 기장을 맡기신 회사의 과거 신고내용부터 검토합니다.</p>
+      <p class="lead2">한택스에 새로 기장을 맡기시면 지난 신고내용도 함께 검토합니다. 지금 이용하시는 세무사무소를 그대로 두고 세무진단만 따로 받아보실 수도 있습니다.</p>
       <div class="btns">
         ${call('세무진단 상담하기','review','review-top','btn-primary')}
         <a href="#items" class="btn btn-ghost">검토 항목 살펴보기</a>
@@ -145,11 +145,16 @@ const PAGES={
       <span class="eyebrow">여의도 한택스 · 세무조사 및 소명 대응</span>
       <h1>세무서에서 연락이 왔다면,<br>먼저 함께 확인하겠습니다.</h1>
       <p class="lead">세무조사 통지서를 받았거나 신고내용에 대한 해명자료 제출을 요청받으셨나요? 어떤 내용을 확인하려는 것인지, 언제까지 무엇을 준비해야 하는지부터 살펴봅니다.</p>
-      <div class="btns">
-        ${call('세무사 상담 신청하기','audit','audit-top','btn-primary')}
-        <a href="#letters" class="btn btn-ghost">받으신 안내문별 대응 방법 보기</a>
+      <div class="urgent">
+        <b>이미 세무서에서 안내문을 받으셨나요?</b>
+        <p>문서 제목과 제출기한을 확인하신 뒤 연락해 주세요. 제출기한이 얼마 남지 않았다면 전화 상담을 권해 드립니다.</p>
+        <div class="btns">
+          <a href="tel:0507-1361-6622" class="btn btn-primary" data-loc="audit-top">전화 바로 연결</a>
+          ${call('상담 신청하기','audit,explanation','audit-top')}
+        </div>
+        <span class="tel">전화 0507-1361-6622</span>
       </div>
-      <p class="hint">기한이 가까우시면 <a class="in" href="tel:0507-1361-6622">0507-1361-6622</a>로 바로 전화 주세요.</p>
+      <p class="hint"><a class="in" href="#letters">받으신 안내문별 대응 방법 보기</a></p>
     </div>
     <div class="first4">
       <b>받으신 문서에서 이것부터 보세요</b>
@@ -184,7 +189,8 @@ const PAGES={
       ['조사 대응','세무대리인으로서 조사에 참여해 질문에 답하고 의견을 전합니다.'],
       ['결과 검토와 후속 안내','조사 결과가 사실과 맞는지 확인하고, 이후 선택하실 수 있는 절차와 기한을 안내해 드립니다.'],
     ])}
-    <p class="say">맡으시는 범위에 따라 하는 일이 달라질 수 있습니다. 범위와 비용은 시작하기 전에 정합니다.</p>
+    <p class="say">의뢰하시는 업무와 조사 진행 상황에 따라 대응 범위와 비용이 달라질 수 있습니다. 범위와 비용은 시작하기 전에 안내해 드립니다.</p>
+    <p class="go">${call('세무조사 상담 신청하기','audit','audit-section','btn-primary')}<a class="in" href="tel:0507-1361-6622" data-loc="audit-section">전화로 바로 상담하기</a></p>
 
     <h2 id="explanation">해명자료를 요청받으셨다면</h2>
     <p class="sub">어떤 거래를 확인하려는지 파악하고, 신고자료와 실제 거래내용을 비교해 필요한 설명과 증빙을 준비합니다.</p>
@@ -196,6 +202,7 @@ const PAGES={
           ${li(['세액공제 및 감면 적용 여부','가족이나 관계회사와의 거래','가지급금 및 가수금 관련 거래'])}
       </ul></div>
     </div>
+    <p class="go">${call('해명자료 소명 상담 신청하기','explanation','explanation-section','btn-primary')}<a class="in" href="tel:0507-1361-6622" data-loc="explanation-section">전화로 바로 상담하기</a></p>
 
     <h2>그동안의 기록이 필요한 순간입니다.</h2>
     <p class="sub">한택스는 회사마다 상담내용, 신고 이력, 검토사항을 기록하고 관리합니다.</p>
@@ -223,10 +230,10 @@ const PAGES={
     <h2>답변을 준비하기 전에,<br><em>받은 안내부터 확인하세요.</em></h2>
     <p>안내문의 종류와 제출 기한을 알려 주시면 현재 상황에 필요한 검토와 대응 범위를 안내해 드립니다.</p>
     <div class="btns">
-      ${call('전화 상담 신청하기','audit','audit-bottom','btn-primary')}
-      ${kakao('카카오톡으로 문의하기','audit-bottom','btn-ghost')}
+      ${call('세무조사 상담 신청하기','audit','audit-bottom','btn-primary')}
+      ${call('해명자료 소명 상담 신청하기','explanation','audit-bottom')}
     </div>
-    <p class="cta-sub" style="margin:20px 0 0"><a href="../consult/?service=explanation" data-loc="audit-bottom">해명자료 제출을 요청받으셨다면 여기로 신청하세요 →</a></p>
+    <p class="cta-sub" style="margin:20px 0 0"><a href="${K}" target="_blank" rel="noopener" data-loc="audit-bottom">카카오톡으로 문의하기 →</a></p>
   </div>
 </section>`,
   more:[[V,'bookkeeping/','세무기장, 상담과 신고 기록이 이어지는 기장 서비스','book'],[V,'tax-review/','세무진단·경정청구, 지난 신고서를 다시 살펴보기','review'],[C,'column/fund-source.html','집 살 때 자금출처, 얼마까지 소명해야 하나요?'],[C,'column/gajigeupgeum-interest.html','가지급금 인정이자, 왜 12월 31일까지 입금해야 하나요?'],[C,'column/freelancer-misclassification.html','일용직·상용직을 프리랜서로 신고하면 어떤 문제가 생기나요?'],['세무사 소개','about/','한진식 대표 세무사 소개']],
@@ -236,18 +243,18 @@ const PAGES={
   svc:'property', crumb:'양도·상속·증여', serviceType:'양도소득세·상속세·증여세 상담 및 신고 대행',
   title:'여의도 양도소득세·상속세·증여세 상담 및 신고 | 한택스',
   desc:'부동산 양도와 가족 간 재산 이전, 상속·증여에 필요한 예상 세금 검토와 신고 업무를 상담합니다.',
-  og:'재산을 팔거나 물려줄 때, 결정하기 전에 세금부터 확인하세요',
+  og:'재산을 양도하거나 물려주고, 상속받을 때 필요한 세무관리',
   faq:[
     {h:'양도소득세'},
     ['부동산 계약 전에 상담받는 것이 좋은가요?','네. 계약 뒤에는 잔금일이나 파는 순서를 바꾸기 어려워 세금을 줄일 방법이 적습니다. 비과세가 되는지, 세금을 내고 얼마가 남는지는 계약 전에 확인하시는 것이 좋습니다.'],
     ['양도소득세를 계산하려면 어떤 자료가 필요한가요?','살 때와 팔 때의 계약서, 취득세와 중개수수료 영수증, 수리비 증빙, 거주한 기간을 알 수 있는 자료가 필요합니다. 계약서가 없어도 상담은 하실 수 있고, 무엇으로 대신할 수 있는지 안내해 드립니다.'],
     ['여러 채의 주택을 보유하고 있어도 상담할 수 있나요?','네. 어느 집을 먼저 파는지에 따라 세금이 달라질 수 있어, 가지고 계신 주택과 취득한 날, 거주한 기간을 모두 놓고 살펴봅니다.'],
     {h:'상속세'},
-    ['상속이 발생하면 언제 상담해야 하나요?','상속세는 돌아가신 날이 속한 달의 말일부터 6개월 안에 신고합니다. 재산을 확인하고 나누는 데 시간이 걸리니, 마음을 추스르신 뒤 두세 달 안에 한 번 상담하시면 여유 있게 준비하실 수 있습니다.'],
+    ['상속이 발생하면 언제 상담해야 하나요?','상속세는 원칙적으로 돌아가신 날이 속하는 달의 말일부터 6개월 안에 신고합니다. 돌아가신 분이 외국에 주소를 두었거나, 상속인 중에 외국에 주소를 둔 분이 있으면 9개월입니다. 재산을 확인하고 나누는 데 시간이 걸리니, 마음을 추스르신 뒤 두세 달 안에 한 번 상담하시면 여유 있게 준비하실 수 있습니다.'],
     ['상속재산이 정확히 파악되지 않아도 상담할 수 있나요?','네. 알고 계신 부동산과 금융재산부터 정리하고, 나머지를 확인하는 방법을 안내해 드립니다. 정부의 상속재산 조회 서비스를 이용하시면 금융재산과 부동산, 세금 내역을 한 번에 확인하실 수 있습니다.'],
     ['상속세가 발생하지 않아도 신고 검토가 필요한가요?','살펴보시는 것이 좋습니다. 상속받은 부동산을 나중에 팔 때는 상속 당시 평가한 금액이 취득가액이 됩니다. 낼 상속세가 없더라도 어떤 금액으로 신고하는지가 나중의 양도소득세에 영향을 줄 수 있습니다.'],
     {h:'증여세'},
-    ['과거에 부모님께 받은 돈도 확인해야 하나요?','네. 같은 사람에게 10년 안에 받은 재산은 합쳐서 계산하고, 아버지와 어머니에게 받은 재산도 합칩니다. 그래서 이번에 받을 금액이 적어도 예전에 받은 내역을 먼저 여쭤봅니다.'],
+    ['과거에 부모님께 받은 돈도 확인해야 하나요?','네. 이번 증여일 전 10년 안에 같은 사람에게 증여받은 재산을 합친 금액이 1,000만 원 이상이면 원칙적으로 이번 증여재산과 합산합니다. 부모님이 서로 배우자이면 두 분에게 받은 재산을 함께 확인합니다. 그래서 이번에 받을 금액이 적어도 예전에 받은 내역을 먼저 여쭤봅니다.'],
     ['부동산을 증여하는 경우 다른 세금도 함께 검토하나요?','네. 부동산을 받는 사람은 증여세 말고 취득세도 냅니다. 대출이나 보증금을 함께 넘기는 부담부증여라면 주는 사람에게 양도소득세가 생길 수 있어 세 가지를 같이 살펴봅니다.'],
     ['가족 간 매매와 증여 중 어떤 방법이 유리한가요?','집값과 처음 산 금액, 자녀가 가진 돈, 예전에 받은 재산에 따라 다릅니다. 매매는 실제로 돈이 오간 사실을 보여 줄 수 있어야 합니다. 두 방법의 세금을 모두 계산해 비교해 드립니다.'],
     {h:'비용'},
@@ -256,8 +263,9 @@ const PAGES={
   body:F=>`<section class="page-head">
   <div class="wrap">
     <span class="eyebrow">여의도 한택스 · 양도소득세·상속세·증여세</span>
-    <h1>재산을 팔거나 물려줄 때,<br>${nw('결정하기 전에')} ${nw('세금부터 확인하세요.')}</h1>
-    <p class="lead">부동산을 매도하거나 가족에게 재산을 이전할 때는 거래 시기와 방법, 보유하고 있는 재산과 과거 거래에 따라 세금이 달라질 수 있습니다. 계획 단계의 상담부터 실제 세금 신고까지 함께 검토합니다.</p>
+    <h1>재산을 양도하거나 물려주고,<br>${nw('상속받을 때')} ${nw('필요한 세무관리.')}</h1>
+    <p class="lead">거래 전 세금 검토부터 상속·증여재산의 평가와 신고까지 한택스가 함께합니다.</p>
+    <p class="lead2">세금은 거래하는 시기와 방법, 가지고 계신 재산과 과거 거래에 따라 달라질 수 있습니다. 아직 계획만 있으셔도, 이미 상속이 시작됐어도 상담하실 수 있습니다.</p>
     <nav class="three" aria-label="세금별 바로가기">
       <a href="#transfer">${ic('<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>')}<b>양도소득세</b><span>부동산을 팔기 전과 판 뒤</span></a>
       <a href="#inheritance">${ic('<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6"/>')}<b>상속세</b><span>가족이 준비할 자료와 신고</span></a>
@@ -281,7 +289,7 @@ const PAGES={
     <p class="go">${call('양도소득세 상담 신청하기','transfer','property-transfer','btn-primary')}<a class="in" href="../tools/low-price-transfer.html">가족에게 싸게 팔 때 세금 계산하기</a><a class="in" href="../column/low-price-transfer.html">부동산 저가양도 칼럼 읽기</a></p>
 
     <h2 id="inheritance"><i>상속세</i>상속이 발생했다면 무엇부터 준비해야 할까요?</h2>
-    <p class="sub">가족이 준비해야 할 자료와 신고 일정을 안내하고, 상속재산과 채무, 과거 증여 내역을 함께 검토합니다. 신고는 돌아가신 날이 속한 달의 말일부터 6개월 안에 합니다.</p>
+    <p class="sub">가족이 준비해야 할 자료와 신고 일정을 안내하고, 상속재산과 채무, 과거 증여 내역을 함께 검토합니다. 상속세는 원칙적으로 돌아가신 날이 속하는 달의 말일부터 6개월 안에 신고합니다. 돌아가신 분이 외국에 주소를 두었거나, 상속인 중에 외국에 주소를 둔 분이 있으면 9개월입니다.</p>
     <div class="two">
       <div class="pane blue"><h3>맡아서 하는 일</h3><ul>
           ${li(['상속재산 및 채무 검토','부동산과 금융재산 평가 검토','비상장주식 평가 검토','돌아가시기 전에 증여한 재산 확인','상속공제 적용 검토','재산을 나누는 방법에 따른 세금 검토','상속세 신고와 납부 방법 검토'])}
@@ -341,6 +349,11 @@ const CSS=`
 .page-head .lead2{margin:12px 0 0;max-width:34em;font-size:16px;line-height:1.8;color:var(--char)}
 .page-head .btns{margin-top:26px}
 .oh{display:grid;grid-template-columns:1fr 390px;gap:56px;align-items:center}
+.urgent{margin-top:26px;padding:22px 24px;border:1px solid var(--blue-line);border-left:5px solid var(--blue);border-radius:6px 14px 14px 6px;background:#fff}
+.urgent>b{font-size:18px;color:var(--ink)}
+.urgent p{margin:6px 0 0;font-size:15.5px;line-height:1.75;color:var(--char)}
+.page-head .urgent .btns{margin-top:16px}
+.urgent .tel{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
 .hint{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
 .in{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .cs{max-width:900px;margin:0 auto}
@@ -440,6 +453,10 @@ const CSS=`
 .three a{display:grid;grid-template-columns:38px 1fr;padding:16px 18px}
 .three svg{grid-row:1/3;margin:4px 0 0}
 .go .btn{width:100%;justify-content:center}
+.oh h1{font-size:min(27px,6.8vw)}
+.urgent{padding:20px 18px}
+.page-head .urgent .btns{flex-wrap:nowrap;gap:8px}
+.urgent .btn{flex:1;justify-content:center;padding:14px 8px;white-space:nowrap}
 }`;
 
 const ld=o=>`<script type="application/ld+json">\n${JSON.stringify(o,null,1)}\n</script>`;

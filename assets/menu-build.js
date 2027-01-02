@@ -2,7 +2,7 @@
 // 여러 번 실행해도 결과가 같습니다. 머리말이 없는 페이지(옛 주소 이동용)는 건너뜁니다.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'..');
-const V={css:37,ga:4,site:5};   // 파일을 고치면 해당 숫자를 1 올립니다
+const V={css:37,ga:5,site:5};   // 파일을 고치면 해당 숫자를 1 올립니다
 
 // ★ 전문 세무서비스(세무진단·경정청구, 세무조사·소명 대응, 양도·상속·증여) 공개 스위치
 //   false: 새 페이지 3개는 주소를 아는 사람만 볼 수 있고(검색 제외), 공개 중인 페이지의 메뉴·메인·계산기에는 나오지 않습니다.
@@ -73,8 +73,8 @@ const HOME=`
       </div>
     </div>
     `;
-// 세무기장 페이지의 지난 신고서 검토 안내 아래 (bookkeeping/index.html 의 <!--pro:book-->)
-const BOOK='<p style="margin:16px 0 0"><a class="in" href="../tax-review/" data-svc="review" data-loc="bookkeeping">세무진단·경정청구 자세히 보기 →</a></p>';
+// 세무기장 페이지의 지난 신고서 검토 안내 안 (bookkeeping/index.html 의 <!--pro:book-->)
+const BOOK='<a class="btn" href="../tax-review/" data-svc="review" data-loc="bookkeeping">세무진단 자세히 보기 →</a>';
 
 // 계산기 결과 아래 서비스 안내. 한 계산기에 두 개까지, 공개된 서비스만 나옵니다
 const CARD={
@@ -92,6 +92,30 @@ const CALC={
   'income-tax':['book','review'],'corporate-tax':['one','review'],'vat':['view','book'],'incorporation':['conversion'],'income-transfer':['conversion','book'],
   'goodwill':['conversion'],'business-transfer':['conversion'],'startup-tax-credit':['review'],'year-end-tax':['link'],'gift-tax':['gift'],
   'stock-value':['inheritance','gift'],'low-price-transfer':['transfer','gift'],'inheritance-tax':['inheritance'],
+};
+
+// 세무 칼럼 맨 아래 관련 링크 묶음의 첫 카드. 공개된 서비스만 나옵니다 (1: PRO 일 때만)
+const COLCARD={
+  book:['bookkeeping/','세무기장, 매달 장부부터 신고까지 맡기기'],
+  one:['hantaxbook-one/','법인세 신고대행 ONE, 1년 치 장부와 신고를 한 번에'],
+  link:['year-end/','연말정산 대행 LINK, 직원 자료 수집과 응대까지 맡기기'],
+  setup:['company-setup/','법인설립, 정할 것부터 사업자등록까지 함께 진행하기'],
+  conversion:['company-setup/#conversion','개인사업자 법인전환, 세금 비교부터 함께 검토하기'],
+  review:['tax-review/','세무진단·경정청구, 지난 신고에서 놓친 공제 확인하기',1],
+  explanation:['tax-audit/#explanation','세무서 소명 대응, 해명자료를 요청받으셨다면',1],
+  transfer:['property-tax/#transfer','양도소득세 상담, 팔기 전에 세금부터 확인하기',1],
+  inheritance:['property-tax/#inheritance','상속세 상담, 재산 평가와 공제 함께 검토하기',1],
+  gift:['property-tax/#gift','증여세 상담, 지난 증여 내역까지 확인하고 신고하기',1],
+};
+const COL={
+  'startup-tax-reduction':['review'],'sme-special-tax-reduction':['review'],'tonghap-goyong-2026':['review'],'creator-startup-reduction':['review'],
+  'corporate-tax-saving':['one','review'],'income-tax-saving':['book','review'],
+  'fund-source':['explanation','gift'],'freelancer-misclassification':['explanation'],'cash-wage-report':['explanation'],
+  'low-price-transfer':['transfer','gift'],'child-share-gift':['gift'],'child-listed-stock-gift':['gift'],'family-business-inheritance':['inheritance'],
+  'company-setup-check':['setup'],'business-transfer-staff':['conversion'],'restaurant-incorporation':['conversion'],
+  'corporate-basics':['book'],'sole-proprietor-basics':['book'],'gajigeupgeum-interest':['book'],'vat-saving-tips':['book'],'vat-preliminary-notice':['book'],
+  'tax-calendar':['book'],'simplified-taxpayer':['book'],'sincere-filing':['book'],'payroll-basics':['book'],
+  'year-end-tax-2026-changes':['link'],'year-end-bulk-company':['link'],
 };
 
 const files=execFileSync('git',['-c','core.quotepath=off','ls-files','-co','--exclude-standard','*.html'],{cwd:ROOT,encoding:'utf8'}).split('\n').filter(f=>f&&!f.startsWith('home-preview/')&&fs.existsSync(path.join(ROOT,f)));
@@ -154,6 +178,13 @@ ${FOOT.map(([t,l])=>`      <div><b>${t}</b>${l.filter(x=>x&&(pro||!x[2])).map(([
     s=s.replace(/ *<!--svc-->[\s\S]*?<!--\/svc-->\n\n?/,'');
     if(s.split('<div class="faq">').length!==2) throw new Error(f+': 서비스 안내를 넣을 자리(<div class="faq">)가 하나가 아닙니다');
     if(c.length) s=s.replace(/^( *)<div class="faq">/m,(m,sp)=>`${sp}<!--svc--><div class="calc-svc"><p>계산 결과를 보고 상담이 필요하시면</p>${c.map(k=>`<a href="${up}${CARD[k][0]}" data-svc="${k}" data-loc="calc-${f.slice(6,-5)}"><b>${CARD[k][1]}</b><span>${CARD[k][2]}</span></a>`).join('')}</div><!--/svc-->\n\n${m}`);
+  }
+  const slug=(f.match(/^column\/(.+)\.html$/)||[])[1];
+  if(COL[slug]){
+    const c=COL[slug].filter(k=>pro||!COLCARD[k][2]);
+    s=s.replace(/ *<!--svc-->[\s\S]*?<!--\/svc-->\n/,'');
+    if((s.match(/<div class="more"[^>]*>\n/g)||[]).length!==1) throw new Error(f+': 관련 링크 묶음(<div class="more">)이 하나가 아닙니다');
+    if(c.length) s=s.replace(/<div class="more"[^>]*>\n/,m=>m+`    <!--svc-->${c.map(k=>`<a href="../${COLCARD[k][0]}" data-svc="${k}" data-loc="column-${slug}"><span>서비스</span><b>${COLCARD[k][1]}</b></a>`).join('')}<!--/svc-->\n`);
   }
   if(PROPAGES.includes(dir)) s=s.replace(/<meta name="robots"[^>]*>\n/,'').replace(/<link rel="canonical"/,m=>(PRO?'':'<meta name="robots" content="noindex">\n')+m);
   return s;

@@ -233,8 +233,18 @@
 .egn{margin:12px 0 4px;font-size:13.5px;color:var(--mute)}
 .cmp .o{font-weight:700;color:var(--ink);font-size:14px}
 .cmp .who td{font-size:14px;color:var(--char);line-height:1.6}
+.past{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 44px;align-items:center;margin-top:72px;padding:38px 42px 30px;border-radius:18px;background:var(--navy);color:rgba(255,255,255,.84)}
+.cs .past h2{margin:0 0 12px;color:#fff}
+.past p{margin:0;font-size:15.5px;line-height:1.8;color:inherit}
+.past ul{margin:0;padding:0;list-style:none}
+.past li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid rgba(255,255,255,.16);font-size:15.5px;line-height:1.6;color:#fff}
+.past li:last-child{border-bottom:0}
+.past li::before{content:"✓";position:absolute;left:2px;color:var(--sky);font-weight:800}
+.past .sm{grid-column:1/-1;margin-top:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:rgba(255,255,255,.68)}
+.past .btn{margin-top:18px;background:#fff;color:var(--navy)}
+@media(max-width:720px){.past{grid-template-columns:1fr;margin-top:56px;padding:30px 24px 24px}}
 </style>
-<script src="../assets/ga.js?v=4" async></script>
+<script src="../assets/ga.js?v=5" async></script>
 </head>
 <body>
 
@@ -330,6 +340,21 @@
       <p class="egn">서비스를 설명하려고 만든 가상 예시입니다. 실제 안내는 회사 상황에 따라 다릅니다.</p>
     </details>
 
+    <div class="past">
+      <div>
+        <h2>기장을 새로 맡기시면,<br>지난 신고서부터 살펴봅니다.</h2>
+        <p>그동안 놓친 세액공제와 감면은 없는지, 앞으로 주의해야 할 세무상 위험은 없는지 확인합니다. 한택스는 사장님의 지난 사업 과정부터 이해하며 세무관리를 시작합니다.</p>
+        <!--pro:book--><!--/pro-->
+      </div>
+      <ul>
+        <li>놓치고 지나간 세액공제와 감면</li>
+        <li>앞으로 적용할 수 있는 세금 혜택</li>
+        <li>이미 받은 공제와 감면을 유지하는 데 필요한 사항</li>
+        <li>나중에 문제가 될 수 있는 세무상 위험</li>
+      </ul>
+      <p class="sm">검토하다가 돌려받을 가능성이 보이면 필요한 자료와 절차를 안내해 드립니다. 경정청구를 대신 진행하는 일은 따로 맡기시는 업무라 비용과 검토 범위가 다를 수 있습니다.</p>
+    </div>
+
     <h2 id="work">1년 동안 한택스가 하는 일</h2>
     <p class="sub">언제 무엇을 하고, 그때 사장님은 무엇을 해 주시면 되는지 나눠 적었습니다.</p>
     <table class="yr">
@@ -388,20 +413,6 @@
         <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:18px">카카오톡으로 기장료 문의하기</a>
       </div>
     </div>
-
-    <h2>기장을 처음 맡기시면, 지난 신고서부터 살펴봅니다.</h2>
-    <p class="sub">한택스는 새롭게 기장을 맡기신 회사의 과거 신고자료를 검토합니다.</p>
-    <div class="pane">
-        <ul>
-          <li>놓치고 지나간 세액공제와 감면</li>
-          <li>앞으로 적용할 수 있는 세금 혜택</li>
-          <li>이미 받은 공제와 감면을 계속 유지하는 데 필요한 사항</li>
-          <li>나중에 문제가 될 수 있는 세무상 위험</li>
-        </ul>
-        <p style="margin-top:14px">검토하다가 돌려받을 가능성이 보이면 더 필요한 자료와 진행 절차를 안내해 드립니다.</p>
-    </div>
-    <p class="say">여기까지가 처음 기장을 맡기실 때 하는 기본 검토입니다. 경정청구를 대신 진행하는 일은 따로 맡기시는 업무라 비용과 검토 범위가 다를 수 있습니다.</p>
-    <!--pro:book--><!--/pro-->
 
     <h2 id="change">세무사를 바꾸려면 언제 상담하면 좋을까요?</h2>
     <p class="sub">상담은 언제든 하실 수 있습니다. 진행 중인 신고와 자료 준비 상황을 확인하고, 우리 회사에 맞는 시작 시점을 함께 정합니다.</p>

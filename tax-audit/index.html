@@ -129,6 +129,11 @@
 .page-head .lead2{margin:12px 0 0;max-width:34em;font-size:16px;line-height:1.8;color:var(--char)}
 .page-head .btns{margin-top:26px}
 .oh{display:grid;grid-template-columns:1fr 390px;gap:56px;align-items:center}
+.urgent{margin-top:26px;padding:22px 24px;border:1px solid var(--blue-line);border-left:5px solid var(--blue);border-radius:6px 14px 14px 6px;background:#fff}
+.urgent>b{font-size:18px;color:var(--ink)}
+.urgent p{margin:6px 0 0;font-size:15.5px;line-height:1.75;color:var(--char)}
+.page-head .urgent .btns{margin-top:16px}
+.urgent .tel{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
 .hint{margin:14px 0 0;font-size:14.5px;color:var(--mute)}
 .in{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .cs{max-width:900px;margin:0 auto}
@@ -228,9 +233,13 @@
 .three a{display:grid;grid-template-columns:38px 1fr;padding:16px 18px}
 .three svg{grid-row:1/3;margin:4px 0 0}
 .go .btn{width:100%;justify-content:center}
+.oh h1{font-size:min(27px,6.8vw)}
+.urgent{padding:20px 18px}
+.page-head .urgent .btns{flex-wrap:nowrap;gap:8px}
+.urgent .btn{flex:1;justify-content:center;padding:14px 8px;white-space:nowrap}
 }
 </style>
-<script src="../assets/ga.js?v=4" async></script>
+<script src="../assets/ga.js?v=5" async></script>
 </head>
 <body>
 
@@ -294,11 +303,16 @@
       <span class="eyebrow">여의도 한택스 · 세무조사 및 소명 대응</span>
       <h1>세무서에서 연락이 왔다면,<br>먼저 함께 확인하겠습니다.</h1>
       <p class="lead">세무조사 통지서를 받았거나 신고내용에 대한 해명자료 제출을 요청받으셨나요? 어떤 내용을 확인하려는 것인지, 언제까지 무엇을 준비해야 하는지부터 살펴봅니다.</p>
-      <div class="btns">
-        <a href="../consult/?service=audit" class="btn btn-primary" data-loc="audit-top">세무사 상담 신청하기</a>
-        <a href="#letters" class="btn btn-ghost">받으신 안내문별 대응 방법 보기</a>
+      <div class="urgent">
+        <b>이미 세무서에서 안내문을 받으셨나요?</b>
+        <p>문서 제목과 제출기한을 확인하신 뒤 연락해 주세요. 제출기한이 얼마 남지 않았다면 전화 상담을 권해 드립니다.</p>
+        <div class="btns">
+          <a href="tel:0507-1361-6622" class="btn btn-primary" data-loc="audit-top">전화 바로 연결</a>
+          <a href="../consult/?service=audit,explanation" class="btn btn-ghost" data-loc="audit-top">상담 신청하기</a>
+        </div>
+        <span class="tel">전화 0507-1361-6622</span>
       </div>
-      <p class="hint">기한이 가까우시면 <a class="in" href="tel:0507-1361-6622">0507-1361-6622</a>로 바로 전화 주세요.</p>
+      <p class="hint"><a class="in" href="#letters">받으신 안내문별 대응 방법 보기</a></p>
     </div>
     <div class="first4">
       <b>받으신 문서에서 이것부터 보세요</b>
@@ -333,7 +347,8 @@
       <li><b>조사 대응</b><p>세무대리인으로서 조사에 참여해 질문에 답하고 의견을 전합니다.</p></li>
       <li><b>결과 검토와 후속 안내</b><p>조사 결과가 사실과 맞는지 확인하고, 이후 선택하실 수 있는 절차와 기한을 안내해 드립니다.</p></li>
     </ol>
-    <p class="say">맡으시는 범위에 따라 하는 일이 달라질 수 있습니다. 범위와 비용은 시작하기 전에 정합니다.</p>
+    <p class="say">의뢰하시는 업무와 조사 진행 상황에 따라 대응 범위와 비용이 달라질 수 있습니다. 범위와 비용은 시작하기 전에 안내해 드립니다.</p>
+    <p class="go"><a href="../consult/?service=audit" class="btn btn-primary" data-loc="audit-section">세무조사 상담 신청하기</a><a class="in" href="tel:0507-1361-6622" data-loc="audit-section">전화로 바로 상담하기</a></p>
 
     <h2 id="explanation">해명자료를 요청받으셨다면</h2>
     <p class="sub">어떤 거래를 확인하려는지 파악하고, 신고자료와 실제 거래내용을 비교해 필요한 설명과 증빙을 준비합니다.</p>
@@ -349,6 +364,7 @@
           <li>가지급금 및 가수금 관련 거래</li>
       </ul></div>
     </div>
+    <p class="go"><a href="../consult/?service=explanation" class="btn btn-primary" data-loc="explanation-section">해명자료 소명 상담 신청하기</a><a class="in" href="tel:0507-1361-6622" data-loc="explanation-section">전화로 바로 상담하기</a></p>
 
     <h2>그동안의 기록이 필요한 순간입니다.</h2>
     <p class="sub">한택스는 회사마다 상담내용, 신고 이력, 검토사항을 기록하고 관리합니다.</p>
@@ -389,10 +405,10 @@
     <h2>답변을 준비하기 전에,<br><em>받은 안내부터 확인하세요.</em></h2>
     <p>안내문의 종류와 제출 기한을 알려 주시면 현재 상황에 필요한 검토와 대응 범위를 안내해 드립니다.</p>
     <div class="btns">
-      <a href="../consult/?service=audit" class="btn btn-primary" data-loc="audit-bottom">전화 상담 신청하기</a>
-      <a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" class="btn btn-ghost" data-loc="audit-bottom">카카오톡으로 문의하기</a>
+      <a href="../consult/?service=audit" class="btn btn-primary" data-loc="audit-bottom">세무조사 상담 신청하기</a>
+      <a href="../consult/?service=explanation" class="btn btn-ghost" data-loc="audit-bottom">해명자료 소명 상담 신청하기</a>
     </div>
-    <p class="cta-sub" style="margin:20px 0 0"><a href="../consult/?service=explanation" data-loc="audit-bottom">해명자료 제출을 요청받으셨다면 여기로 신청하세요 →</a></p>
+    <p class="cta-sub" style="margin:20px 0 0"><a href="http://pf.kakao.com/_xmsaxmV/chat" target="_blank" rel="noopener" data-loc="audit-bottom">카카오톡으로 문의하기 →</a></p>
   </div>
 </section>
 <section class="sec" style="padding:56px 0">

@@ -47,7 +47,7 @@
 .err{display:none;background:var(--seal-soft);color:var(--seal);border-radius:10px;padding:13px 16px;font-size:14px;margin-top:16px;text-align:center}
 @media(max-width:560px){.topics{grid-template-columns:1fr}}
 </style>
-<script src="../assets/ga.js?v=4" async></script>
+<script src="../assets/ga.js?v=5" async></script>
 </head>
 <body>
 
@@ -194,10 +194,10 @@ const form=document.getElementById('cform'),err=document.getElementById('f-err')
 const qs=new URLSearchParams(location.search);
 let prev='';try{const r=new URL(document.referrer);if(r.host===location.host)prev=r.pathname.replace(/index\.html$/,'');}catch(e){}
 const ask=qs.get('service')||qs.get('topic');
-const key=(ask==='book'?'bookkeeping':ask)||{'/bookkeeping/':'bookkeeping','/company-setup/':'setup','/hantaxbook-one/':'one','/hantaxbook-view/':'view','/year-end/':'link','/tax-review/':'review','/tax-audit/':'audit'}[prev]||'';
-const pick=[...form.querySelectorAll('input[name=topics]')].find(c=>c.dataset.key===key);
-if(pick) pick.checked=true;
-const came=(qs.get('from')||(pick?key:'')||prev||'direct').replace(/[^a-z0-9\/._-]/gi,'').slice(0,60);
+const key=(ask==='book'?'bookkeeping':ask)||{'/bookkeeping/':'bookkeeping','/company-setup/':'setup','/hantaxbook-one/':'one','/hantaxbook-view/':'view','/year-end/':'link','/tax-review/':'review','/tax-audit/':'audit,explanation'}[prev]||'';
+const pick=[...form.querySelectorAll('input[name=topics]')].filter(c=>key.split(',').includes(c.dataset.key));   // 쉼표로 여러 개도 됩니다
+pick.forEach(c=>c.checked=true);
+const came=(qs.get('from')||(pick.length?key:'')||prev||'direct').replace(/[^a-z0-9\/.,_-]/gi,'').slice(0,60);
 
 form.addEventListener('submit',async e=>{
   e.preventDefault(); err.style.display='none';
