@@ -2,14 +2,14 @@
 // 여러 번 실행해도 결과가 같습니다. 머리말이 없는 페이지(옛 주소 이동용)는 건너뜁니다.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'..');
-const V={css:36,ga:3,site:1};   // 파일을 고치면 해당 숫자를 1 올립니다
+const V={css:36,ga:3,site:2};   // 파일을 고치면 해당 숫자를 1 올립니다
 
 // 서비스 목록. on:false 면 메뉴와 바닥글에 나오지 않습니다. 주소를 바꿀 때도 여기만 고칩니다
 const S={
   book:    {on:true, href:'bookkeeping/',   name:'세무기장'},
   setup:   {on:true, href:'company-setup/', name:'법인설립', desc:'상담부터 등기, 사업자등록까지'},
   hb:      {on:true, href:'hantaxbook/',    name:'한택스북 소개', desc:'낼 세금과 회사 숫자를 보는 화면'},
-  one:     {on:true, href:'hantaxbook-one/',name:'한택스북 <i class="one">ONE</i>', desc:'1년 치 장부와 법인세 신고를 한 번에', badge:'2월 접수', alt:'법인세 신고대행'},
+  one:     {on:true, href:'hantaxbook-one/',name:'한택스북 <i class="one">ONE</i>', desc:'1년 치 장부와 법인세 신고를 한 번에', badge:'2월 접수', on2:'2027-02-01|접수 중', alt:'법인세 신고대행'},
   view:    {on:true, href:'hantaxbook-view/',name:'한택스북 <i class="view">VIEW</i>', desc:'세무사는 그대로, 회사 숫자만 확인', badge:'출시 예정'},
   link:    {on:true, href:'year-end/',      name:'한택스북 <i class="link">LINK</i>', desc:'인사팀 대신 직원과 직접 연말정산', alt:'연말정산 대행'},   // hantaxbook-link/ 페이지를 만들면 href 만 바꿉니다
 };
@@ -60,7 +60,7 @@ for(const f of files){
     const v=it.svc?S[it.svc]:null; if(v&&!v.on) return '';
     const h=v?v.href:it.href, name=v?(it.as==='alt'?v.alt:v.name):it.name;
     const desc=v?(it.as==='alt'?v.name:v.desc):it.desc;
-    return `          <a ${attrs(h)}${v?` data-svc="${it.svc}"`:''} data-loc="menu"${here(h)?' aria-current="page"':''}><b>${name}${v&&v.badge?` <em>${v.badge}</em>`:''}</b>${desc?`<small>${desc}</small>`:''}</a>`;
+    return `          <a ${attrs(h)}${v?` data-svc="${it.svc}"`:''} data-loc="menu"${here(h)?' aria-current="page"':''}><b>${name}${v&&v.badge?` <em${v.on2?` data-on="${v.on2}"`:''}>${v.badge}</em>`:''}</b>${desc?`<small>${desc}</small>`:''}</a>`;
   };
   const top=(m,i)=>{
     if(!m.items) return `      <a ${attrs(m.href)}${m.svc?` data-svc="${m.svc}"`:''} data-loc="menu"${here(m.href)?' aria-current="page"':''}>${m.name}</a>`;

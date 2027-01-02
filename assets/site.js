@@ -14,12 +14,12 @@ var BANNERS = [
   },
   {
     id: 'one-2027-02',
-    on: false,
+    on: true,
     from: '2027-02-01',
     to: '2027-03-31',
     badge: 'ONE',
     color: 'one',
-    text: '12월 결산 법인의 법인세 신고, 1년 치 장부부터 한 번에 맡기세요',
+    text: '법인세 신고, 1년 치 장부부터 한 번에',
     url: '/hantaxbook-one/'
   }
 ];
@@ -41,6 +41,15 @@ var BANNERS = [
     bar.appendChild(a); bar.appendChild(x);
     document.currentScript.parentNode.insertBefore(bar, document.currentScript);
   }
+
+  // 정한 날부터 글자 바꾸기: <b data-on="2027-02-01|접수 중">2월 접수</b> 는 2월 1일 0시(한국)부터 '접수 중'으로 보입니다
+  window.since = function (d) { return d <= today; };
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('[data-on]'), function (e) {
+      var v = e.getAttribute('data-on').split('|');
+      if (since(v[0])) e.textContent = v[1];
+    });
+  });
 
   // 메뉴: 마우스를 올리면 펼쳐지는 것은 style.css, 누르기·키보드·휴대폰 접이식은 여기
   var subs = function () { return [].slice.call(document.querySelectorAll('.has-sub>button')); };
