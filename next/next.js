@@ -33,7 +33,7 @@ else (function(){
   // 간편 계산기. 계산식은 assets/incorporation-core.js
   var box=id('calc-box');
   if(box&&typeof incorporation==='function'){
-    var f=function(n){return id('n-'+n);},comma=function(v){return v?v.toLocaleString('ko-KR'):'';},put=function(k,v){if(f(k)) f(k).textContent=v;},used=false,last=null,before=null;
+    var f=function(n){return id('n-'+n);},comma=function(v){return v?v.toLocaleString('ko-KR'):'';},put=function(k,v){if(f(k)) f(k).textContent=v;},sent=false,last=null,before=null;
     // 지금 넣은 값 읽기, 넣기 (상세 계산기로 넘길 때와 되돌릴 때도 같은 모양). mode, rate: 법인전환 뒤 감면 가정
     var read=function(){
       var v={income:num(f('income').value),salary:num(f('salary').value),red:0,mode:'unknown',rate:0,card:0,over:false}; if(!full) return v;
@@ -69,7 +69,9 @@ else (function(){
       f(k+'-s').addEventListener('input',function(){f(k).value=comma(+f(k+'-s').value);if(k==='income'){if(num(f('salary').value)>num(f('income').value))f('salary').value=f('income').value;limit();}});
     });
     if(full) f('card').addEventListener('input',function(){f('card').value=comma(num(f('card').value));});
-    var hit=function(){run();if(!used){used=true;if(window.gtag)gtag('event','calc_run',{loc:full?'next-conversion':'next-home'});}};   // 금액은 보내지 않습니다
+    // 손으로 바꾼 값은 이 탭에 적어 두어 뒤로 가기, 상세 계산기로 이어집니다. 통계에는 처음 한 번 「썼다」는 것만 보내고 금액은 보내지 않습니다 (처음 보이는 예시 계산은 세지 않음)
+    var store=function(){keep('next-calc',full?last:Object.assign({},got('next-calc'),{income:last.income,salary:last.salary}));};
+    var hit=function(){run();store();if(!sent){sent=true;if(window.gtag)gtag('event','calc_run',{loc:full?'next-conversion':'next-home'});}};
     box.addEventListener('input',hit); box.addEventListener('change',hit);
     f('see').addEventListener('click',function(){(f('out').hidden?f('err'):f('out')).scrollIntoView({block:'start',behavior:'smooth'});});
     var s=got('next-calc');
@@ -78,23 +80,27 @@ else (function(){
     $('[data-case]').forEach(function(a){a.addEventListener('click',function(){
       var v=a.getAttribute('data-case').split(',');
       if(f('undo').hidden) before=read();
-      write({income:+v[0],salary:+v[1],red:+v[2],mode:v[3],rate:0,card:0,over:false}); used=true;
+      write({income:+v[0],salary:+v[1],red:+v[2],mode:v[3],rate:0,card:0,over:false}); store(); if(window.gtag)gtag('event','case_apply',{loc:a.getAttribute('data-loc')});
       f('undo').hidden=false; put('undo-t',a.getAttribute('data-n')+'의 조건을 넣었습니다.'); box.scrollIntoView({block:'start',behavior:'smooth'}); f('undo-t').focus({preventScroll:true});
     });});
-    if(f('undo')) f('undo-b').addEventListener('click',function(){write(before);f('undo').hidden=true;f('income').focus({preventScroll:true});});
-    $('[data-carry]').forEach(function(a){a.addEventListener('click',function(){if(last&&(used||s))keep('next-calc',full?last:Object.assign({},got('next-calc'),{income:last.income,salary:last.salary}));});});
+    if(f('undo')) f('undo-b').addEventListener('click',function(){write(before);store();f('undo').hidden=true;f('income').focus({preventScroll:true});});
   }
 
-  // 전환 전 체크리스트: 고른 항목을 모아 보여 주고, 상담 신청서로 넘어갈 때만 탭에 적어 둡니다. 신청서에서 동의해야 실제로 전달됩니다
+  // 전환 전 체크리스트: 고른 항목을 모아 보여 주고 이 탭에 적어 둡니다. 이 페이지의 상담 단추로 가면 신청서에 보이고, 거기서 동의해야 실제로 전달됩니다
   var ck=id('check-form');
-  if(ck){var out=id('check-out'),go=id('check-go'),sum=function(){
+  if(ck){var out=id('check-out'),go=id('check-go'),low=document.querySelector('.n-mbar .btn'),lowT=low.textContent,told=false,sum=function(){
     var on=$('input:checked',ck);
     id('check-n').textContent=on.length?'대표님이 법인전환 전에 확인하실 사항은 '+on.length+'가지입니다.':'해당하는 항목을 골라 주세요.';
     out.textContent='';on.forEach(function(c){var li=document.createElement('li'),h=document.createElement('b');h.textContent=c.getAttribute('data-t');li.appendChild(h);li.appendChild(document.createTextNode(c.getAttribute('data-d')));out.appendChild(li);});
     id('check-hint').hidden=!!on.length; go.textContent=on.length?'선택한 내용으로 상담 신청하기':'법인전환 상담 신청하기';
-  };
-  ck.addEventListener('change',sum);sum();
-  go.addEventListener('click',function(){var l=$('input:checked',ck).map(function(c){return c.getAttribute('data-t');});if(l.length)keep('next-check',l);else try{sessionStorage.removeItem('next-check');}catch(e){}});}
+    low.textContent=on.length?'고른 '+on.length+'가지로 상담 신청':lowT;
+  },back=function(){var l=got('next-check')||[];$('input',ck).forEach(function(c){c.checked=l.indexOf(c.getAttribute('data-t'))>=0;});sum();};
+  ck.addEventListener('change',function(){
+    var l=$('input:checked',ck).map(function(c){return c.getAttribute('data-t');});
+    if(l.length)keep('next-check',l);else try{sessionStorage.removeItem('next-check');}catch(e){}
+    sum(); if(!told){told=true;if(window.gtag)gtag('event','checklist_select',{loc:'next-conversion'});}   // 무엇을 골랐는지는 보내지 않습니다
+  });
+  back(); addEventListener('pageshow',function(e){if(e.persisted)back();});}
 
   // 어디까지 정하셨나요?
   var rf=id('ready'),ro=id('ready-out');

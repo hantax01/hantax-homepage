@@ -23,6 +23,6 @@
     else if(p.indexOf('book.hantax47.com/demo')>=0) gtag('event','sample_click',{loc:loc});
     else if(/(^|\/)consult\/?$/.test(p)) gtag('event','consult_click',{loc:loc,service:(h.match(/[?&]service=([a-z,]+)/)||[])[1]||page});
     else if(page!=='column'&&/(^|\/)column\/[a-z0-9-]+\.html$/.test(p)) gtag('event','column_click',{column:p.split('/').pop().replace('.html',''),loc:loc,service:page});
-    else if(a.id==='calc') gtag('event','calc_run');
+    else if(a.id==='calc'&&e.isTrusted) gtag('event','calc_run');
   },true);
 })();

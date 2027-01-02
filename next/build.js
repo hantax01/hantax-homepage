@@ -10,8 +10,10 @@ const BASE=process.env.NEXT_BASE||'https://www.hantax47.com/next/';
 const OPEN=process.env.NEXT_OPEN==='1'||false;
 // ★ 세무사 검토. 전환 방법의 법 조문 설명은 검토자와 검토일을 적어야(예: ['한진식 세무사','2027-01-20']) 공개판에 나옵니다. 그 전에는 미리보기에만 보입니다
 const LAW_REVIEW=null;
+// ★ 계산기와 본문을 세무사가 모두 검토한 날. 적으면(예: '2027-01-20') 첫 화면의 세무사 이름 옆에 검토 기준일이 나옵니다. 실제로 검토를 마친 뒤에만 적습니다
+const REVIEWED='';
 const OUT=process.env.NEXT_OUT||__dirname;
-const VER=3;   // next.css, next.js 를 고치면 1 올립니다
+const VER=4;   // next.css, next.js 를 고치면 1 올립니다
 const CORE=2;  // assets/incorporation-core.js, incorporation-result.css 를 고치면 1 올립니다 (tools/incorporation.html 도 같이)
 
 const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8').replace(/\r\n/g,'\n');
@@ -33,6 +35,7 @@ const I={
   flow:svg('<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M5 8v8M10 6h10M10 12h10M10 18h10"/>'),
   chart:svg('<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>'),
 };
+const BY=`<p class="n-by"><a href="#tax-accountant">한진식 세무사 · 여의도 한택스</a>${REVIEWED?`<span>세무 내용 검토 기준일 ${REVIEWED.replace(/-/g,'.')}</span>`:''}</p>`;
 const strip=s=>s.replace(/<[^>]+>/g,'');
 
 /* ---------- 간편 계산기 ---------- */
@@ -67,12 +70,11 @@ ${full?`      <details class="n-more" data-wide><summary>세금과 보험료 비
         <tr class="k"><th scope="row">대표자 실제 수령액</th><td id="n-p-cash"></td><td id="n-c-cash"></td></tr>
         <tr class="k"><th scope="row" id="n-left-t">법인에 남는 자금</th><td>없음</td><td id="n-c-left"></td></tr></tbody></table><p class="n-tiny" id="n-red-is"></p></details>
 `:''}    </div>
-    <p class="n-warn">넣으신 조건으로 계산한 <b>추정치</b>입니다. 전환할 때 드는 비용과 나중에 배당이나 퇴직금으로 꺼낼 때의 세금은 들어 있지 않습니다.</p>
+    <ul class="n-warn"><li>넣으신 조건으로 계산한 <b>추정치</b>입니다.</li><li>법인에 남는 자금은 회사 돈이며, 대표님의 실수령액과 다릅니다.</li><li>법인으로 바꿀 때 한 번 드는 비용은 들어 있지 않아 따로 검토해야 합니다.</li><li>배당이나 퇴직금으로 받으실 때의 세금은 따로 붙습니다.</li><li>넣으신 금액은 서버로 전송되지 않고 이 브라우저 안에서만 계산합니다.</li></ul>
 ${full?`    <details class="n-more"><summary>계산에 쓴 기준 보기</summary><ul><li>다른 소득은 없다고 보았고 부양가족 같은 소득공제는 넣지 않았습니다.</li><li>보험료는 국민연금과 건강보험(장기요양 포함)입니다. 법인은 회사가 내는 몫까지 더했습니다.</li><li>개인사업자 건강보험료는 사업이익으로만 계산했습니다. 재산에 따라 더 나올 수 있습니다.</li><li>감면은 개인과 법인을 따로 계산합니다. 법인 감면을 모르겠다고 하시면 받지 못하는 경우로 계산하고, 같은 감면율을 받는 경우를 함께 보여 드립니다.</li><li>감면율은 비교를 위한 가정입니다. 감면을 많이 받아도 법에서 정한 최소한의 세금(최저한세)은 내야 할 수 있는데, 그 금액은 계산에 넣지 않았습니다.</li><li>법인에 남는 자금은 사업이익에서 급여, 회사 부담 보험료, 법인세를 뺀 금액입니다. 이익보다 많이 나가면 추가 필요 자금으로 보여 드립니다.</li></ul></details>
-    ${ext('계산 과정까지 자세히 보기',calc('conversion'),'btn btn-ghost n-w',' data-carry data-svc="calc-incorporation" data-loc="next-calc"')}
-`:`    ${ext('개인·법인 세금 비교하기','%R%conversion/#calc','btn btn-primary n-w',' data-carry data-svc="next-conversion" data-loc="home-calc"')}
-`}    <p class="n-tiny">넣으신 금액은 한택스로 전송되지 않고 이 브라우저 안에서만 계산합니다.</p>
-  </div>`;
+    ${ext('계산 과정까지 자세히 보기',calc('conversion'),'btn btn-ghost n-w',' data-svc="calc-incorporation" data-loc="next-calc"')}
+`:`    ${ext('개인·법인 세금 비교하기','%R%conversion/#calc','btn btn-primary n-w',' data-svc="next-conversion" data-loc="home-calc"')}
+`}  </div>`;
 }
 
 /* ---------- 누가 무엇을 하는지 ---------- */
@@ -276,7 +278,7 @@ const FIRST=[['대표자 급여를 정했어요','급여를 시작하면 4대보
 // dir, 메뉴 표시(nav), 통계 이름(pg), 제목, 설명, 휴대폰 아래 버튼(bar), 본문
 const P=[
 {dir:'',pg:'next',title:'한택스 NEXT | 여의도 한택스의 법인설립·법인전환',desc:'법인을 만들기 전 세금 검토부터 설립과 전환, 이후 세무관리까지. 여의도 한택스의 법인설립·개인사업자 법인전환 안내입니다.',
- faq:'home',bar:['상담 신청하기','%R%contact/'],body:`<section class="hero n-hero"><div class="wrap"><span class="eyebrow">여의도 한택스 · 법인설립 및 법인전환</span><h1>사업의 다음 단계,<br><em>한택스 NEXT</em></h1><p class="lead">법인을 만들기 전 세금 검토부터<br>설립과 전환, 이후 세무관리까지 함께합니다.</p>
+ faq:'home',bar:['상담 신청하기','%R%contact/'],body:`<section class="hero n-hero"><div class="wrap"><span class="eyebrow">여의도 한택스 · 법인설립 및 법인전환</span><h1>사업의 다음 단계,<br><em>한택스 NEXT</em></h1><p class="lead">법인을 만들기 전 세금 검토부터<br>설립과 전환, 이후 세무관리까지 함께합니다.</p>${BY}
   ${pick('%R%start/','%R%conversion/',['처음 법인을 만들고 싶어요.','설립 비용과 절차, 준비사항을 확인해 보세요.'],['법인으로 바꾸면 유리할까요?','개인사업자와 법인사업자의 세금을 비교해 보세요.'],'법인설립 알아보기','법인전환 진단하기')}
 </div></section>
 <section class="sec" id="why"><div class="wrap n-why"><div>${hd('왜 한택스 NEXT인가요','법인을 만드는 과정부터<br><em>법인을 운영하는 과정까지</em> 생각합니다.')}</div>
@@ -300,7 +302,7 @@ ${cta('아직 정하지 못하셨어도<br><em>괜찮습니다.</em>','상담에
 
 {dir:'start/',nav:'start/',pg:'next-setup',title:'법인설립 비용·절차와 사업자등록 | 여의도 한택스 NEXT',desc:'법인설립 비용이 무엇으로 나뉘는지, 등기 전에 확인할 세금, 자본금과 지분, 임원 구성, 전자서명부터 사업자등록까지의 순서를 안내합니다.',crumb:'법인설립',
  faq:'start',svc:['법인설립 세무 지원','법인설립 전 세무 검토와 사업자등록. 법인등기는 협력 법무법인이 진행'],bar:['설립 비용 상담 신청',consult('setup','start')],body:`<section class="hero n-split"><div class="wrap"><div><span class="eyebrow">법인설립</span><h1>법인을 만들기 전에<br><em>비용과 순서부터.</em></h1><p class="lead">예정 지역과 자본금을 알려 주시면 비용을 항목별로 나누어 안내합니다. 아직 정하지 못한 것은 상담에서 함께 정합니다.</p>
-  <div class="btns">${ext('설립 비용 상담 신청',consult('setup','start'),'btn btn-primary',' data-loc="hero"')}${ext('설립 신청서 작성',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-hero"')}</div></div>
+  <div class="btns">${ext('설립 비용 상담 신청',consult('setup','start'),'btn btn-primary',' data-loc="hero"')}${ext('설립 신청서 작성',apply('start'),'btn btn-ghost',' data-svc="setup-apply" data-loc="next-start-hero"')}</div>${BY}</div>
   <div class="n-calc" id="cost"><div class="n-ch"><h2>본점 지역에 따라 세금이 달라집니다</h2><p>자본금 ${won(CAP)}으로 세울 때 · 2027년 기준</p></div>
     <div class="n-two"><div><p><span>과밀억제권역 밖</span><b>${w0(regTax(0))}</b></p><div class="n-bar"><i class="t" style="flex:${Math.round(regTax(0)/1000)}"></i><i class="e" style="flex:${Math.round((regTax(1)-regTax(0))/1000)}"></i></div></div><div><p><span>과밀억제권역 안 <small>서울 전역 등</small></span><b>${w0(regTax(1))}</b></p><div class="n-bar"><i class="t" style="flex:1"></i></div></div></div>
     <p class="n-warn">등록면허세, 지방교육세, 전자신청 공과금을 더한 금액입니다. 법무법인과 한택스 보수는 들어 있지 않습니다. 산업단지나 정해진 업종은 권역 안이라도 낮은 쪽 금액으로 계산합니다.</p>
@@ -330,7 +332,7 @@ ${cta('비용부터 확인하고<br><em>시작하세요.</em>','기본 사항을
 
 {dir:'conversion/',nav:'conversion/',pg:'next-conversion',title:'개인사업자 법인전환 세금 비교와 상담 | 여의도 한택스 NEXT',desc:'개인사업자로 남을 때와 법인으로 바꿀 때의 소득세와 법인세, 건강보험료, 대표자가 받는 돈을 바로 비교하고 전환 방법과 확인할 내용을 안내합니다.',crumb:'법인전환',
  faq:'conversion',svc:['개인사업자 법인전환 검토','개인사업자 유지와 법인전환의 세금 비교, 전환 방법 검토, 사업양수도와 사업자등록. 법인등기는 협력 법무법인이 진행'],bar:['법인전환 상담 신청',consult('conversion','conversion')],body:`<section class="hero n-split" id="calc"><div class="wrap"><div><span class="eyebrow">개인사업자 법인전환</span><h1>법인으로 바꾸면<br><em>정말 유리할까요?</em></h1><p class="lead">소득세와 법인세, 대표자 급여, 건강보험료, 회사에 남는 자금까지 함께 비교합니다.</p>
-  <div class="btns">${ext('개인·법인 세금 비교하기','#calc-box','btn btn-primary',' data-loc="hero"')}${ext('법인전환 상담 신청하기',consult('conversion','conversion'),'btn btn-ghost',' data-loc="hero"')}</div></div>
+  <div class="btns">${ext('개인·법인 세금 비교하기','#calc-box','btn btn-primary',' data-loc="hero"')}${ext('법인전환 상담 신청하기',consult('conversion','conversion'),'btn btn-ghost',' data-loc="hero"')}</div>${BY}</div>
   ${calcBox(true)}</div></section>
 <section class="sec" id="read"><div class="wrap">${hd('결과 읽는 법','세금이 얼마나 줄어드는지,<br><em>내게 얼마나 남는지.</em>','대표자가 실제로 사용할 수 있는 금액과 회사에 남는 자금, 전환 과정에서 드는 비용까지 함께 확인하세요.')}
   ${steps([['대표자가 쓸 돈','급여에서 세금과 보험료를 뺀 금액입니다. 생활비로 필요한 금액이 되는지 먼저 보세요.'],['회사에 남길 돈','회사 돈이라 바로 꺼내 쓸 수 없습니다. 배당이나 퇴직금으로 받을 때 세금이 다시 붙습니다.'],['전환할 때 한 번 드는 비용','등기 비용과 자산을 옮길 때 내는 세금입니다. 계산기에 들어 있지 않아 상담에서 따로 확인합니다.']])}
@@ -340,7 +342,7 @@ ${cta('비용부터 확인하고<br><em>시작하세요.</em>','기본 사항을
   <div><h3>개인사업자 유지도 함께 검토할 경우</h3><ul><li>이익의 대부분을 생활비로 쓰고 있습니다</li><li>지금 받고 있는 세금 감면이 큽니다</li><li>법인을 유지하는 데 드는 비용이 부담스럽습니다</li><li>앞으로의 사업 규모와 계획이 확실하지 않습니다</li></ul></div></div>
   <p class="n-note">소득금액 하나만 보고 전환할 때가 되었다고 말씀드리지 않습니다. 같은 이익이라도 돈을 어떻게 쓰실지에 따라 결론이 달라집니다.</p></div></section>
 <section class="sec" id="check"><div class="wrap">${hd('전환 전 체크리스트','우리 사업에 해당하는 것을<br><em>골라 보세요.</em>','고르신 항목으로 전환 전에 확인할 내용을 모아 드립니다. 전환이 유리한지까지 판단하지는 않습니다.')}
-  <div class="n-ck"><form id="check-form"><fieldset class="n-chk"><legend>해당하는 항목</legend>${CHECK.map(([t,a,d])=>`<label><input type="checkbox" data-t="${a}" data-d="${d}"><span>${t}</span></label>`).join('')}</fieldset></form>
+  <div class="n-ck"><form id="check-form" autocomplete="off"><fieldset class="n-chk"><legend>해당하는 항목</legend>${CHECK.map(([t,a,d])=>`<label><input type="checkbox" data-t="${a}" data-d="${d}"><span>${t}</span></label>`).join('')}</fieldset></form>
   <div class="n-sum" aria-live="polite"><h3 id="check-n">해당하는 항목을 골라 주세요.</h3><p id="check-hint">고르시면 상담에서 함께 확인할 내용이 여기에 정리됩니다.</p><ol id="check-out"></ol>
     ${ext('법인전환 상담 신청하기',consult('conversion','conversion'),'btn btn-primary',' id="check-go" data-loc="check"')}<p class="n-tiny">고르신 항목은 상담 신청서에서 함께 보내는 데 동의하신 경우에만 한택스에 전달됩니다.</p></div></div></div></section>
 <section class="sec soft" id="ways"><div class="wrap">${hd('전환 방법 검토','우리 사업에 맞는<br><em>법인전환 방법을 검토합니다.</em>','사업을 어떻게 옮길지, 세금을 줄이는 특례를 쓸 수 있는지, 영업권을 평가할지는 서로 다른 문제입니다. 세 가지를 나누어 살펴봅니다.')}${ways()}</div></section>

@@ -47,7 +47,7 @@
 .err{display:none;background:var(--seal-soft);color:var(--seal);border-radius:10px;padding:13px 16px;font-size:14px;margin-top:16px;text-align:center}
 @media(max-width:560px){.topics{grid-template-columns:1fr}}
 </style>
-<script src="../assets/ga.js?v=5" async></script>
+<script src="../assets/ga.js?v=6" async></script>
 </head>
 <body>
 
@@ -222,7 +222,7 @@ form.addEventListener('submit',async e=>{
   try{
     const res=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({name,phone,time,topics,detail:(form.detail.value.trim()+'\n\n들어온 곳: '+came).trim(),website:form.website.value})});
     const out=await res.json();
-    if(out.ok){form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead',{from:came,service:[...form.querySelectorAll('input[name=topics]:checked')].map(c=>c.dataset.key).join(',')});window.scrollTo({top:0,behavior:'smooth'});}
+    if(out.ok){try{['next-calc','next-check'].forEach(k=>sessionStorage.removeItem(k));}catch(e){}form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead',{from:came,service:[...form.querySelectorAll('input[name=topics]:checked')].map(c=>c.dataset.key).join(',')});window.scrollTo({top:0,behavior:'smooth'});}
     else throw new Error('fail');
   }catch(ex){err.style.display='block';btn.disabled=false;btn.textContent='상담 신청하기';}
 });
