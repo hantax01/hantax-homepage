@@ -368,6 +368,7 @@ ${DATA.faq.map(([q,a])=>`      <details><summary>${q}</summary><p>${html(a)}</p>
       ${cta('view-bottom')}
       ${demo('view-bottom-demo')}
     </div>
+    <p class="cta-sub" style="margin:20px 0 0"><a href="../consult/?topic=view">원하는 시간에 전화 상담 신청하기 →</a></p>
   </div>
 </section>
 </main>

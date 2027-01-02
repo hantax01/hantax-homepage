@@ -29,7 +29,9 @@
 .topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .topics label{display:flex;align-items:center;gap:9px;font-weight:500;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;margin:0}
 .topics label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
-.topics input{width:17px;height:17px;accent-color:var(--blue)}
+.topics label small{display:block;margin:1px 0 0;font-size:13px}
+.cform .agree{display:flex}
+.topics input{flex:none;width:17px;height:17px;accent-color:var(--blue)}
 .agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--char);background:var(--soft);border-radius:10px;padding:14px 16px}
 .agree input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue)}
 .agree a{color:var(--blue);text-decoration:underline}
@@ -47,7 +49,7 @@
 </head>
 <body>
 
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 <header class="nav">
   <div class="wrap">
     <a href="../" class="logo" aria-label="한택스 홈"><img src="../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"></a>
@@ -67,16 +69,16 @@
       <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-2">세무서비스</button>
         <div class="sub" id="sub-2">
           <a href="../company-setup/" data-svc="setup" data-loc="menu"><b>법인설립</b><small>상담부터 등기, 사업자등록까지</small></a>
-          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>법인세 신고대행 <em data-on="2027-02-01|접수 중;2027-03-26|접수 마감">2월 접수</em></b><small>한택스북 <i class="one">ONE</i></small></a>
+          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>법인세 신고대행 <em data-one="badge">2월 1일 접수 시작</em></b><small>한택스북 <i class="one">ONE</i></small></a>
           <a href="../year-end/" data-svc="link" data-loc="menu"><b>연말정산 대행</b><small>한택스북 <i class="link">LINK</i></small></a>
         </div>
       </div>
       <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-3">한택스북</button>
         <div class="sub" id="sub-3">
           <a href="../hantaxbook/" data-svc="hb" data-loc="menu"><b>한택스북 소개</b><small>낼 세금과 회사 숫자를 보는 화면</small></a>
-          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>한택스북 <i class="one">ONE</i> <em data-on="2027-02-01|접수 중;2027-03-26|접수 마감">2월 접수</em></b><small>1년 치 장부와 법인세 신고를 한 번에</small></a>
-          <a href="../hantaxbook-view/" data-svc="view" data-loc="menu"><b>한택스북 <i class="view">VIEW</i> <em>출시 예정</em></b><small>세무사는 그대로, 회사 숫자만 확인</small></a>
-          <a href="../year-end/" data-svc="link" data-loc="menu"><b>한택스북 <i class="link">LINK</i></b><small>인사팀 대신 직원과 직접 연말정산</small></a>
+          <a href="../hantaxbook-one/" data-svc="one" data-loc="menu"><b>한택스북 <i class="one">ONE</i> <em data-one="badge">2월 1일 접수 시작</em></b><small>1년 치 장부와 법인세 신고를 한 번에</small></a>
+          <a href="../hantaxbook-view/" data-svc="view" data-loc="menu"><b>한택스북 <i class="view">VIEW</i> <em>출시 예정</em></b><small>세무사는 그대로, 우리 회사는 더 잘 보이게</small></a>
+          <a href="../year-end/" data-svc="link" data-loc="menu"><b>한택스북 <i class="link">LINK</i></b><small>자료 수집과 직원 응대까지 대신</small></a>
           <a href="https://book.hantax47.com/demo" target="_blank" rel="noopener" data-loc="menu"><b>실제 화면 체험하기</b><small>로그인 없이 가상 회사로 둘러보기</small></a>
           <a href="https://book.hantax47.com/login" target="_blank" rel="noopener" data-loc="menu"><b>고객 로그인</b><small>한택스북을 쓰고 계신 회사</small></a>
         </div>
@@ -117,17 +119,20 @@
       <div class="fld">
         <label>문의하실 항목 <span class="req">*</span><small>복수 선택 가능</small></label>
         <div class="topics">
-          <label><input type="checkbox" name="topics" value="사업자 세무기장">사업자 세무기장</label>
-          <label><input type="checkbox" name="topics" value="법인설립·법인전환">법인설립·법인전환</label>
-          <label><input type="checkbox" name="topics" value="부가세·종소세·법인세 등 신고대행">부가세·종소세·법인세 등 신고대행</label>
-          <label><input type="checkbox" name="topics" value="세무조사 대응">세무조사 대응</label>
-          <label><input type="checkbox" name="topics" value="양도·상속·증여세 등 재산세">양도·상속·증여세 등 재산세</label>
-          <label><input type="checkbox" name="topics" value="기타">기타</label>
+          <label><input type="checkbox" name="topics" data-key="book" value="세무기장"><span>세무기장<small>신규 기장·세무사 변경</small></span></label>
+          <label><input type="checkbox" name="topics" data-key="setup" value="법인설립·법인전환"><span>법인설립·법인전환</span></label>
+          <label><input type="checkbox" name="topics" data-key="one" value="법인세 신고대행 (한택스북 ONE)"><span>법인세 신고대행<small>한택스북 ONE</small></span></label>
+          <label><input type="checkbox" name="topics" data-key="view" value="경영관리 서비스 (한택스북 VIEW)"><span>경영관리 서비스<small>한택스북 VIEW</small></span></label>
+          <label><input type="checkbox" name="topics" data-key="link" value="연말정산 대행 (한택스북 LINK)"><span>연말정산 대행<small>한택스북 LINK</small></span></label>
+          <label><input type="checkbox" name="topics" data-key="etc" value="기타 세금 신고대행"><span>기타 세금 신고대행<small>부가세·종합소득세 등</small></span></label>
+          <label><input type="checkbox" name="topics" data-key="audit" value="세무조사 대응"><span>세무조사 대응</span></label>
+          <label><input type="checkbox" name="topics" data-key="asset" value="양도·상속·증여세"><span>양도·상속·증여세</span></label>
+          <label><input type="checkbox" name="topics" data-key="other" value="기타 상담"><span>기타 상담</span></label>
         </div>
       </div>
       <div class="fld">
         <label for="f-detail">문의하실 상세 내용 <small>선택사항 · 남겨주시면 상담에 도움이 됩니다</small></label>
-        <textarea id="f-detail" name="detail" maxlength="2000"></textarea>
+        <textarea id="f-detail" name="detail" maxlength="1900"></textarea>
       </div>
       <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="agree"><input type="checkbox" id="f-agree" required><span>개인정보 수집·이용에 동의합니다. 수집한 정보는 상담 연락에만 사용하고, 목적 달성 후 지체 없이 파기합니다. <a href="../privacy/" target="_blank" rel="noopener">개인정보처리방침 보기</a></span></label>
@@ -168,6 +173,14 @@ mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classList.remove("menu-open");mb.setAttribute("aria-expanded","false");}});
 
 const form=document.getElementById('cform'),err=document.getElementById('f-err'),btn=document.getElementById('f-submit');
+// 들어온 서비스에 맞는 항목을 미리 골라 둡니다. 주소의 ?topic= 이 먼저이고, 없으면 바로 전에 보던 페이지로 판단합니다
+const qs=new URLSearchParams(location.search);
+let prev='';try{const r=new URL(document.referrer);if(r.host===location.host)prev=r.pathname.replace(/index\.html$/,'');}catch(e){}
+const key=qs.get('topic')||{'/bookkeeping/':'book','/company-setup/':'setup','/hantaxbook-one/':'one','/hantaxbook-view/':'view','/year-end/':'link'}[prev]||'';
+const pick=[...form.querySelectorAll('input[name=topics]')].find(c=>c.dataset.key===key);
+if(pick) pick.checked=true;
+const came=(qs.get('from')||(pick?key:'')||prev||'direct').replace(/[^a-z0-9\/._-]/gi,'').slice(0,60);
+
 form.addEventListener('submit',async e=>{
   e.preventDefault(); err.style.display='none';
   const name=form.name.value.trim(),phone=form.phone.value.trim(),time=form.time.value.trim();
@@ -177,9 +190,9 @@ form.addEventListener('submit',async e=>{
   if(!document.getElementById('f-agree').checked){alert('개인정보 수집·이용에 동의해 주세요.');return;}
   btn.disabled=true;btn.textContent='전송 중...';
   try{
-    const res=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({name,phone,time,topics,detail:form.detail.value.trim(),website:form.website.value})});
+    const res=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({name,phone,time,topics,detail:(form.detail.value.trim()+'\n\n들어온 곳: '+came).trim(),website:form.website.value})});
     const out=await res.json();
-    if(out.ok){form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead',{from:new URLSearchParams(location.search).get('from')||'direct'});window.scrollTo({top:0,behavior:'smooth'});}
+    if(out.ok){form.style.display='none';document.getElementById('cdone').style.display='block';if(window.gtag)gtag('event','generate_lead',{from:came,service:[...form.querySelectorAll('input[name=topics]:checked')].map(c=>c.dataset.key).join(',')});window.scrollTo({top:0,behavior:'smooth'});}
     else throw new Error('fail');
   }catch(ex){err.style.display='block';btn.disabled=false;btn.textContent='상담 신청하기';}
 });

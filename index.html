@@ -112,6 +112,9 @@
 .hero .cta-sub{color:rgba(255,255,255,.62)}
 .hero .cta-call{margin-top:10px}
 .hero .cta-call a{display:inline-block}
+.hero .cta-svc{margin-top:26px}
+.hero .cta-svc a{display:inline-block;padding:6px 10px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.hero .cta-svc a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
 /* 01 한택스북: 앱 아래 탭처럼 고르면 설명과 휴대폰 화면이 함께 바뀝니다 */
 .tour{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"head stage" "tabs stage" "panel stage" "btns stage";column-gap:72px;align-items:start}
@@ -186,7 +189,7 @@
   <symbol id="i-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"/></symbol>
 </svg>
 
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 <header class="nav">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="한택스 홈"><img src="assets/logo.webp" alt="HanTax Story" width="150" height="46"></a>
@@ -206,16 +209,16 @@
       <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-2">세무서비스</button>
         <div class="sub" id="sub-2">
           <a href="company-setup/" data-svc="setup" data-loc="menu"><b>법인설립</b><small>상담부터 등기, 사업자등록까지</small></a>
-          <a href="hantaxbook-one/" data-svc="one" data-loc="menu"><b>법인세 신고대행 <em data-on="2027-02-01|접수 중;2027-03-26|접수 마감">2월 접수</em></b><small>한택스북 <i class="one">ONE</i></small></a>
+          <a href="hantaxbook-one/" data-svc="one" data-loc="menu"><b>법인세 신고대행 <em data-one="badge">2월 1일 접수 시작</em></b><small>한택스북 <i class="one">ONE</i></small></a>
           <a href="year-end/" data-svc="link" data-loc="menu"><b>연말정산 대행</b><small>한택스북 <i class="link">LINK</i></small></a>
         </div>
       </div>
       <div class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-3">한택스북</button>
         <div class="sub" id="sub-3">
           <a href="hantaxbook/" data-svc="hb" data-loc="menu"><b>한택스북 소개</b><small>낼 세금과 회사 숫자를 보는 화면</small></a>
-          <a href="hantaxbook-one/" data-svc="one" data-loc="menu"><b>한택스북 <i class="one">ONE</i> <em data-on="2027-02-01|접수 중;2027-03-26|접수 마감">2월 접수</em></b><small>1년 치 장부와 법인세 신고를 한 번에</small></a>
-          <a href="hantaxbook-view/" data-svc="view" data-loc="menu"><b>한택스북 <i class="view">VIEW</i> <em>출시 예정</em></b><small>세무사는 그대로, 회사 숫자만 확인</small></a>
-          <a href="year-end/" data-svc="link" data-loc="menu"><b>한택스북 <i class="link">LINK</i></b><small>인사팀 대신 직원과 직접 연말정산</small></a>
+          <a href="hantaxbook-one/" data-svc="one" data-loc="menu"><b>한택스북 <i class="one">ONE</i> <em data-one="badge">2월 1일 접수 시작</em></b><small>1년 치 장부와 법인세 신고를 한 번에</small></a>
+          <a href="hantaxbook-view/" data-svc="view" data-loc="menu"><b>한택스북 <i class="view">VIEW</i> <em>출시 예정</em></b><small>세무사는 그대로, 우리 회사는 더 잘 보이게</small></a>
+          <a href="year-end/" data-svc="link" data-loc="menu"><b>한택스북 <i class="link">LINK</i></b><small>자료 수집과 직원 응대까지 대신</small></a>
           <a href="https://book.hantax47.com/demo" target="_blank" rel="noopener" data-loc="menu"><b>실제 화면 체험하기</b><small>로그인 없이 가상 회사로 둘러보기</small></a>
           <a href="https://book.hantax47.com/login" target="_blank" rel="noopener" data-loc="menu"><b>고객 로그인</b><small>한택스북을 쓰고 계신 회사</small></a>
         </div>
@@ -261,6 +264,7 @@
       </div>
       <p class="cta-sub">로그인 없이 가상 회사의 예상 세금과 이익을 볼 수 있습니다.</p>
       <p class="cta-sub cta-call"><a href="tel:0507-1361-6622">전화 0507-1361-6622</a><span aria-hidden="true"> · </span><a href="consult/">원하는 시간에 전화 상담 신청하기 →</a></p>
+      <p class="cta-sub cta-svc"><a href="#services" data-svc="find" data-loc="hero">우리 회사에 맞는 서비스 찾기 <span aria-hidden="true">↓</span></a></p>
     </div>
   </div>
 </section>
@@ -308,21 +312,21 @@
         <img src="assets/htb/tax-paid.webp" width="600" height="1298" loading="lazy" alt="기장을 맡긴 회사가 보는 한택스북 세금납부 화면 (가상 업체)">
       </a>
       <a href="hantaxbook-one/" data-svc="one" data-loc="home-card">
-        <span class="nm"><span>한택스북 <i class="one">ONE</i></span><em data-on="2027-02-01|접수 중;2027-03-26|접수 마감">2월 1일부터 접수</em></span>
+        <span class="nm"><span>한택스북 <i class="one">ONE</i></span><em data-one="badge">2월 1일 접수 시작</em></span>
         <h3>매달 기장 없이 법인세 신고만 맡길 수 있을까요?</h3>
         <p>12월에 결산하는 법인의 1년 치 장부를 만들고, 재무제표와 법인세 신고까지 한 번에 마칩니다.</p>
         <span class="go">ONE 자세히 보기</span>
       </a>
       <a href="hantaxbook-view/" data-svc="view" data-loc="home-card">
         <span class="nm"><span>한택스북 <i class="view">VIEW</i></span><em>출시 예정</em></span>
-        <h3>세무사는 그대로 두고 회사 숫자만 볼 수 있을까요?</h3>
-        <p>지금 세무사무소를 유지하면서 매출과 매입, 예상 부가세를 직접 확인하는 서비스입니다.</p>
+        <h3>세무사를 바꾸지 않고 우리 회사의 경영상황을 볼 수 있을까요?</h3>
+        <p>기존 세무사무소를 유지하면서 매출과 지출, 예상 세금을 한택스북에서 직접 확인하세요.</p>
         <span class="go">VIEW 자세히 보기</span>
       </a>
       <a href="year-end/" data-svc="link" data-loc="home-card">
         <span class="nm"><span>한택스북 <i class="link">LINK</i></span></span>
-        <h3>직원 연말정산, 서류 모으는 일부터 맡길 수 있을까요?</h3>
-        <p>직원 연락처만 주시면 한택스가 직원과 직접 자료를 주고받고 지급명세서 제출까지 마칩니다.</p>
+        <h3>직원 연말정산, 자료 수집과 질문 응대까지 맡길 수 있을까요?</h3>
+        <p>한택스가 직원에게 직접 자료를 받고 질문에 답합니다. 인사담당자가 공제자료를 한 명씩 모으지 않아도 됩니다.</p>
         <span class="go">LINK 자세히 보기</span>
       </a>
       <a href="company-setup/" data-svc="setup" data-loc="home-card">
@@ -341,7 +345,8 @@
     <div class="tour-head">
       <span class="eyebrow rv">01 한택스북</span>
       <h2 class="rv d1">세금부터 통장·급여까지,<br><em>한 화면에서 먼저 봅니다</em></h2>
-      <p class="lead rv d2">한택스와 함께하는 회사가 쓰는 전용 화면입니다. 낼 세금을 신고 전에 미리 계산해 두고, 매출과 통장, 직원 급여를 정리해 보여 드립니다. 담당자가 묻는 거래에 답하고 서류를 주고받는 일도 여기서 합니다.</p>
+      <p class="lead rv d2"><b>한택스 기장 고객</b>은 한택스북에서 예상 세금과 경영상황을 확인하고, 급여와 신고자료까지 관리할 수 있습니다. 담당자가 묻는 거래에 답하고 서류를 주고받는 일도 여기서 합니다.</p>
+      <p class="lead rv d2" style="margin-top:12px">기존 세무사무소를 유지하면서 경영정보를 확인하고 싶으시다면 <a href="hantaxbook-view/" data-svc="view" data-loc="report" style="white-space:nowrap;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px">한택스북 VIEW</a>(출시 예정)를 살펴보세요.</p>
       <p class="tour-hint rv d2"><svg aria-hidden="true"><use href="#i-tap"/></svg><span class="d">메뉴를 눌러 보세요. 오른쪽 화면이 함께 바뀝니다.</span><span class="m">메뉴를 눌러 보세요. 아래 화면이 함께 바뀝니다.</span></p>
     </div>
 

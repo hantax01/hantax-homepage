@@ -3,54 +3,76 @@
    고친 뒤에는 assets/menu-build.js 의 V.site 숫자를 1 올리고 `node assets/menu-build.js` 를 실행하세요. */
 var BANNERS = [
   {
-    id: 'link-2027-01',          // 배너마다 다르게. 방문자가 닫으면 이 이름으로 기억하니, 내용을 바꾸면 이름도 바꾸세요
+    id: 'link-2027-01b',         // 배너마다 다르게. 방문자가 닫으면 이 이름으로 기억하니, 내용을 바꾸면 이름도 바꾸세요
     on: true,                    // 보이기 true / 숨기기 false
     from: '2027-01-02',          // 보이기 시작하는 날 (한국 시간 0시)
     to: '2027-01-31',            // 마지막으로 보이는 날 (그날 밤 12시까지)
     badge: 'LINK',               // 배지 글자. 빼려면 ''
     color: 'link',               // 배지 색: one · view · link · navy
-    text: '직원 연말정산, 인사팀은 연락처만 넘겨주세요',
+    text: '직원 연말정산, 자료 수집부터 직원 응대까지 한택스가 맡습니다',
     url: '/year-end/'
   },
   {
-    id: 'one-2027-02',
+    id: 'one-2027',              // ONE 배너는 날짜 대신 아래 ONE 의 접수 상태를 따릅니다 (접수 중, 마감 임박일 때만)
     on: true,
-    from: '2027-02-01',
-    to: '2027-03-25',
+    one: true,
     badge: 'ONE',
     color: 'one',
-    text: '법인세 신고, 1년 치 장부부터 한 번에',
     url: '/hantaxbook-one/'
   }
 ];
+
+/* 한택스북 ONE 접수 상태. 날짜가 되면 저절로 넘어가고, 배너·메뉴·메인 카드·ONE 페이지 문구가 함께 바뀝니다.
+   신청이 많아 일찍 닫을 때는 now 에 'full' 을 적습니다. 마감 임박을 먼저 띄우려면 'soon', 바로 다음 신고 알림으로 넘기려면 'over'.
+   now 는 앞당기기만 합니다 (접수 시작일을 미루려면 open 날짜를 바꿉니다). 다음 해에는 날짜 네 개와 ONE 페이지의 기간 문구를 고칩니다 */
+var ONE = {
+  now: '',
+  open: '2027-02-01',            // 접수 시작하는 날
+  soon: '2027-03-15',            // '마감 임박' 으로 바뀌는 날
+  last: '2027-03-25',            // 마지막으로 접수받는 날
+  over: '2027-04-01'             // '다음 신고 알림 신청' 으로 바뀌는 날
+};
 
 (function () {
   var root = location.hostname.slice(-11) === 'github.io' ? '/hantax-homepage' : (location.protocol === 'file:' ? (window.SITE_ROOT || '') : '');
   var today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);   // 한국 날짜
   var closed = function (id) { try { return localStorage.getItem('banner:' + id) === '1'; } catch (e) { return false; } };
-  var b = BANNERS.filter(function (x) { return x.on && x.from <= today && today <= x.to && !closed(x.id); })[0];
+
+  // ONE 상태와 상태별 문구. 접수 전(before) 문구는 각 페이지 html 에 적혀 있는 그대로입니다
+  var order = ['before', 'open', 'soon', 'full', 'over'];
+  var auto = today >= ONE.over ? 4 : today > ONE.last ? 3 : today >= ONE.soon ? 2 : today >= ONE.open ? 1 : 0;
+  var state = order[Math.max(auto, order.indexOf(ONE.now))];
+  var d = ONE.last.split('-'), last = +d[1] + '월 ' + +d[2] + '일';
+  var apply = '카카오톡 채팅창에 「ONE 신청」이라고 보내 주시면 신청 방법을 안내해 드립니다. 우리 회사도 되는지 먼저 물어보셔도 됩니다.';
+  var shut1 = '올해 접수는 마감했습니다. 신고가 급하시거나 궁금한 점이 있으시면 카카오톡으로 물어봐 주세요.';
+  var next = '올해 접수는 끝났습니다. 카카오톡 채팅창에 「ONE 알림」이라고 보내 주시면 다음 신고 접수가 시작될 때 알려 드립니다.';
+  var T = {
+    open: { banner: '법인세 신고, 1년 치 장부부터 한 번에', badge: '접수 중', button: '카카오톡으로 신청하기', guide: apply, title: last + '까지 신청하세요' },
+    soon: { banner: '법인세 신고 접수, ' + last + '에 마감합니다', badge: '접수 마감 임박', button: '카카오톡으로 신청하기', guide: apply, title: last + '에 접수를 마감합니다' },
+    full: { badge: '올해 접수 마감', button: '카카오톡으로 물어보기', guide: shut1, title: '접수를 마감했습니다', term: '올해 접수는 마감했습니다' },
+    over: { badge: '다음 신고 알림 신청', button: '다음 신고 알림 신청하기', guide: next, title: '접수를 마감했습니다', term: '올해 접수는 마감했습니다' }
+  }[state] || {};
+  window.oneText = function (key, before) { return T[key] || before; };
+
+  var b = BANNERS.filter(function (x) { return x.on && (x.one ? T.banner : x.from <= today && today <= x.to) && !closed(x.id); })[0];
   if (b) {
     var bar = document.createElement('div'), a = document.createElement('a'), x = document.createElement('button');
     bar.className = 'topbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '안내');
     a.href = /^https?:/.test(b.url) ? b.url : root + b.url;
     a.setAttribute('data-svc', (b.badge || b.id).toLowerCase()); a.setAttribute('data-loc', 'banner');
     if (b.badge) { var g = document.createElement('i'); g.className = 'bdg ' + b.color; g.textContent = b.badge; a.appendChild(g); }
-    var t = document.createElement('span'); t.textContent = b.text; a.appendChild(t);
+    var t = document.createElement('span'); t.textContent = b.one ? T.banner : b.text; a.appendChild(t);
     x.type = 'button'; x.setAttribute('aria-label', '안내 닫기'); x.textContent = '×';
     x.onclick = function () { bar.remove(); try { localStorage.setItem('banner:' + b.id, '1'); } catch (e) { } };
     bar.appendChild(a); bar.appendChild(x);
     document.currentScript.parentNode.insertBefore(bar, document.currentScript);
   }
 
-  // 정한 날부터 글자 바꾸기: <b data-on="2027-02-01|접수 중">2월 접수</b> 는 2월 1일 0시(한국)부터 '접수 중'으로 보입니다.
-  // 여러 번 바꾸려면 날짜 순서대로 ; 로 잇습니다: data-on="2027-02-01|접수 중;2027-03-26|접수 마감"
-  window.since = function (d) { return d <= today; };
+  // <b data-one="badge">2월 1일 접수 시작</b> 처럼 적어 둔 곳의 글자를 지금 상태의 문구로 바꿉니다
   document.addEventListener('DOMContentLoaded', function () {
-    [].forEach.call(document.querySelectorAll('[data-on]'), function (e) {
-      e.getAttribute('data-on').split(';').forEach(function (step) {
-        var v = step.split('|');
-        if (since(v[0])) e.textContent = v[1];
-      });
+    [].forEach.call(document.querySelectorAll('[data-one]'), function (e) {
+      var t = T[e.getAttribute('data-one')];
+      if (t) e.textContent = t;
     });
   });
 
