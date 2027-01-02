@@ -3,7 +3,7 @@
 // 여러 번 실행해도 결과가 같습니다. 머리말이 없는 페이지(옛 주소 이동용)는 건너뜁니다.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'..');
-const V={css:37,ga:5,site:6};   // 파일을 고치면 해당 숫자를 1 올립니다
+const V={css:37,ga:5,site:7};   // 파일을 고치면 해당 숫자를 1 올립니다
 
 // ★ 전문 세무서비스(세무진단·경정청구, 세무조사·소명 대응, 양도·상속·증여) 공개 스위치
 //   false: 새 페이지 3개는 주소를 아는 사람만 볼 수 있고(검색 제외), 공개 중인 페이지의 메뉴·메인·계산기에는 나오지 않습니다.

@@ -18,7 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../style.css?v=37">
+<link rel="stylesheet" href="../assets/incorporation-result.css?v=2">
 <style>
+#digest{margin-bottom:24px}.rednote{margin-top:7px;font-size:13px;line-height:1.7;color:var(--char)}.rtable .need{color:var(--seal);font-weight:700}.rtable .need small{display:block}#w-redc #w-redo:not([hidden]){margin-top:12px}
 .sim{max-width:900px;margin:0 auto}
 .sim-in{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;background:var(--soft);border-radius:14px;padding:26px 28px}
 .sim-in .fw{grid-column:1/-1}
@@ -175,6 +177,14 @@
   },
   {
    "@type": "Question",
+   "name": "세액감면은 법인이 되어도 그대로 받나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "감면의 종류와 전환 방식, 사업의 승계 요건에 따라 다릅니다. 그래서 이 계산기는 개인과 법인의 감면을 따로 고르게 하고, 잘 모르겠다고 하시면 받는 경우와 받지 못하는 경우를 함께 보여 드립니다. 고르신 감면율은 비교를 위한 가정이며, 실제로 받을 수 있는지는 따로 검토해야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "법인으로 바꾸면 무조건 유리한가요?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -190,7 +200,7 @@
 </head>
 <body>
 
-<script src="../assets/site.js?v=6"></script>
+<script src="../assets/site.js?v=7"></script>
 <header class="nav">
   <div class="wrap">
     <a href="../" class="logo" aria-label="한택스 홈"><img src="../assets/logo.png?v=2" alt="HanTax Story" width="150" height="46"></a>
@@ -261,7 +271,7 @@
           <div class="unit"><input type="text" id="i-income" inputmode="numeric"><span>원</span></div>
         </div>
         <div>
-          <label for="i-reduce">소득세 감면 종류 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="중소기업이 업종과 지역, 규모에 따라 세금을 깎아 주는 제도입니다. 창업한 지 얼마 안 된 회사는 창업중소기업 감면으로 세금의 절반 또는 전액을 감면받기도 합니다. 작년 신고서에 감면세액이 있었다면 그 종류를 고르시고, 없으면 감면 없음으로 두세요.">?</button></label>
+          <label for="i-reduce">현재 개인사업자 감면 <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="중소기업이 업종과 지역, 규모에 따라 세금을 깎아 주는 제도입니다. 창업한 지 얼마 안 된 회사는 창업중소기업 감면으로 세금의 절반 또는 전액을 감면받기도 합니다. 작년 신고서에 감면세액이 있었다면 그 종류를 고르시고, 없으면 감면 없음으로 두세요.">?</button></label>
           <select id="i-reduce">
             <option value="0">감면 없음</option>
             <option value="10">중소기업특별세액감면 10%</option>
@@ -274,6 +284,28 @@
             <option value="75">창업중소기업 세액감면 75%</option>
             <option value="100">창업중소기업 세액감면 100%</option>
           </select>
+        </div>
+        <div class="fw" id="w-redc">
+          <div id="w-mode" hidden>
+            <label for="i-redc">법인전환 후 세액감면</label>
+            <select id="i-redc"><option value="unknown">잘 모르겠습니다 (두 경우 모두 보기)</option><option value="same">같은 감면율을 받는다고 가정</option><option value="none">감면을 받지 못한다고 가정</option><option value="other">다른 감면율을 받는다고 가정</option></select>
+          </div>
+          <div id="w-redo">
+            <label for="i-redo">법인전환 후 세액감면 <small>받을 수 있다고 가정할 때만</small></label>
+            <select id="i-redo">
+            <option value="0">감면 없음</option>
+            <option value="10">중소기업특별세액감면 10%</option>
+            <option value="20">중소기업특별세액감면 20%</option>
+            <option value="30">중소기업특별세액감면 30%</option>
+            <option value="25">창업중소기업 세액감면 25%</option>
+            <option value="50">창업중소기업 세액감면 50%</option>
+            <option value="60">창업중소기업 세액감면 60%</option>
+            <option value="70">창업중소기업 세액감면 70%</option>
+            <option value="75">창업중소기업 세액감면 75%</option>
+            <option value="100">창업중소기업 세액감면 100%</option>
+          </select>
+          </div>
+          <p class="rednote" id="red-note" hidden></p>
         </div>
         <div>
           <label for="i-salary">대표님 연봉 <small>법인전환 시 정할 금액</small> <button type="button" class="help" aria-label="설명 보기" aria-expanded="false" data-help="법인으로 바꾸면 대표님도 회사에서 급여를 받게 됩니다. 그 급여는 회사의 비용이 되어 법인세를 줄이지만, 대표님 개인에게는 근로소득세가 붙습니다. 얼마로 정하느냐에 따라 전체 세금이 달라지므로 금액을 바꿔 가며 비교해 보세요.">?</button></label>
@@ -308,6 +340,7 @@
           <div><h2 id="res-title">세금 비교 결과</h2><p class="sub" id="res-sub"></p></div>
           <button type="button" class="savebtn" id="save-img">이미지 저장</button>
         </div>
+        <div id="digest" aria-live="polite"></div>
         <div style="overflow-x:auto">
           <table class="rtable">
             <thead>
@@ -356,6 +389,10 @@
         <details>
           <summary>대표 연봉은 어떻게 반영되나요?</summary>
           <div class="a">연봉에 근로소득공제를 적용해 근로소득세를 계산하고, 법인세와 합산해 비교합니다. 연봉을 얼마로 잡느냐에 따라 결과가 크게 달라지니 여러 금액을 넣어 비교해 보세요.</div>
+        </details>
+        <details>
+          <summary>세액감면은 법인이 되어도 그대로 받나요?</summary>
+          <div class="a">감면의 종류와 전환 방식, 사업의 승계 요건에 따라 다릅니다. 그래서 이 계산기는 개인과 법인의 감면을 따로 고르게 하고, 잘 모르겠다고 하시면 받는 경우와 받지 못하는 경우를 함께 보여 드립니다. 고르신 감면율은 비교를 위한 가정이며, 실제로 받을 수 있는지는 따로 검토해야 합니다.</div>
         </details>
         <details>
           <summary>법인으로 바꾸면 무조건 유리한가요?</summary>
@@ -410,7 +447,7 @@
   <div class="copy">© 2027 HanTax</div>
 </footer>
 
-<script src="../assets/incorporation-core.js?v=1"></script>
+<script src="../assets/incorporation-core.js?v=2"></script>
 <script>
 const mb=document.querySelector(".menu-btn"),nl=document.getElementById("nav-links");
 mb.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");mb.setAttribute("aria-expanded",open);});
@@ -420,12 +457,16 @@ nl.addEventListener("click",e=>{if(e.target.tagName==="A"){document.body.classLi
 let INS_MODE=true;
 function cardSales(){ return document.getElementById('i-hascard').checked?num(document.getElementById('i-card').value):0; }
 function cardK(){ return cardCredit(cardSales(),document.getElementById('i-over').value==='1'); }
-const compute=(income,red,salary)=>incorporation(income,red,salary,INS_MODE,cardK());
+// 법인전환 뒤 감면 가정 (main: 계산에 쓰는 감면율, alt: 잘 모를 때 함께 보여 주는 같은 감면율)
+const redC=red=>corpRed(red,document.getElementById('i-redc').value,document.getElementById('i-redo').value);
+const compute=(income,red,salary,rc)=>incorporation(income,red,salary,INS_MODE,cardK(),rc===undefined?redC(red).main:rc);
 
 let LAST=null;
 function render(income,red,salary){
   LAST=[income,red,salary];
   const rows=compute(income,red,salary);
+  const rc=redC(red), alt=rc.alt===null?null:view(compute(income,red,salary,rc.alt)[1]);
+  document.getElementById('digest').innerHTML=digest(view(rows[0]),view(rows[1]),alt,{income,ins:INS_MODE,red});
   document.getElementById('h-salary').textContent='연봉 '+won(salary)+'원';
   const min=Math.min(...rows.map(r=>r.total));
   const base=rows[0].total;
@@ -453,9 +494,9 @@ function render(income,red,salary){
    })+'</tr>'
    +'<tr class="gap"><td colspan="5"></td></tr>'
    +'<tr class="cash"><td>대표님 실수령액</td>'+cells(r=>'<td>'+manwon(r.cash)+'</td>')+'</tr>'
-   +'<tr><td>법인에 남는 돈</td>'+cells(r=>'<td>'+(r.corp===null?'해당 없음':manwon(r.left))+'</td>')+'</tr>';
+   +'<tr><td>법인에 남는 돈</td>'+cells(r=>'<td>'+(r.corp===null?'해당 없음':r4(r.left)<0?'<span class="need">'+manwon(-r.left)+'<small>추가 필요 자금</small></span>':manwon(r.left))+'</td>')+'</tr>';
   document.getElementById('res-sub').textContent=
-    '소득금액 '+won(income)+'원'+(red>0?' · 감면 '+red+'%':' · 감면 없음')+(rows[0].card?' · 카드 매출 공제 반영':'')+(INS_MODE?' · 4대보험 포함':'');
+    '소득금액 '+won(income)+'원'+(red>0||rc.main>0?' · 감면 개인 '+red+'%, 법인 '+rc.main+'%':' · 감면 없음')+(rows[0].card?' · 카드 매출 공제 반영':'')+(INS_MODE?' · 4대보험 포함':'');
   document.getElementById('res-title').textContent = INS_MODE ? '총 부담 비교 결과' : '세금 비교 결과';
   const best=rows.find(r=>r.total===min);
   const save=base-min;
@@ -463,6 +504,8 @@ function render(income,red,salary){
   const bestIdx=rows.indexOf(best);
   document.getElementById('verdict').innerHTML=
     '<b>'+labels[bestIdx]+'</b>의 '+(INS_MODE?'부담':'세금')+'이 가장 적습니다. 합계는 '+manwon(best.d.total)+', 대표님 실수령액은 '+manwon(best.cash)+'입니다.'
+    +(r4(best.left)<0?'<br><br>다만 급여와 회사 부담 보험료가 이익보다 '+manwon(-best.left)+' 많아, 그만큼 운영자금을 따로 마련하셔야 합니다.':'')
+    +(r4(rows[2].left)<0&&best!==rows[2]?'<br><br>이익을 전부 연봉으로 가져가면 회사 부담 보험료 '+manwon(-rows[2].left)+'이 더 필요합니다. 추가 자금 없이 줄 수 있는 연봉은 최대 약 '+manwon(maxSalary(income,INS_MODE))+'입니다.':'')
     +(best.left>0?'<br><br>다만 나머지 '+manwon(best.left)+'은 법인에 남습니다. 이 돈을 꺼내 쓰려면 배당이나 퇴직금으로 세금을 한 번 더 내야 하므로, 연봉은 필요한 생활자금과 함께 정하셔야 합니다.':'')
     + (rows[0].card?'<br><br>개인사업자는 카드·현금영수증 매출 세액공제로 부가세를 해마다 '+manwon(rows[0].card)+' 덜 냅니다. 법인은 이 공제를 받을 수 없어 법인전환 쪽에는 넣지 않았습니다.'
        :cardSales()?'<br><br>작년 매출(부가세 제외)이 10억 원을 넘으면 개인사업자도 카드 매출 세액공제를 받을 수 없어 반영하지 않았습니다.':'')
@@ -482,12 +525,12 @@ function shortWon(v){
 }
 function drawChart(income,red,salary){
   const W=720,H=320,L=62,R=22,T=22,B=54;
-  const rate=red/100, N=80;
+  const rate=red/100, rateC=redC(red).main/100, N=80;
   const pts=[];
   for(let i=0;i<=N;i++){
     const sal=income*i/N;
     const ins = INS_MODE ? salaryInsurance(sal) : salaryInsurance(0);
-    const cTax=cit(Math.max(0,income-sal-ins.company))*(1-rate);
+    const cTax=cit(Math.max(0,income-sal-ins.company))*(1-rateC);
     const wTax=pit(Math.max(0,sal-earnedDeduct(sal)-ins.self));
     pts.push({sal,tax:cTax+wTax+ins.total});
   }
@@ -578,24 +621,24 @@ function renderSteps(income,red,rows,salary){
     +'</table></div>';
   const titles=['법인으로 전환하고 대표님 연봉을 '+won(salary)+'원으로 정하는 경우','법인으로 전환하고 이익 전액을 연봉으로 가져가는 경우'];
   rows.filter(r=>r.corp!==null).forEach((r,i)=>{
-    const sal=r.sal, cBase=Math.max(0,income-sal-r.ins.company);
+    const sal=r.sal, cBase=Math.max(0,income-sal-r.ins.company), rc=redC(red).main;
     const edu=earnedDeduct(sal), wd=pitInfo(r.base);
     html+='<div class="case"><b class="ttl">'+titles[i]+'</b><table class="stable">'
       +(INS_MODE?row('4대보험','연봉 '+won(sal)+' 기준 · 회사 '+won(r.ins.company)+' + 본인 '+won(r.ins.self),won(r.ins.total)+'원'):'')
       +row('법인 과세표준', INS_MODE
-            ? '소득금액 '+won(income)+' − 연봉 '+won(sal)+' − 회사부담 보험료 '+won(r.ins.company)
+            ? '소득금액 '+won(income)+' − 연봉 '+won(sal)+' − 회사부담 보험료 '+won(r.ins.company)+(cBase?'':' (0 아래는 0원으로 봄)')
             : '소득금액 '+won(income)+' − 연봉 '+won(sal), won(cBase)+'원')
-      +row('법인세','과세표준 × '+(cBase<=200000000?'10%':'10~20%')+(red>0?' → 감면 '+red+'%':'')+' → 지방소득세 포함',won(r.corp)+'원')
+      +row('법인세','과세표준 × '+(cBase<=200000000?'10%':'10~20%')+(rc>0?' → 감면 '+rc+'%':'')+' → 지방소득세 포함',won(r.corp)+'원')
       +row('대표 과세표준','연봉 − 근로소득공제 '+won(edu)+(INS_MODE?' − 본인부담 보험료 '+won(r.ins.self):''),won(r.base)+'원')
       +row('대표 근로소득세',won(r.base)+' × '+(wd.rate*100)+'% − '+won(wd.ded)+' → 지방소득세 포함',won(r.per)+'원')
       +row(INS_MODE?'총 부담':'세금 합계', INS_MODE
             ? '법인세 '+won(r.corp)+' + 근로소득세 '+won(r.per)+' + 보험료 '+won(r.ins.total)
             : '법인세 '+won(r.corp)+' + 근로소득세 '+won(r.per), won(r.total)+'원',true)
       +row('실수령액','연봉 '+won(sal)+' − 근로소득세'+(INS_MODE?' − 본인부담 보험료':''),won(r.cash)+'원',true)
-      +row('법인에 남는 돈','','+ '+won(r.left)+'원')
+      +(Math.round(r.left)<0?row('추가 필요 자금','소득금액 − 연봉'+(INS_MODE?' − 회사부담 보험료':'')+' − 법인세가 0보다 작음',won(-r.left)+'원',true):row('법인에 남는 돈','소득금액 − 연봉'+(INS_MODE?' − 회사부담 보험료':'')+' − 법인세',won(r.left)+'원'))
       +'</table></div>';
   });
-  html+='<p class="snote">근로소득공제는 연봉 구간에 따라 자동 반영했습니다. 감면은 개인 종합소득세와 법인세에만 적용하고 대표님 근로소득세에는 적용하지 않았습니다.'
+  html+='<p class="snote">근로소득공제는 연봉 구간에 따라 자동 반영했습니다. 감면은 개인 종합소득세와 법인세에 따로 적용하고 대표님 근로소득세에는 적용하지 않았습니다. 감면율은 가정이며, 감면을 많이 받아도 내야 하는 최소한의 세금(최저한세)은 계산에 넣지 않았습니다.'
     +(INS_MODE?' 개인사업자 보험료는 소득분만 계산했으므로 재산과 자동차에 따라 실제 금액은 더 클 수 있습니다.':' 4대보험은 위 탭에서 함께 볼 수 있습니다.')
     +' 법인에 남는 돈을 배당·퇴직금으로 꺼낼 때의 세금은 포함되어 있지 않습니다.</p>';
   document.getElementById('steps-body').innerHTML=html;
@@ -617,7 +660,7 @@ document.getElementById('calc').addEventListener('click',()=>{
   const {income,red,salary}=readInputs();
   if(income<=0){alert('연 소득금액을 입력해 주세요.');return;}
   if(salary<=0){alert('대표님 연봉을 입력해 주세요.');return;}
-  if(salary>income){alert('대표님 연봉이 소득금액보다 클 수 없습니다.');return;}
+  if(salary>income){alert(overSalary(income,INS_MODE));return;}
   if(document.getElementById('i-hascard').checked&&!num(document.getElementById('i-card').value)){alert('1년 카드·현금영수증 매출을 입력해 주세요.');document.getElementById('i-card').focus();return;}
   render(income,red,salary);
   initSlider(income,salary);
@@ -653,6 +696,14 @@ function initSlider(income,salary){
 });
 const hasCard=document.getElementById('i-hascard');
 hasCard.addEventListener('change',()=>{ document.getElementById('w-card').hidden=document.getElementById('w-over').hidden=!hasCard.checked; if(hasCard.checked) document.getElementById('i-card').focus(); });
+// 개인 감면을 고르면 법인 감면 가정을 묻고, 감면이 없으면 법인 감면율만 따로 고를 수 있게 합니다
+function showRed(){
+  const red=Number(document.getElementById('i-reduce').value), other=document.getElementById('i-redc').value==='other';
+  document.getElementById('w-mode').hidden=!red; document.getElementById('w-redo').hidden=!!red&&!other;
+  const n=document.getElementById('red-note'); n.hidden=!red&&document.getElementById('i-redo').value==='0'; n.textContent=RED_NOTE;
+}
+['i-reduce','i-redc','i-redo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{ showRed(); if(LAST) render(LAST[0],readInputs().red,LAST[2]); }));
+showRed();
 ['i-hascard','i-card','i-over'].forEach(id=>document.getElementById(id).addEventListener(id==='i-card'?'input':'change',()=>{ if(LAST) render(...LAST); }));
 </script>
 <script src="../assets/help.js?v=1"></script>

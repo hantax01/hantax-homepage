@@ -55,7 +55,7 @@ var ONE = {
   window.oneText = function (key, before) { return T[key] || before; };
 
   var b = BANNERS.filter(function (x) { return x.on && (x.one ? T.banner : x.from <= today && today <= x.to) && !closed(x.id); })[0];
-  if (b) {
+  if (b && !document.documentElement.hasAttribute('data-nobanner')) {   // 한택스 NEXT 는 전용 페이지라 배너를 띄우지 않습니다
     var bar = document.createElement('div'), a = document.createElement('a'), x = document.createElement('button');
     bar.className = 'topbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '안내');
     a.href = /^https?:/.test(b.url) ? b.url : root + b.url;
@@ -119,7 +119,8 @@ var ONE = {
     if (box) {
       var v = got('next-calc'), put = function (id, x) { document.getElementById(id).value = x; }, won = function (x) { return x ? (+x).toLocaleString('ko-KR') : ''; };
       if (v && v.income > 0) {
-        put('i-income', won(v.income)); put('i-salary', won(v.salary)); put('i-reduce', String(+v.red || 0));
+        put('i-income', won(v.income)); put('i-salary', won(v.salary)); put('i-reduce', String(+v.red || 0)); put('i-redc', v.mode || 'unknown'); put('i-redo', String(+v.rate || 0));
+        document.getElementById('i-reduce').dispatchEvent(new Event('change'));   // 법인 감면 칸 보이기
         if (v.card > 0) { document.getElementById('i-hascard').checked = true; document.getElementById('w-card').hidden = document.getElementById('w-over').hidden = false; put('i-card', won(v.card)); put('i-over', v.over ? '1' : '0'); }
         if (v.salary > 0 && v.salary <= v.income) document.getElementById('calc').click();
       }

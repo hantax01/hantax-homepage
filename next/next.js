@@ -1,18 +1,12 @@
 /* 한택스 NEXT 공용: 메뉴, 간편 계산기, 체크리스트 요약, 예시 전환, 휴대폰 아래 버튼.
    넣은 금액과 고른 항목은 이 브라우저 탭(sessionStorage)에만 두고, 주소나 방문 통계에는 넣지 않습니다 */
 
-// 계산 결과 한 줄을 화면에 보일 금액으로. 표 안 숫자끼리 맞도록 만 원으로 반올림한 항목을 더합니다 (세금계산기와 같은 방식)
-function view(r){
-  var R=function(v){return Math.round(v/1e4)*1e4;};
-  var d={corp:r.corp===null?null:R(r.corp),per:R(r.per),ins:R(r.ins.company)+R(r.ins.self),card:R(r.card||0),cash:R(r.cash),left:R(r.left)};
-  d.tax=(d.corp||0)+d.per; d.total=d.tax+d.ins-d.card; return d;
-}
 // 이익이 어디로 가는지: 세금 / 보험료 / 대표자가 받는 돈 / 회사에 남는 돈
 function bars(d){
   var p=[['t',Math.max(0,d.tax-d.card)],['i',d.ins],['c',d.cash],['l',d.left]];
   return '<div class="n-bar" aria-hidden="true">'+p.filter(function(x){return x[1]>0;}).map(function(x){return '<i class="'+x[0]+'" style="flex:'+Math.round(x[1]/1e4)+'"></i>';}).join('')+'</div>';
 }
-if(typeof module!=='undefined') module.exports={view:view,bars:bars};
+if(typeof module!=='undefined') module.exports={bars:bars};
 else (function(){
   var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s));},id=function(i){return document.getElementById(i);};
   var keep=function(k,v){try{sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}},got=function(k){try{return JSON.parse(sessionStorage.getItem(k));}catch(e){return null;}};
@@ -24,35 +18,71 @@ else (function(){
     $('button',g).forEach(function(x){var on=x===t;x.setAttribute('aria-pressed',on);id(x.getAttribute('data-for')).hidden=!on;});
   });});});
 
+  // 휴대폰에서만 접는 것: 표의 줄(진행 절차, 전환 방법), 가상 사례 고르기, 상세 비교표. 컴퓨터 화면에서는 모두 펼쳐 둡니다
+  document.body.classList.add('n-js');
+  var phone=window.matchMedia('(max-width:880px)'),fit=function(){
+    $('.n-acc').forEach(function(t){t.disabled=!phone.matches;if(phone.matches)t.setAttribute('aria-expanded',t.closest('tr').classList.contains('on'));else t.removeAttribute('aria-expanded');});
+    $('details[data-wide]').forEach(function(d){d.open=!phone.matches;if(d.className.indexOf('n-fold')>=0)d.firstElementChild.tabIndex=phone.matches?0:-1;});
+  };
+  $('.n-acc').forEach(function(t){t.addEventListener('click',function(){t.setAttribute('aria-expanded',t.closest('tr').classList.toggle('on'));});});
+  $('[data-pick]').forEach(function(g){$('button',g).forEach(function(t,i,l){t.addEventListener('click',function(){
+    l.forEach(function(x){x.setAttribute('aria-pressed',x===t);}); $('#'+g.getAttribute('data-pick')+'>*').forEach(function(x,j){x.classList.toggle('on',j===i);});
+  });});});
+  phone.addEventListener('change',fit); fit();
+
   // 간편 계산기. 계산식은 assets/incorporation-core.js
   var box=id('calc-box');
   if(box&&typeof incorporation==='function'){
-    var f=function(n){return id('n-'+n);},comma=function(v){return v?v.toLocaleString('ko-KR'):'';},used=false,last=null;
+    var f=function(n){return id('n-'+n);},comma=function(v){return v?v.toLocaleString('ko-KR'):'';},put=function(k,v){if(f(k)) f(k).textContent=v;},used=false,last=null,before=null;
+    // 지금 넣은 값 읽기, 넣기 (상세 계산기로 넘길 때와 되돌릴 때도 같은 모양). mode, rate: 법인전환 뒤 감면 가정
+    var read=function(){
+      var v={income:num(f('income').value),salary:num(f('salary').value),red:0,mode:'unknown',rate:0,card:0,over:false}; if(!full) return v;
+      v.red=+f('red').value; v.mode=f('redc').value; v.rate=+f(v.red?'redo':'red0').value; v.card=num(f('card').value); v.over=f('over').value==='1'; return v;
+    };
+    var write=function(v){
+      f('income').value=comma(v.income); f('salary').value=comma(v.salary);
+      if(full){f('red').value=String(v.red||0);f('redc').value=v.mode||'unknown';f(v.red?'redo':'red0').value=String(v.rate||0);f('card').value=comma(v.card||0);f('over').value=v.over?'1':'0';if(v.card||(!v.red&&v.rate)) f('more').open=true;}
+      f('income-s').value=v.income; limit(); run();
+    };
+    var full=!!f('red');
     var run=function(){
-      var inc=num(f('income').value),sal=num(f('salary').value),full=!!f('red'),red=full?+f('red').value:0,card=full?num(f('card').value):0,over=full&&f('over').value==='1';
-      var bad=inc<=0?'연간 사업이익을 넣어 주세요.':sal<=0?'대표자 예상 연봉을 넣어 주세요.':sal>inc?'연봉이 사업이익보다 큽니다. 금액을 다시 확인해 주세요.':'';
-      f('err').textContent=bad; f('out').hidden=!!bad; last={income:inc,salary:sal,red:red,card:card,over:over}; if(bad) return;
-      var r=incorporation(inc,red,sal,true,cardCredit(card,over)),p=view(r[0]),c=view(r[1]),gap=p.total-c.total,put=function(k,v){if(f(k)) f(k).textContent=v;};
+      var v=last=read(),K=cardCredit(v.card,v.over);
+      ['income','salary','card'].forEach(function(k){put(k+'-kr',f(k)&&num(f(k).value)?manwon(num(f(k).value)):'');});
+      if(full){f('redc-box').hidden=!v.red;f('redo-box').hidden=v.mode!=='other';f('red0-box').hidden=!!v.red;}
+      var bad=v.income<=0?'연간 사업이익을 넣어 주세요.':v.salary<=0?'대표자 예상 연봉을 넣어 주세요.':v.salary>v.income?overSalary(v.income,true):'';
+      f('err').textContent=bad; f('out').hidden=!!bad; if(bad) return;
+      var q=corpRed(v.red,v.mode,v.rate),r=incorporation(v.income,v.red,v.salary,true,K,q.main),p=view(r[0]),c=view(r[1]);
+      var alt=q.alt===null?null:view(incorporation(v.income,v.red,v.salary,true,K,q.alt)[1]);
+      f('key').innerHTML=digest(p,c,alt,{income:v.income,ins:true,red:v.red});
       f('p-bar').innerHTML=bars(p); f('c-bar').innerHTML=bars(c);
       put('p-total',manwon(p.total)); put('c-total',manwon(c.total));
       put('p-tax',manwon(p.tax)); put('c-tax',manwon(c.tax)); put('c-corp',manwon(c.corp)); put('c-per',manwon(c.per));
-      put('p-ins',manwon(p.ins)); put('c-ins',manwon(c.ins)); put('p-cash',manwon(p.cash)); put('c-cash',manwon(c.cash)); put('c-left',manwon(c.left));
+      put('p-ins',manwon(p.ins)); put('c-ins',manwon(c.ins)); put('p-cash',manwon(p.cash)); put('c-cash',manwon(c.cash));
+      put('c-left',manwon(Math.abs(c.left))); put('left-t',c.left<0?'추가 필요 자금':'법인에 남는 자금');
       if(f('card-row')){f('card-row').hidden=!p.card;put('p-card','-'+manwon(p.card));}
-      f('gap').innerHTML=(gap===0?'두 경우의 예상 부담이 같습니다.':'예상 부담은 <b>'+(gap>0?'법인전환':'개인사업자 유지')+'</b> 쪽이 1년에 약 <b>'+manwon(Math.abs(gap))+'</b> 적습니다.')
-        +(c.left>0?' 대신 '+manwon(c.left)+'은 대표님이 바로 쓸 수 없는 회사 돈으로 남습니다.':'');
+      if(full) put('red-is',v.red||q.main?'감면 가정: 개인 '+v.red+'%, 법인 '+q.main+'%'+(q.alt===null?'':' (잘 모르는 경우라 받지 못하는 쪽으로 계산)'):'');
     };
     var limit=function(){f('salary-s').max=Math.max(5e6,Math.min(1e9,num(f('income').value)||1e9));f('salary-s').value=num(f('salary').value);};
     ['income','salary'].forEach(function(k){
       f(k).addEventListener('input',function(){f(k).value=comma(num(f(k).value));f(k+'-s').value=num(f(k).value);if(k==='income')limit();});
+      f(k).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();f(k).blur();f('see').click();}});
       f(k+'-s').addEventListener('input',function(){f(k).value=comma(+f(k+'-s').value);if(k==='income'){if(num(f('salary').value)>num(f('income').value))f('salary').value=f('income').value;limit();}});
     });
-    if(f('card')) f('card').addEventListener('input',function(){f('card').value=comma(num(f('card').value));});
-    var hit=function(){run();if(!used){used=true;if(window.gtag)gtag('event','calc_run',{loc:f('red')?'next-conversion':'next-home'});}};   // 금액은 보내지 않습니다
+    if(full) f('card').addEventListener('input',function(){f('card').value=comma(num(f('card').value));});
+    var hit=function(){run();if(!used){used=true;if(window.gtag)gtag('event','calc_run',{loc:full?'next-conversion':'next-home'});}};   // 금액은 보내지 않습니다
     box.addEventListener('input',hit); box.addEventListener('change',hit);
+    f('see').addEventListener('click',function(){(f('out').hidden?f('err'):f('out')).scrollIntoView({block:'start',behavior:'smooth'});});
     var s=got('next-calc');
-    if(s&&s.income>0){f('income').value=comma(s.income);f('salary').value=comma(s.salary);if(f('red')){f('red').value=String(s.red||0);f('card').value=comma(s.card||0);f('over').value=s.over?'1':'0';if(s.card)f('more').open=true;}}
-    f('income-s').value=num(f('income').value); limit(); run();
-    $('[data-carry]').forEach(function(a){a.addEventListener('click',function(){if(last&&(used||s))keep('next-calc',last);});});
+    if(s&&s.income>0) write(s); else {f('income-s').value=num(f('income').value); limit(); run();}
+    // 가상 사례의 조건 넣기. 원래 값은 적어 두었다가 되돌릴 수 있게 합니다
+    $('[data-case]').forEach(function(a){a.addEventListener('click',function(){
+      var v=a.getAttribute('data-case').split(',');
+      if(f('undo').hidden) before=read();
+      write({income:+v[0],salary:+v[1],red:+v[2],mode:v[3],rate:0,card:0,over:false}); used=true;
+      f('undo').hidden=false; put('undo-t',a.getAttribute('data-n')+'의 조건을 넣었습니다.'); box.scrollIntoView({block:'start',behavior:'smooth'}); f('undo-t').focus({preventScroll:true});
+    });});
+    if(f('undo')) f('undo-b').addEventListener('click',function(){write(before);f('undo').hidden=true;f('income').focus({preventScroll:true});});
+    $('[data-carry]').forEach(function(a){a.addEventListener('click',function(){if(last&&(used||s))keep('next-calc',full?last:Object.assign({},got('next-calc'),{income:last.income,salary:last.salary}));});});
   }
 
   // 전환 전 체크리스트: 고른 항목을 모아 보여 주고, 상담 신청서로 넘어갈 때만 탭에 적어 둡니다. 신청서에서 동의해야 실제로 전달됩니다

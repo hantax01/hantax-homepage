@@ -1,0 +1,13 @@
+/* 법인전환 비교 결과 요약. 세금계산기(tools/incorporation.html)와 한택스 NEXT 가 함께 씁니다. 내용은 incorporation-core.js 의 digest() */
+.ic-key{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ic-key>div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.ic-key .w{grid-column:1/-1}.ic-key>div:first-child{border-color:var(--blue-line);background:var(--blue-soft)}
+.ic-key dt{font-size:14px;font-weight:700;line-height:1.5;color:var(--char);word-break:keep-all}.ic-key dd{margin:0}
+.ic-key b{display:block;margin-top:2px;font-size:21px;font-weight:800;line-height:1.4;color:var(--ink);font-variant-numeric:tabular-nums}.ic-key>div:first-child b{color:var(--blue)}
+.ic-key small{display:block;font-size:13.5px;line-height:1.6;color:var(--char);word-break:keep-all}
+.ic-key .need{border-color:var(--seal);background:var(--seal-soft)}.ic-key .need b{color:var(--seal)}
+.ic-warn,.ic-alt,.ic-note{margin-top:10px;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.7;color:var(--ink);word-break:keep-all}
+.ic-warn p,.ic-note p{margin-top:5px}.ic-warn{border:1px solid var(--seal);background:#fff}.ic-warn>b{color:var(--seal)}
+.ic-alt{border:1px solid var(--blue-line);background:#fff}.ic-alt ul{margin-top:4px}.ic-alt li{padding:7px 0;border-bottom:1px solid var(--line);font-weight:700}.ic-alt li span{display:block;font-size:13.5px;font-weight:500;color:var(--char)}.ic-alt p{margin-top:8px;font-size:13.5px;color:var(--char)}
+.ic-note{background:var(--soft)}.ic-note>b{font-size:14px;color:var(--blue)}.ic-note small{display:block;margin-top:8px;font-size:13px;line-height:1.6;color:var(--char)}
+@media(max-width:345px){.ic-key{grid-template-columns:1fr}}
