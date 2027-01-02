@@ -64,12 +64,19 @@ h2 em{font-style:normal;color:var(--blue)}
 .has-sub .sub i,.svc i{font-style:normal}
 i.one{color:var(--one)}i.view{color:var(--view-ink)}i.link{color:var(--link)}
 .has-sub .sub em{margin-left:4px;padding:1px 7px;border-radius:99px;background:var(--blue-soft);font-size:11.5px;font-style:normal;font-weight:700;color:var(--blue)}
-.has-sub .sub .grp{display:block;padding:12px 14px 4px;font-size:12.5px;font-weight:800;color:var(--mute)}
+.has-sub .sub .grp{display:block;padding:8px 14px 8px;font-size:14px;font-weight:800;color:var(--navy)}
 @media(min-width:961px){
   .has-sub .sub{position:absolute;top:100%;left:-8px;min-width:190px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,30,63,.28);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
   .has-sub .sub:has(small){min-width:288px}
   .has-sub .sub a:hover{background:var(--soft)}
   .has-sub:hover .sub,.has-sub>button[aria-expanded="true"]+.sub,.has-sub .sub:focus-within{visibility:visible;opacity:1;transform:none}
+  /* 세무서비스처럼 묶음이 여럿이면 세로 칸으로. 메뉴 전체 폭을 기준으로 놓고, 위쪽 투명한 틈(::before)으로 마우스가 끊기지 않게 합니다 */
+  .nav .wrap{position:relative}
+  .has-sub.wide{position:static}
+  .has-sub .mega{top:100%;left:auto;right:26px;width:min(900px,calc(100% - 52px));display:grid;grid-template-columns:1.25fr 1fr 1fr;padding:18px 14px 16px}
+  .has-sub .mega::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .has-sub .mega .col+.col{border-left:1px solid var(--line);padding-left:10px;margin-left:10px}
+  .has-sub .mega .g-mo{display:none}
 }
 .menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .menu-btn span{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
@@ -287,6 +294,13 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45
   .has-sub .sub a{padding:11px 16px}
   .has-sub .sub a b{font-size:16px}
   .has-sub .sub a small{font-size:13.5px}
+  .has-sub .mega{padding:0}
+  .has-sub .mega .g-pc,.has-sub .mega .links{display:none}
+  .has-sub .mega .g-mo{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 18px 15px 16px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+  .has-sub .mega .g-mo::after{content:"+";font-size:20px;font-weight:500;line-height:1;color:var(--mute)}
+  .has-sub .mega .g-mo[aria-expanded="true"]{color:var(--blue)}
+  .has-sub .mega .g-mo[aria-expanded="true"]::after{content:"−"}
+  .has-sub .mega .g-mo[aria-expanded="true"]+.links{display:block;padding:6px 0;background:#fff;border-bottom:1px solid var(--line)}
   .nav-links .btn{margin:20px 0 0;justify-content:center;padding:15px;font-size:16px}
 }
 @media(max-width:880px){
@@ -352,3 +366,24 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45
 .svc .main img{align-self:start;width:250px;height:auto;margin-top:44px;border:7px solid #2B4A7D;border-radius:30px;background:#fff}
 @media(max-width:880px){.svc .main{grid-template:100%/1fr 200px;padding:0 32px;gap:0 28px}.svc .main img{width:200px}.svc .main h3{font-size:24px}}
 @media(max-width:660px){.svc{grid-template-columns:1fr;gap:12px;margin-top:32px}.svc a{padding:24px 22px}.svc h3{font-size:18.5px}.svc .main{display:flex;height:auto;padding:32px 24px 0}.svc .main h3{font-size:23px}.svc .main img{align-self:center;width:210px;height:250px;margin-top:30px;object-fit:cover;object-position:top;border-bottom:0;border-radius:26px 26px 0 0}}
+/* 메인: 전문 세무서비스 (서비스 카드보다 가볍게) */
+.pro{margin-top:56px}
+.pro h3{font-family:var(--sans);font-size:21px;font-weight:800;line-height:1.5;color:var(--ink)}
+.pro>p{max-width:44em;margin:6px 0 20px;font-size:15.5px;line-height:1.75;color:var(--char)}
+.pro-in{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pro-in a{display:flex;flex-direction:column;padding:22px 22px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .15s}
+.pro-in a:hover{border-color:var(--blue-line)}
+.pro-in svg{margin-bottom:12px;color:var(--navy)}
+.pro-in b{font-size:16.5px;color:var(--ink)}
+.pro-in span{margin:4px 0 14px;font-size:14.5px;line-height:1.7;color:var(--char)}
+.pro-in i{margin-top:auto;font-style:normal;font-size:13.5px;font-weight:700;color:var(--blue)}
+@media(max-width:720px){.pro{margin-top:40px}.pro-in{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}.pro-in a{display:grid;grid-template-columns:40px 1fr;padding:18px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0}.pro-in svg{grid-row:1/4;margin:2px 0 0}.pro-in span{margin:2px 0 6px}}
+/* 계산기 결과 아래 서비스 안내 */
+.calc-svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:32px}
+.calc-svc p{grid-column:1/-1;margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.calc-svc a{display:block;padding:16px 20px;border:1px solid var(--blue-line);border-radius:14px;background:var(--blue-soft);text-decoration:none}
+.calc-svc a:hover{border-color:var(--blue)}
+.calc-svc b{display:block;font-size:15.5px;color:var(--ink)}
+.calc-svc b::after{content:" →";color:var(--blue)}
+.calc-svc i{font-style:normal}
+.calc-svc span{font-size:14px;line-height:1.6;color:var(--char)}

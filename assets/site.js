@@ -81,6 +81,8 @@ var ONE = {
   var shut = function (but) { subs().forEach(function (k) { if (k !== but) k.setAttribute('aria-expanded', 'false'); }); };
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
+    var c = e.target.closest('.col>button');   // 휴대폰: 세무서비스 안의 묶음 접기
+    if (c) { c.setAttribute('aria-expanded', c.getAttribute('aria-expanded') !== 'true'); return; }
     var k = e.target.closest('.has-sub>button');
     if (k) { shut(k); k.setAttribute('aria-expanded', k.getAttribute('aria-expanded') !== 'true'); return; }
     var m = document.querySelector('.menu-btn');
