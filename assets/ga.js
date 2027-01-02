@@ -10,7 +10,7 @@
   gtag('js',new Date());
   gtag('config',ID);
   // 어느 서비스 페이지에서 눌렀는지. 상담 신청서 링크는 주소의 ?service= 를 먼저 봅니다
-  var page=({'bookkeeping':'book','company-setup':'setup','hantaxbook':'hb','hantaxbook-one':'one','hantaxbook-view':'view','year-end':'link','tax-review':'review','tax-audit':'audit','property-tax':'property','tools':'calc','column':'column'})[location.pathname.split('/')[1]]||'home';
+  var page=document.documentElement.getAttribute('data-page')||({'bookkeeping':'book','company-setup':'setup','hantaxbook':'hb','hantaxbook-one':'one','hantaxbook-view':'view','year-end':'link','tax-review':'review','tax-audit':'audit','property-tax':'property','tools':'calc','column':'column'})[location.pathname.split('/')[1]]||'home';
   // 상담으로 이어지는 클릭과 한택스북 샘플 클릭만 따로 셉니다 (상담 신청 완료는 consult 페이지에서 generate_lead로, 들어온 곳(from)과 함께 보냅니다)
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a,button');

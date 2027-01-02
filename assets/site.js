@@ -100,3 +100,25 @@ var ONE = {
     else if (document.body.classList.contains('menu-open')) { var m = document.querySelector('.menu-btn'); m.click(); m.focus(); }
   });
 })();
+
+/* 한택스 NEXT(법인설립·법인전환 전용 사이트)에서 넘어온 분께만 돌아가는 길을 보여 줍니다.
+   주소의 ?from=next/… 는 넘어왔다는 표시로만 쓰고, 돌아가는 주소는 아래에 정해 둔 세 곳뿐입니다. 도메인을 연결하면 NEXT 만 바꿉니다 (next/build.js 의 BASE 와 같게) */
+(function () {
+  var NEXT = '/next/';
+  var m = /[?&]from=next\/([a-z-]*)/.exec(location.search);
+  if (!m) return;
+  var conv = m[1] === 'conversion', to = NEXT + (conv ? 'conversion/' : m[1] === 'start' ? 'start/' : '');
+  document.addEventListener('DOMContentLoaded', function () {
+    var link = function (href, title, text) { var a = document.createElement('a'), b = document.createElement('b'); a.href = href; b.textContent = title; a.appendChild(b); if (text) { var s = document.createElement('span'); s.textContent = text; a.appendChild(s); } return a; };
+    var head = document.querySelector('main .page-head .wrap') || document.querySelector('main .wrap');
+    if (head) { var p = document.createElement('p'), back = link(to, '← 한택스 NEXT로 돌아가기'); back.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:var(--blue)'; p.appendChild(back); head.insertBefore(p, head.firstChild); }
+    // 법인전환 계산기 결과 아래: 상담하기와 결과 해석 가이드. 넣은 금액은 넘기지 않습니다
+    var box = /\/tools\/incorporation(\.html)?$/.test(location.pathname) && document.querySelector('.calc-svc');
+    if (box) {
+      box.textContent = '';
+      var h = document.createElement('p'); h.textContent = '결과를 보신 다음에는'; box.appendChild(h);
+      var c = link('../consult/?service=conversion&from=next/conversion', '법인전환 상담하기', '넣으신 금액은 전달되지 않으니 상담 때 말씀해 주세요'); c.setAttribute('data-loc', 'calc-incorporation'); box.appendChild(c);
+      box.appendChild(link(NEXT + 'conversion/#read', '결과 해석 가이드', '쓸 돈, 남길 돈, 한 번 드는 비용 순서로 읽기'));
+    }
+  });
+})();
