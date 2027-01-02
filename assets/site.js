@@ -16,7 +16,7 @@ var BANNERS = [
     id: 'one-2027-02',
     on: true,
     from: '2027-02-01',
-    to: '2027-03-31',
+    to: '2027-03-25',
     badge: 'ONE',
     color: 'one',
     text: '법인세 신고, 1년 치 장부부터 한 번에',
@@ -42,12 +42,15 @@ var BANNERS = [
     document.currentScript.parentNode.insertBefore(bar, document.currentScript);
   }
 
-  // 정한 날부터 글자 바꾸기: <b data-on="2027-02-01|접수 중">2월 접수</b> 는 2월 1일 0시(한국)부터 '접수 중'으로 보입니다
+  // 정한 날부터 글자 바꾸기: <b data-on="2027-02-01|접수 중">2월 접수</b> 는 2월 1일 0시(한국)부터 '접수 중'으로 보입니다.
+  // 여러 번 바꾸려면 날짜 순서대로 ; 로 잇습니다: data-on="2027-02-01|접수 중;2027-03-26|접수 마감"
   window.since = function (d) { return d <= today; };
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('[data-on]'), function (e) {
-      var v = e.getAttribute('data-on').split('|');
-      if (since(v[0])) e.textContent = v[1];
+      e.getAttribute('data-on').split(';').forEach(function (step) {
+        var v = step.split('|');
+        if (since(v[0])) e.textContent = v[1];
+      });
     });
   });
 
